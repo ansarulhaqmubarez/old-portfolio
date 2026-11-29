@@ -119,3 +119,64 @@ body[data-page=lab] main button.go,body[data-page=lab] main button.on,body[data-
 .cd .btn,.cd button,.cd a.btn{color:#0F172A}.cd .go{background:#2563EB!important;color:#fff!important}
 #tickt,.tickt{background:#2563EB!important;color:#fff!important}
 #tickt *,.tickt *{color:#fff!important}
+/* v198: no theme toggle anywhere; portfolio tabs; academy + portfolio layouts */
+html #site-header #modeBtn,html #modeBtn,html #themeBtn,html .gt#modeBtn{display:none!important}
+/* portfolio filter tabs */
+.wkt{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 28px;padding:6px;background:#fff;border:1px solid #E2E8F0;border-radius:18px;box-shadow:var(--b-sh);width:fit-content;max-width:100%}
+.wkt-i{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px!important;border:0!important;background:transparent!important;color:#475569!important;font-weight:600;box-shadow:none!important;transition:background .15s,color .15s}
+.wkt-i:hover{background:#F1F5F9!important;color:#0F172A!important}
+.wkt-i.on,.wkt-i[aria-pressed=true]{background:#2563EB!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(37,99,235,.6)!important}
+.wkt-c{font-size:.75rem;padding:2px 8px;border-radius:999px;background:#EFF4FF;color:#1D4ED8}
+.wkt-i.on .wkt-c{background:rgba(255,255,255,.22);color:#fff}
+.wkg,.pf .wkg{display:grid!important;columns:auto!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.pf .wkf{aspect-ratio:4/3!important;border-radius:22px!important;border:1px solid #E2E8F0!important;background:#EFF4FF!important;box-shadow:var(--b-sh)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pf .wkf:hover{transform:translateY(-6px);box-shadow:0 28px 50px -22px rgba(37,99,235,.45)!important}
+.pf .wkf img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pf .wkf:hover img{transform:scale(1.07)}
+.pf .wkf figcaption{background:linear-gradient(transparent,rgba(15,23,42,.78))!important;opacity:0;transform:translateY(10px);transition:all .3s}
+.pf .wkf:hover figcaption,.pf .wkf:focus-within figcaption{opacity:1;transform:none}
+@media(hover:none){.pf .wkf figcaption{opacity:1;transform:none}}
+/* case-study cards */
+.pf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))!important;gap:22px!important}
+.pf-card{display:flex!important;flex-direction:column;gap:10px;padding:24px!important;border-radius:22px!important;background:#fff!important;border:1px solid #E2E8F0!important;box-shadow:var(--b-sh)!important;position:relative;overflow:hidden}
+.pf-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#2563EB,#60A5FA)}
+.pf-card h3{font-size:1.15rem;margin:6px 0 0}
+.pf-badge{background:#EFF4FF!important;color:#1D4ED8!important;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700}
+.pf-wip{background:#FEF3C7!important;color:#92400E!important}
+.pf-sec{margin-block:clamp(40px,6vw,72px)}
+/* academy / courses */
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important;gap:24px!important}
+.ac-card{display:flex;flex-direction:column;gap:12px;padding:0!important;overflow:hidden;border-radius:22px!important;background:#fff!important;border:1px solid #E2E8F0!important;box-shadow:var(--b-sh)!important;transition:transform .3s,box-shadow .3s}
+.ac-card:hover{transform:translateY(-6px);box-shadow:0 28px 50px -22px rgba(37,99,235,.35)!important}
+.ac-card>*:not(.ac-cov){padding-inline:22px}
+.ac-card>.ac-meta{padding-top:22px}
+.ac-card>:last-child{padding-bottom:22px}
+.ac-cov{margin:0!important;height:150px!important;background:linear-gradient(135deg,#2563EB,#60A5FA)!important}
+.ac-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:#475569}
+.ac-tag{background:#EFF4FF;color:#1D4ED8;border-radius:999px;padding:3px 12px;font-weight:700}
+.ac-card h3{font-size:1.15rem;margin:0}
+.ac-card p{margin:0;color:#475569}
+.ac-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px!important;border-top:1px solid #EEF2F7}
+.ac-foot b{color:#059669}
+.ac-foot a{font-weight:700;color:#2563EB;text-decoration:none}
+/* progress bars + rings */
+progress,.bar-p,.prog{height:8px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.bar-p>i,.prog>i,.prog>span{display:block;height:100%;background:linear-gradient(90deg,#2563EB,#60A5FA);border-radius:999px}
+.ring{--c:#2563EB}
+/* course learning view */
+body[data-page=course] main{max-width:1180px}
+body[data-page=course] .lt,body[data-page=course] .lesson,body[data-page=course] [class*=lesson]{border-radius:14px}
+body .pf-hero .btn,body .pf-hero a.btn,body .pf-hero [class*=btn]{background-image:none!important;background-color:#2563EB!important}
+/* classic home: light hero */
+.hero{background:linear-gradient(180deg,#EFF4FF,#F8FAFC)!important;color:#0F172A!important}
+.h2-bg{background:radial-gradient(60% 60% at 80% 20%,rgba(96,165,250,.28),transparent 70%),linear-gradient(180deg,#EFF4FF,#F8FAFC)!important}
+.hero h1,.hero h1 *,.hero .h2-t,.hero [class*=title]{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important}
+.hero p,.hero [class*=sub],.hero [class*=lead]{color:#475569!important}
+.hero h1 em,.hero h1 span.acc,.hero h1 .hl{color:#2563EB!important;-webkit-text-fill-color:#2563EB!important}
+.sec.num,.num{background:#fff!important;color:#0F172A!important;border:1px solid #E2E8F0!important}
+.num *{color:inherit}
+.h2-ph::after{background:linear-gradient(120deg,rgba(37,99,235,.18),transparent 60%)!important}
+.hero,.hero *:not(.btn):not(a.btn):not(svg *){color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;text-shadow:none!important}
+.hero p,.hero .eyebrow,.hero [class*=eb],.hero small{color:#475569!important;-webkit-text-fill-color:#475569!important}
+.hero h1 em,.hero h1 b,.hero h1 .acc,.hero h1 span:nth-child(2){color:#2563EB!important;-webkit-text-fill-color:#2563EB!important}
+.hero .btn,.hero a.btn{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#2563EB!important;background-image:none!important}
