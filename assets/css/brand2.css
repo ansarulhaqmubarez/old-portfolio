@@ -180,3 +180,8 @@ body .pf-hero .btn,body .pf-hero a.btn,body .pf-hero [class*=btn]{background-ima
 .hero p,.hero .eyebrow,.hero [class*=eb],.hero small{color:#475569!important;-webkit-text-fill-color:#475569!important}
 .hero h1 em,.hero h1 b,.hero h1 .acc,.hero h1 span:nth-child(2){color:#2563EB!important;-webkit-text-fill-color:#2563EB!important}
 .hero .btn,.hero a.btn{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#2563EB!important;background-image:none!important}
+/* footer logo: dark-on-light, fully visible; remove leftover theme-gradient button */
+.ft-logo img,.ft-logo .lg{opacity:1!important;filter:none!important;display:block!important}
+.ft-logo img.lg-d{display:none!important}
+footer #gradBtn,footer [id*=grad],footer button[aria-label*=radient],footer .fx-h{display:none!important}
+.thm-w,.thm-p,[class*=thm-]{display:none!important}
