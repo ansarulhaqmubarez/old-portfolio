@@ -1,4 +1,4 @@
-/* v195 - unified LIGHT brand layer (replaces v192-v194). Loaded LAST on every page, so it wins over the older layers.
+/* v196 - unified LIGHT brand layer (replaces v192-v195). Loaded LAST on every page, so it wins over the older layers.
    Fonts are self-hosted from /assets/fonts (CSP: font-src 'self'). No external CDN, no framework.
    Palette: page #F8FAFC, cards #FFFFFF, headings #0F172A, body #475569, hairlines #E2E8F0, brand #2563EB. */
 
@@ -146,3 +146,35 @@ img{border-radius:inherit}
 hr{border:0;border-top:1px solid var(--b-line)}
 @media (max-width:700px){main>section,main>.sec,.sec{padding-block:36px}.card,.panel,.cc,.ac-card{border-radius:14px!important}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* =====================================================================
+   v196 fixes, found by reading the real home page markup (index.html):
+   - the home footer is <footer class="bg-dk"> (no #site-footer) with white headings
+   - the home header is <header class="sticky"> (no #site-header)
+   - the hero preview card has pale text that is unreadable on white
+   ===================================================================== */
+/* footer on pages that use <footer class="bg-dk"> */
+:root:not([data-theme=dark]) footer.bg-dk{background:#fff!important;color:var(--b-mut)!important;border-top:1px solid var(--b-line)}
+:root:not([data-theme=dark]) footer.bg-dk :is(h2,h3,h4,.text-white,b,strong){color:var(--b-ink)!important}
+:root:not([data-theme=dark]) footer.bg-dk :is(p,li,span){color:var(--b-mut)}
+:root:not([data-theme=dark]) footer.bg-dk a{color:var(--b-mut)!important}
+:root:not([data-theme=dark]) footer.bg-dk a:hover{color:var(--b-brand)!important}
+:root:not([data-theme=dark]) footer.bg-dk :is(.border-t,[class*="border-[#"]){border-color:var(--b-line)!important}
+:root:not([data-theme=dark]) footer.bg-dk a.rounded-full{background:#fff;color:var(--b-ink)!important;border-color:var(--b-line2)!important}
+:root:not([data-theme=dark]) footer.bg-dk a.rounded-full:hover{background:var(--b-brand)!important;border-color:var(--b-brand)!important;color:#fff!important}
+:root:not([data-theme=dark]) footer.bg-dk .ico{color:var(--b-brand)}
+footer.bg-dk>.gline{height:3px}
+/* sticky header without an id: frosted white glass */
+:root:not([data-theme=dark]) header.sticky{background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid rgba(226,232,240,.7)!important}
+:root:not([data-theme=dark]) header.sticky .nl{color:var(--b-ink);border-radius:10px}
+:root:not([data-theme=dark]) header.sticky .nl:hover,:root:not([data-theme=dark]) header.sticky .nl[aria-current=page]{color:var(--b-brand);background:var(--b-soft)}
+/* hero preview card: dark-theme leftovers on a white card */
+.hero-lt .rounded-3xl :is(div,span,p){color:var(--b-mut)!important}
+.hero-lt .rounded-3xl .ico{color:var(--b-brand)!important}
+.hero-lt .absolute .ico{color:inherit!important}
+.hero-lt .rounded-3xl>div:first-child img{border:1px solid var(--b-line)}
+/* course thumbnails and project overlays keep readable white text */
+.card [style*="linear-gradient"]{color:#fff}
+.card [style*="linear-gradient"] :is(span,svg){color:#fff}
+/* stats strip numbers */
+:root:not([data-theme=dark]) .card .text-xl.font-extrabold{color:var(--b-ink)}
