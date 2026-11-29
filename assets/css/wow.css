@@ -46,3 +46,43 @@ html{scroll-behavior:smooth}
 .cta a:hover{transform:translateY(-2px)}
 /* stat bar */
 .sec-pad{padding:0}
+
+/* ===== v204 brand shapes, aurora, glass, icon motion ===== */
+.sec,.cta,.pf-hero{position:relative}
+.sec{overflow:clip}
+.sec>*:not(.sh),.hero-lt>*:not(.sh):not(.blob){position:relative;z-index:1}
+.sh{position:absolute;pointer-events:none;z-index:0;opacity:.55;color:var(--b-brand);translate:0 0;transform:translate3d(var(--px,0px),var(--py,0px),0) rotate(var(--rot,0deg));will-change:transform;animation:shf var(--dur,9s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.sh svg{display:block;width:100%;height:auto}
+.sh.c-rose{color:#E8799F}.sh.c-apricot{color:#F59E6B}.sh.c-mint{color:#5CBF9A}.sh.c-blue{color:#4C77F0}.sh.c-lav{color:#8B7CF6}
+@keyframes shf{from{translate:0 -10px}to{translate:6px 12px}}
+:root[data-theme=dark] .sh{opacity:.4}
+.cta .sh{opacity:.35;color:#fff!important}
+/* aurora + grain on the hero */
+.hero-lt::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background:radial-gradient(420px circle at var(--hx,70%) var(--hy,30%),rgba(139,124,246,.22),transparent 60%)}
+.hero-lt::before{animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(-40px,30px) scale(1.15)}}
+/* frosted glass cards in the hero */
+.hero-lt .rounded-3xl{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);background:rgba(255,255,255,.62)!important}
+/* animated gradient border on card hover */
+.card,.cc,.ac-card,.pf-card,.jr .st,.b-card{position:relative}
+.card::before,.cc::before,.ac-card::before,.jr .st::after,.b-card::before{content:none}
+@media(hover:hover){
+ .ac-card:hover,.jr .st:hover,.b-card:hover{border-color:transparent!important;background:linear-gradient(#fff,#fff) padding-box,var(--b-dawn,linear-gradient(120deg,#3F6AE0,#7A77EA,#C47FC9)) border-box!important}
+ :root[data-theme=dark] .ac-card:hover,:root[data-theme=dark] .jr .st:hover,:root[data-theme=dark] .b-card:hover{background:linear-gradient(#141B33,#141B33) padding-box,var(--b-dawn) border-box!important}
+}
+/* icon motion */
+@keyframes wob{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-12deg) scale(1.18)}60%{transform:rotate(8deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg);opacity:0}70%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none;opacity:1}}
+.card:hover svg,.ac-card:hover svg,.jr .st:hover .ic svg,.b-chip-icon:hover svg,.mg:hover svg,.hnav button:hover svg{animation:wob .7s var(--ease,ease) both}
+.js-rv .rv.in .ic,.js-rv .rv.in .b-chip-icon{animation:pop .7s .12s cubic-bezier(.2,.9,.3,1.3) both}
+/* cursor glow (desktop) */
+#cg{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(122,119,234,.16),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+:root[data-theme=dark] #cg{background:radial-gradient(circle,rgba(76,119,240,.22),transparent 65%)}
+body.cg-on #cg{opacity:1}
+@media(hover:none),(prefers-reduced-motion:reduce){#cg{display:none}.sh{animation:none}.hero-lt::before{animation:none}}
+/* magnetic buttons */
+.mag{transition:transform .25s var(--ease,ease)}
+/* shimmer on big headings */
+.hero-lt h1{background-size:200% auto;animation:shim 8s linear infinite}
+@keyframes shim{to{background-position:200% center}}
+@media(prefers-reduced-motion:reduce){.hero-lt h1{animation:none}}
