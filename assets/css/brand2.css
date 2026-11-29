@@ -353,3 +353,19 @@ footer .btn.go,footer .btn.go *,#site-footer .btn.go *{color:#fff!important}
 :root[data-theme=dark] .ft-more summary{color:#EEF2FF}
 :root[data-theme=dark] [class*="bg-white"]:not(.ov){background:#141B33!important;color:#EEF2FF!important}
 :root[data-theme=dark] .hero-lt [class*="bg-white"] *{color:inherit}
+
+/* v205 — unified inner-page frame */
+main.page{max-width:1180px!important;width:100%;margin-inline:auto!important;padding-inline:clamp(16px,4vw,32px)!important;padding-block:28px 72px!important}
+main.page>*{max-width:100%}
+main.page .crumb,main.page .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--b-body,#55617D);margin:0 0 18px;min-height:24px}
+main.page .crumb a,main.page .crumbs a{color:var(--b-brand,#3E6BE8);text-decoration:none;padding:4px 2px}
+main.page h1.ph1,main.page .sp-h h1,main.page .ac-hero h1{font-size:clamp(28px,4.2vw,44px)!important;line-height:1.2;letter-spacing:-.01em;color:var(--b-ink,#1E2A4A);margin:0 0 10px}
+main.page h1.ph1+p,main.page .sp-h p{max-width:62ch;font-size:clamp(15px,1.6vw,17px);line-height:1.8;color:var(--b-body,#55617D);margin:0 0 28px}
+main.page section,main.page .ac-sec{margin-block:0 clamp(36px,6vw,64px)}
+main.page h2{font-size:clamp(21px,2.6vw,28px);color:var(--b-ink,#1E2A4A);margin:0 0 16px}
+/* very long galleries: render lazily so pages stay fast */
+main.page .mson>*,main.page [class*="gallery"]>*,main.page .gal>*{content-visibility:auto;contain-intrinsic-size:auto 320px}
+:root[data-theme=dark] main.page h1.ph1,:root[data-theme=dark] main.page h2,:root[data-theme=dark] main.page .sp-h h1{color:#EEF2FF}
+:root[data-theme=dark] main.page .crumb,:root[data-theme=dark] main.page .crumbs{color:#AEB8D6}
+:root[data-theme=dark] main.page .crumb a,:root[data-theme=dark] main.page .crumbs a{color:#9DB7FF}
+:root[data-theme=dark] main.page h1.ph1+p,:root[data-theme=dark] main.page .sp-h p,:root[data-theme=dark] main.page .muted{color:#AEB8D6!important}
