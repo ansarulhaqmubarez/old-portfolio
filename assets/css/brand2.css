@@ -257,3 +257,23 @@ footer li{margin:0}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #annBar a,.ann a,.ann-ph{display:inline-flex;align-items:center;min-height:28px}
 .ft-tg,#ckm,.ft-ckb,.cin-b,.ay-btn{display:inline-flex;align-items:center;min-height:44px}
+
+/* ===== v203 shared shell ===== */
+/* home header shows the full menu from 1100px like inner pages (burger only below) */
+@media(min-width:1100px){
+ header.sticky>div>nav.hidden{display:flex!important}
+ header.sticky #menuBtn{display:none!important}
+}
+header.sticky .nl{font-weight:500;color:#3B4766;border-radius:10px;padding:8px 12px;transition:color .15s,background .15s}
+header.sticky .nl:hover,header.sticky .nl[aria-current]{color:var(--b-brand);background:var(--b-soft)}
+/* footer: tidy "More pages" collapsible */
+.ft-more{margin-top:var(--s-4)}
+.ft-more summary{cursor:pointer;font-weight:700;color:var(--b-navy);min-height:44px;display:flex;align-items:center;list-style:none}
+.ft-more summary::-webkit-details-marker{display:none}
+.ft-more summary::after{content:"+";margin-inline-start:8px;color:var(--b-brand);font-weight:800}
+.ft-more[open] summary::after{content:"−"}
+.ft-more nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding-bottom:var(--s-3)}
+.ft-more nav a{min-height:36px;display:inline-flex;align-items:center;color:var(--b-mut)}
+.ft-more nav a:hover{color:var(--b-brand)}
+.fbar .btn,.fbar button{border-radius:999px}
+footer .btn.go,footer .btn.go *,#site-footer .btn.go *{color:#fff!important}
