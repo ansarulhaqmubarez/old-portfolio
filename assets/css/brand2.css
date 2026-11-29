@@ -449,3 +449,18 @@ html body main.page .pf-hero::after{display:none!important}
 :root[data-theme=dark] .dsc{background:#141B33;border-color:#27315A;color:#EEF2FF}
 :root[data-theme=dark] .dsc-t small{color:#AEB8D6}
 :root[data-theme=dark] .dsc.film .dsc-i{background:#2A1C14;color:#F8B48F}:root[data-theme=dark] .dsc.design .dsc-i{background:#2A1522;color:#F2A0BE}:root[data-theme=dark] .dsc.code .dsc-i{background:#10261E;color:#7EE0B8}
+/* v208 — home work experience timeline */
+.xp-sec{padding-block:clamp(28px,4vw,52px)!important}
+.xp-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.xp-i{position:relative;display:flex;gap:14px;padding:18px 20px;border-radius:20px;background:#fff;border:1px solid #E6EAF5;box-shadow:0 1px 2px rgba(30,42,74,.04)}
+.xp-d{flex:none;width:12px;height:12px;margin-top:8px;border-radius:50%;background:linear-gradient(135deg,#3E6BE8,#E8799F);box-shadow:0 0 0 5px #EEF3FF}
+.xp-w{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EEF3FF;color:#3057CF}
+.xp-c h3{margin:8px 0 2px;font-size:17px;color:#1E2A4A}
+.xp-r{margin:0;font-size:14px;font-weight:600;color:#3057CF}
+.xp-t{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:#55617D}
+:root[data-theme=dark] .xp-i{background:#141B33;border-color:#27315A}
+:root[data-theme=dark] .xp-d{box-shadow:0 0 0 5px #1B2442}
+:root[data-theme=dark] .xp-w{background:#1B2442;color:#9DB7FF}
+:root[data-theme=dark] .xp-c h3{color:#EEF2FF}
+:root[data-theme=dark] .xp-r{color:#9DB7FF}
+:root[data-theme=dark] .xp-t{color:#AEB8D6}
