@@ -73,3 +73,12 @@ Awwwards-level craft (trends): one strong type system, big confident headings, g
 - Vimeo, video editor portfolio: https://vimeo.com/blog/post/video-editor-portfolio
 - Subframe, online course website examples: https://www.subframe.com/tips/online-course-website-design-examples
 - UXPin, footer design best practices 2026: https://www.uxpin.com/studio/?p=36595
+
+## UPDATE v201: FINAL brand palette (supersedes section 3 colours). Everyone must follow it.
+Brand feeling: calm, pure, beautiful, loving. Signature "dawn" gradient: blue mist, lavender, rose.
+- Primary "Serene Blue" #3E6BE8 (hover #3057CF). Based on the 2027 Colour of the Year Luminous Blue (WGSN/Coloro), softened.
+- Ink #1E2A4A (headings), body #55617D, hairline #E6EAF5, page #F9FAFF, cards #FFFFFF.
+- Love/beauty: rose #E8799F (soft #FFF0F5, text #B03A66). Design discipline.
+- Film: apricot #F59E6B (soft #FFF3EB, text #A9501C). Code and success: mint #5CBF9A (soft #ECF9F3, text #1F7A5A).
+- Pearl bands: #FAF5F7 to #F5F7FF. Never use pure black, never neon.
+- Tokens live in `assets/css/brand2.css` (`--b-*`). Do not hardcode colours elsewhere.
