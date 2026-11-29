@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Style guide · CineCode Academy</title>
+<meta name="theme-color" content="#3E6BE8">
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/brand2.css">
+<style>
+body{margin:0}.sg{padding-block:48px}.sg h2{margin:56px 0 18px;font-size:var(--t-xl)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw div{border:1px solid var(--b-line);border-radius:14px;overflow:hidden;background:#fff;font-size:13px}
+.sw i{display:block;height:64px}.sw span{display:block;padding:8px 10px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dawn{height:64px;border-radius:16px;background:var(--b-dawn)}
+.ts{display:grid;gap:10px}.ts div{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--b-line);padding-bottom:8px}.ts small{width:90px;color:var(--b-mut)}.ts span{color:var(--b-navy)}
+input,select,textarea{width:100%;max-width:360px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<main class="b-container sg">
+<p class="b-eyebrow">DESIGN SYSTEM · v202</p>
+<h1 class="b-h1">CineCode style guide</h1>
+<p class="b-lead">Calm, pure, beautiful, loving. Every page uses only these tokens and components. If something is missing here, add it here first.</p>
+
+<h2>Colors</h2>
+<div class="sw">
+<div><i style="background:#3E6BE8"></i><span><b>Serene Blue</b><br>#3E6BE8 · actions</span></div>
+<div><i style="background:#1E2A4A"></i><span><b>Ink</b><br>#1E2A4A · headings</span></div>
+<div><i style="background:#55617D"></i><span><b>Body</b><br>#55617D</span></div>
+<div><i style="background:#E8799F"></i><span><b>Rose</b><br>#E8799F · design / love</span></div>
+<div><i style="background:#F59E6B"></i><span><b>Apricot</b><br>#F59E6B · film</span></div>
+<div><i style="background:#5CBF9A"></i><span><b>Mint</b><br>#5CBF9A · code / ok</span></div>
+<div><i style="background:#F9FAFF"></i><span><b>Page</b><br>#F9FAFF</span></div>
+<div><i style="background:#FAF5F7"></i><span><b>Pearl rose</b><br>#FAF5F7</span></div>
+</div>
+<p></p><div class="dawn" role="img" aria-label="Dawn gradient"></div>
+
+<h2>Type scale</h2>
+<div class="ts">
+<div><small>4xl</small><span style="font-size:var(--t-4xl);font-weight:800;line-height:1.2">Learn. Create.</span></div>
+<div><small>3xl</small><span style="font-size:var(--t-3xl);font-weight:800">آموزش و خلاقیت</span></div>
+<div><small>2xl</small><span style="font-size:var(--t-2xl);font-weight:800">Section heading</span></div>
+<div><small>xl</small><span style="font-size:var(--t-xl);font-weight:700">Card heading</span></div>
+<div><small>md</small><span style="font-size:var(--t-md)">Body text for reading, 17px with generous line height.</span></div>
+<div><small>sm</small><span style="font-size:var(--t-sm)">Secondary and caption text</span></div>
+</div>
+
+<h2>Buttons</h2>
+<div class="row"><a class="b-btn b-btn-primary b-btn-lg" href="#">Start learning</a><a class="b-btn b-btn-secondary b-btn-lg" href="#">View portfolio</a><a class="b-btn b-btn-ghost" href="#">Learn more →</a><a class="b-btn b-btn-primary b-btn-sm" href="#">Small</a></div>
+
+<h2>Badges and icon chips</h2>
+<div class="row"><span class="b-badge">Beginner</span><span class="b-badge film">Film</span><span class="b-badge design">Design</span><span class="b-badge code">Code</span>
+<span class="b-chip-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+<span class="b-chip-icon film"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 9h5M17 9h5M2 15h5M17 15h5"/></svg></span>
+<span class="b-chip-icon design"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/></svg></span>
+<span class="b-chip-icon code"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span></div>
+
+<h2>Cards</h2>
+<div class="b-grid">
+<article class="b-card"><span class="b-badge film">Film</span><h3 class="b-h3" style="margin:12px 0 6px">Video editing basics</h3><p style="margin:0 0 16px">Cuts, rhythm, sound and colour in one project.</p><a class="b-btn b-btn-secondary b-btn-sm" href="#">View course</a></article>
+<article class="b-card"><span class="b-badge design">Design</span><h3 class="b-h3" style="margin:12px 0 6px">Poster design</h3><p style="margin:0 0 16px">Type, layout and colour for print and social.</p><a class="b-btn b-btn-secondary b-btn-sm" href="#">View course</a></article>
+<article class="b-card"><span class="b-badge code">Code</span><h3 class="b-h3" style="margin:12px 0 6px">Python for beginners</h3><p style="margin:0 0 16px">From the first line to small programs.</p><a class="b-btn b-btn-secondary b-btn-sm" href="#">View course</a></article>
+</div>
+
+<h2>Tabs, form, alerts</h2>
+<div class="b-tabs" role="tablist"><button role="tab" aria-selected="true">All</button><button role="tab" aria-selected="false">Film</button><button role="tab" aria-selected="false">Design</button><button role="tab" aria-selected="false">Code</button></div>
+<p></p>
+<div class="b-field"><label for="sg1">Email</label><input id="sg1" type="email" placeholder="you@example.com"></div>
+<p></p><div class="b-alert ok">Saved. Your certificate is ready.</div><p></p><div class="b-alert warn">This course opens soon.</div>
+
+<h2>Rules</h2>
+<ul>
+<li>Two fonts only: Vazirmatn (Persian) and Inter (Latin).</li>
+<li>Spacing only from the 4px scale. Section padding at least 64px.</li>
+<li>One primary button per screen area. Primary is always Serene Blue.</li>
+<li>Discipline colours only on badges, icon chips and thin accents, never big backgrounds.</li>
+<li>Icons: one style, 2px stroke, 20px default. Images: fixed ratios 16:9, 4:3 or 1:1.</li>
+<li>Text contrast at least 4.5:1, tap targets at least 44px, no horizontal scroll.</li>
+</ul>
+</main>
+</body></html>
