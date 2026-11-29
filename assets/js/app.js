@@ -19,7 +19,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SAFE_URL = u => /^https:\/\//i.test(u || "") ? u : "";
 
 /* ---------- preferences ---------- */
-let lang = /^(fa|ps|prs)/i.test(navigator.language || "") ? "fa" : "en", PS = false; /* PS = Pashto text on top of the Persian-script layout (rtl) */
+let lang = "fa", PS = false; /* PS = Pashto text on top of the Persian-script layout (rtl) */
 const cn = navigator.connection || {};
 let lite = still || cn.saveData === true || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2);
 try {
