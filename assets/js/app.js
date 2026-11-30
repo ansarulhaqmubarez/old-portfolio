@@ -298,7 +298,7 @@ function renderAbout() {
         <h1 class="ph1">${esc(tx(S.name))}</h1><p class="ab-lead">${esc(intro)}</p>
         <div class="ac-cta"><a class="btn go" href="contact.html">${esc(T_.abCta)}</a><a class="btn" href="portfolio.html">${esc(T_.abWk)}</a></div>
       </div>
-      <div class="about-wordmark" aria-label="Ansarulhaq Mubarez"><span class="about-monogram" aria-hidden="true">AM</span><span class="about-wordmark-name">ANSULHAQ MUBAREZ</span><span class="about-wordmark-caption">CREATIVE PORTFOLIO</span></div>
+      <div class="about-wordmark" aria-label="Ansarulhaq Mubarez"><span class="about-monogram" aria-hidden="true">AM</span><span class="about-wordmark-name">ANSARULHAQ MUBAREZ</span><span class="about-wordmark-caption">CREATIVE PORTFOLIO</span></div>
     </section>
     ${uniqueTools.length ? `<section class="ab-tools"><div><p class="ab-eyebrow">${esc(lang === "fa" ? "ابزارهای تأییدشده" : "TOOLS")}</p><h2>${esc(lang === "fa" ? "ابزارهایی در مسیر کار" : "Tools in my workflow")}</h2></div><ul class="chips">${uniqueTools.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
     <section class="ab-bottom"><p>${esc(lang === "fa" ? "برای دیدن کارهای منتشرشده، به بخش نمونه‌کارها بروید." : "Explore the portfolio to see the work currently published.")}</p><a href="portfolio.html">${esc(T_.abWk)} →</a></section>`;
