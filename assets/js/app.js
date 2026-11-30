@@ -249,29 +249,27 @@ async function copyText(text, btn) {
 /* ---------- printable CV (built only from verified data in content.js) ---------- */
 function renderCV() {
   const T_ = T(); document.title = T_.cvT + " | " + tx(S.name);
-  const tools = [...new Set([].concat((S.skills && S.skills.video) || [], (S.skills && S.skills.design) || [])
-    .map(x => Array.isArray(x) ? x[1] : x).concat(S.cvTools || []).filter(Boolean))];
-  const certs = (S.certs || []).filter(c => c && /^confirmed-/.test(c.id || "") && c.title && c.issuer);
+  const sk = [...(S.skills.video || []), ...(S.skills.design || [])].map(x => x[1]).concat(S.cvTools || []);
+  const certs = (S.cvCerts || []).map(id => S.certs.find(c => c.id === id)).filter(Boolean);
   const links = (S.socials || []).filter(s => s.show && SAFE_URL(s.url)).slice(0, 5);
-  const intro = lang === "fa"
-    ? "نمایه‌ای از نمونه‌کارهای منتشرشده، ابزارهای کاری و چهار گواهی آموزشی تأییدشده."
-    : "A concise profile of published creative work, working tools and four confirmed learning certificates.";
-  const side = `<aside class="cvx-s"><div class="cvx-monogram" aria-hidden="true">AM</div><h1>${esc(tx(S.name))}</h1>
-    <h2>${esc(lang === "fa" ? "ارتباط" : "Contact")}</h2><ul class="cvx-c"><li><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></li>${S.phone ? `<li dir="ltr">${esc(S.phone)}</li>` : ""}${links.map(l => `<li dir="ltr"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.url.replace(/^https?:\/\/(www\.)?/, ""))}</a></li>`).join("")}</ul>
-    ${tools.length ? `<h2>${esc(lang === "fa" ? "ابزارها" : "Tools")}</h2><ul class="cvx-chips">${tools.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</aside>`;
-  const main = `<div class="cvx-m"><section class="cvx-b"><p class="ab-eyebrow">${esc(lang === "fa" ? "نمایه حرفه‌ای" : "PROFILE")}</p><h2>${esc(T_.cvSum)}</h2><p>${esc(intro)}</p></section>
-    ${certs.length ? `<section class="cvx-b"><h2>${esc(T_.cvCe)}</h2><ul class="cvl">${certs.map(c => `<li><b>${esc(LV(c.title))}</b><span>${esc(LV(c.issuer))}</span></li>`).join("")}</ul></section>` : ""}
-    <section class="cvx-b"><h2>${esc(lang === "fa" ? "نمونه‌کارها" : "Selected work")}</h2><p>${esc(lang === "fa" ? "برای مشاهدهٔ کارهای منتشرشده و دسته‌بندی‌شده، صفحهٔ نمونه‌کارها را ببینید." : "Visit the portfolio page to explore the published work and its categories.")}</p><a class="btn" href="portfolio.html">${esc(T_.abWk)}</a></section></div>`;
-  $("#cv").innerHTML = `<div class="cv-bar"><a class="back" href="index.html">${lang === "fa" ? "→" : "←"} ${esc(T_.wkBack)}</a><div class="cv-actions"><button type="button" class="btn go" id="cvPrint">${esc(T_.cvPrint)}</button><button type="button" class="btn" id="cvPdf">${esc(lang === "fa" ? "ساخت PDF" : "Create PDF")}</button></div></div><article class="cvp cvx cvx-modern cv-verified">${side}${main}</article>`;
+  const CT = ["modern", "classic", "compact"]; let ct = "modern"; try { const v = localStorage.getItem("am-cvt"), d = (JSON.parse(localStorage.getItem("am-design") || "{}") || {}).cv_tpl; ct = CT.includes(v) ? v : (CT.includes(d) ? d : "modern"); } catch (e) {}
+  const CN = lang === "fa" ? { modern: "مدرن", classic: "کلاسیک", compact: "فشرده", st: "قالب رزومه" } : { modern: "Modern", classic: "Classic", compact: "Compact", st: "Résumé style" };
+  const side = `<div class="cvx-s"><img src="assets/img/me-sq.webp" width="120" height="120" alt=""><h1>${esc(tx(S.name))}</h1><p class="cvr">${esc(tx(S.roles))}</p>
+    <h2>${esc(lang === "fa" ? "تماس" : "Contact")}</h2><ul class="cvx-c"><li>${esc(tx(S.city))}</li><li><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></li>${S.phone ? `<li dir="ltr">${esc(S.phone)}</li>` : ""}${links.map(l => `<li dir="ltr">${esc(l.url.replace(/^https?:\/\/(www\.)?/, ""))}</li>`).join("")}</ul>
+    <h2>${esc(T_.cvSk)}</h2><ul class="cvx-chips">${sk.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <h2>${esc(T_.cvLg)}</h2><ul class="cvx-chips">${(S.languages || []).map(l => `<li>${esc(tx(l))}</li>`).join("")}</ul></div>`;
+  const main = `<div class="cvx-m"><section class="cvx-b"><h2>${esc(T_.cvSum)}</h2><p>${esc(tx(S.about))}</p></section>
+    <section class="cvx-b"><h2>${esc(T_.cvExp)}</h2><ol class="cvx-tl">${(S.experience || []).map(x => `<li><div class="cvt"><b>${esc(x.org)}</b><span>${esc(tx(x.when))}</span></div><p class="cvs">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>
+    <section class="cvx-b"><h2>${esc(T_.cvEdu)}</h2>${(S.education || []).map(e => `<div class="cvi2"><div class="cvt"><b>${esc(tx(e.school))}</b><span>${esc(tx(e.status))}</span></div><p class="cvs">${esc(tx(e.field))}</p></div>`).join("")}</section>
+    ${certs.length ? `<section class="cvx-b"><h2>${esc(T_.cvCe)}</h2><ul class="cvl">${certs.map(c => `<li><b>${esc(LV(c.title))}</b> · ${esc(LV(c.issuer))}${c.year ? " · " + esc(c.year) : ""}</li>`).join("")}</ul><p class="cvn">${esc(T_.cvNote)}</p></section>` : ""}</div>`;
+  $("#cv").innerHTML = `<div class="cv-bar"><a class="back" href="index.html">${lang === "fa" ? "→" : "←"} ${esc(T_.wkBack)}</a><div class="cvx-sw" role="group" aria-label="${esc(CN.st)}">${CT.map(k => `<button type="button" class="btn" data-ct="${k}" aria-pressed="${k === ct}">${esc(CN[k])}</button>`).join("")}</div><button type="button" class="btn go" id="cvPrint">${esc(T_.cvPrint)}</button></div>
+  <article class="cvp cvx cvx-${ct}">${side}${main}</article>`;
+  $$("[data-ct]", $("#cv")).forEach(b => b.onclick = () => { try { localStorage.setItem("am-cvt", b.dataset.ct); } catch (e) {} renderCV(); const n = $('[data-ct="' + b.dataset.ct + '"]'); if (n) n.focus(); });
   $("#cvPrint").onclick = () => window.print();
-  $("#cvPdf").onclick = () => {
-    const el = $("#cv .cvx"), b = $("#cvPdf"), label = b.textContent;
-    if (!el) return; b.disabled = true; b.textContent = lang === "fa" ? "در حال ساخت…" : "Building…";
-    const run = () => window.__pdf.fromElement(el, "CV-Ansarulhaq-Mubarez.pdf", { fit: false })
-      .catch(() => alert(lang === "fa" ? "ساخت PDF انجام نشد؛ از چاپ استفاده کن." : "Could not build the PDF; use Print instead."))
-      .then(() => { b.disabled = false; b.textContent = label; });
-    if (window.__pdf) run(); else { const sc = document.createElement("script"); sc.src = "assets/js/pdf.js"; sc.onload = run; document.head.appendChild(sc); }
-  };
+  { const pb = document.createElement("button"); pb.type = "button"; pb.className = $("#cvPrint").className; pb.id = "cvPdf"; pb.textContent = lang === "fa" ? "دانلود فایل PDF" : "Download PDF file"; $("#cvPrint").after(pb);
+    pb.onclick = () => { const el = $("#cv .cvx"), lab = pb.textContent; if (!el) return; pb.disabled = true; pb.textContent = lang === "fa" ? "در حال ساخت PDF…" : "Building PDF…";
+      const run = () => window.__pdf.fromElement(el, "CV-Ansarulhaq-Mubarez.pdf", { fit: false }).catch(() => alert(lang === "fa" ? "ساخت PDF نشد. از دکمهٔ چاپ استفاده کن." : "Could not build the PDF. Use Print.")).then(() => { pb.disabled = false; pb.textContent = lab; });
+      if (window.__pdf) run(); else { const sc = document.createElement("script"); sc.src = "assets/js/pdf.js"; sc.onload = run; document.head.appendChild(sc); } }; }
 }
 
 /* ---------- academy landing page ---------- */
@@ -286,22 +284,13 @@ const AC2 = {
 let acLvl = "all", acSub = "all", acQ = "", acSort = "0";
 function renderAbout() {
   const T_ = T(); document.title = T_.abT + " | " + tx(S.name);
-  const tools = [].concat((S.skills && S.skills.video) || [], (S.skills && S.skills.design) || [])
-    .map(x => Array.isArray(x) ? x[1] : x).concat(S.cvTools || []).filter(Boolean);
-  const uniqueTools = [...new Set(tools)];
-  const intro = lang === "fa"
-    ? "این وب‌سایت نمایی روشن از مسیر خلاقانه، نمونه‌کارهای منتشرشده و ابزارهایی است که در کارهای تصویری و طراحی استفاده می‌کنم."
-    : "This website brings together selected creative work and the tools used across visual storytelling, editing and design.";
   $("#about").innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(T_.abT)}</span></nav>
-    <section class="ab-editorial">
-      <div class="ab-copy"><p class="ab-eyebrow">${esc(lang === "fa" ? "درباره من" : "ABOUT")}</p>
-        <h1 class="ph1">${esc(tx(S.name))}</h1><p class="ab-lead">${esc(intro)}</p>
-        <div class="ac-cta"><a class="btn go" href="contact.html">${esc(T_.abCta)}</a><a class="btn" href="portfolio.html">${esc(T_.abWk)}</a></div>
-      </div>
-      <div class="about-wordmark" aria-label="Ansarulhaq Mubarez"><span class="about-monogram" aria-hidden="true">AM</span><span class="about-wordmark-name">ANSARULHAQ MUBAREZ</span><span class="about-wordmark-caption">CREATIVE PORTFOLIO</span></div>
-    </section>
-    ${uniqueTools.length ? `<section class="ab-tools"><div><p class="ab-eyebrow">${esc(lang === "fa" ? "ابزارهای تأییدشده" : "TOOLS")}</p><h2>${esc(lang === "fa" ? "ابزارهایی در مسیر کار" : "Tools in my workflow")}</h2></div><ul class="chips">${uniqueTools.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
-    <section class="ab-bottom"><p>${esc(lang === "fa" ? "برای دیدن کارهای منتشرشده، به بخش نمونه‌کارها بروید." : "Explore the portfolio to see the work currently published.")}</p><a href="portfolio.html">${esc(T_.abWk)} →</a></section>`;
+  <section class="ac-hero"><div class="ac-t"><span class="lbl">${esc(tx(S.roles))}</span><h1 class="ph1">${esc(tx(S.name))}</h1><p>${esc(tx(S.about))}${S.about.sample ? " " + pill(true) : ""}</p>
+    <div class="ac-cta"><a class="btn go" href="index.html#contact">${esc(T_.abCta)}</a><a class="btn" href="works.html">${esc(T_.abWk)}</a></div></div>
+    <div class="ac-ph" aria-hidden="true"><span class="ac-ring"></span><span class="ac-dot"></span><div class="ac-arch"><img src="assets/img/me.webp" alt="" width="954" height="959"></div></div></section>
+  <section class="ac-sec"><h2>${esc(T_.nEdu)}</h2><div class="ac-grid">${(S.education || []).map(e => `<article class="ac-card"><h3>${esc(tx(e.school))}</h3><p>${esc(tx(e.field))}</p><span class="lbl">${esc(tx(e.status))}</span></article>`).join("")}</div></section>
+  <section class="ac-sec"><h2>${esc(T_.nExp)}</h2><ol class="tlv">${(S.experience || []).map(x => `<li><span class="lbl">${esc(tx(x.when))}</span><h3>${esc(x.org)}</h3><p class="rl">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>
+  <section class="ac-sec"><h2>${esc(T_.abLg)}</h2><ul class="chips">${(S.languages || []).map(l => `<li>${esc(tx(l))}</li>`).join("")}</ul></section>`;
 }
 function renderServices() {
   const T_ = T(); document.title = T_.svT + " | " + tx(S.name);
