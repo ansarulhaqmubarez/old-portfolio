@@ -13,13 +13,13 @@
   var ST = fa ? {
     gT: "نمونه‌کار طراحی گرافیک", gS: "پوستر، برند، بنر و چاپ. روی هر طرح بزن تا بزرگ ببینی.", all: "همه", n: "طرح",
     cats: { poster: "پوستر", academy: "آموزشی", banner: "بنر", brand: "برند", print: "چاپی" },
-    cT: "گواهی‌ها", cS: "گواهی‌های گذراندن دوره، با نام برگزارکننده و سال.", cn: "گواهی", feat: "برگزیده",
+    cT: "گواهی‌ها", cS: "چهار گواهی تأییدشده؛ فایل اصلی و پیوند بررسی هر مورد پس از دریافت اضافه می‌شود.", cn: "گواهی", feat: "برگزیده",
     ccats: { cs: "علوم کامپیوتر", design: "طراحی", film: "فیلم", lang: "زبان", biz: "کسب‌وکار", community: "جامعه", work: "کار" },
     cl: "بستن", pv: "قبلی", nx: "بعدی", home: "خانه", ver: "تأیید گواهی", by: "صادرکننده"
   } : {
     gT: "Graphic design showcase", gS: "Posters, brand, banners and print. Tap any design to view it large.", all: "All", n: "designs",
     cats: { poster: "Posters", academy: "Academy", banner: "Banners", brand: "Brand", print: "Print" },
-    cT: "Certificates", cS: "Course completion certificates, with issuer and year.", cn: "certificates", feat: "Featured",
+    cT: "Certificates", cS: "Four owner-confirmed records. Original files and verification links will be added when supplied.", cn: "certificates", feat: "Featured",
     ccats: { cs: "Computer science", design: "Design", film: "Film", lang: "Language", biz: "Business", community: "Community", work: "Work" },
     cl: "Close", pv: "Previous", nx: "Next", home: "Home", ver: "Verify certificate", by: "Issued by"
   };
@@ -42,8 +42,9 @@
     var g = document.getElementById("spg");
     g.innerHTML = list.map(function (x, i) {
       var t = esc(title(x));
+      var date = x.date ? (function () { try { return new Date(x.date + "T12:00:00").toLocaleDateString(fa ? "fa-AF-u-ca-gregory" : "en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return x.date; } })() : (x.year ? String(x.year) : "");
       if (isG) return '<button type="button" class="sp-g" data-i="' + i + '" style="--d:' + Math.min(i, 24) * 40 + 'ms" aria-label="' + t + '"><img src="' + src(x, true) + '" alt="' + t + '" loading="lazy" width="' + (x.w || 640) + '" height="' + (x.h || 640) + '"><span class="sp-cap">' + esc(CATS[x.cat] || "") + "</span></button>";
-      return '<article class="sp-c sp-c-text" style="--d:' + Math.min(i, 24) * 40 + 'ms"><span class="sp-ci sp-ci-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h14l9 9v27H14z"/><path d="M28 5v10h9M20 25h11M20 31h11M20 37h7"/></svg></span><span class="sp-ct"><b>' + t + "</b><small>" + esc(lv(x.issuer)) + '</small><span class="sp-c-note">' + esc(fa ? "گواهی تکمیل دوره" : "Course completion certificate") + "</span></span></article>";
+      return '<article class="sp-c sp-c-text" style="--d:' + Math.min(i, 24) * 40 + 'ms"><span class="sp-ci sp-ci-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h14l9 9v27H14z"/><path d="M28 5v10h9M20 25h11M20 31h11M20 37h7"/></svg></span><span class="sp-ct"><b>' + t + "</b><small>" + esc(lv(x.issuer) + (date ? " · " + date : "")) + '</small><span class="sp-c-note">' + esc(fa ? "گواهی تکمیل دوره" : "Course completion certificate") + "</span></span></article>";
     }).join("");
   }
   function show(i) {
@@ -55,7 +56,7 @@
       lb.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (b) { e.stopPropagation(); if (b.dataset.a === "x") close(); else show(cur + (b.dataset.a === "n" ? 1 : -1)); } else if (e.target === lb) close(); });
     }
     var im = lb.querySelector("img"); im.src = src(x); im.alt = title(x);
-    var cap = lb.querySelector("figcaption"); cap.textContent = title(x) + (isG ? "" : (x.issuer ? " · " + lv(x.issuer) : "") + (x.year ? " · " + x.year : ""));
+    var cap = lb.querySelector("figcaption"); cap.textContent = title(x) + (isG ? "" : (x.issuer ? " · " + lv(x.issuer) : "") + (x.date ? " · " + x.date : (x.year ? " · " + x.year : "")));
     if (!isG && /^https:\/\//i.test(x.verifyUrl || "")) { var a = document.createElement("a"); a.href = x.verifyUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = " · " + ST.ver; cap.appendChild(a); }
     lb.hidden = false; document.documentElement.style.overflow = "hidden"; lb.querySelector(".sp-x").focus();
   }
