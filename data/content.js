@@ -349,7 +349,7 @@ window.SITE = {
   cvPdf: "",
   booking: "",   /* paste a Cal.com / TidyCal link here to turn on booking */
 
-  draftCerts: 
+  draftCerts: [
     { id: "c1", img: true, cat: "cs", title: "AI for Beginners", issuer: "HP LIFE", year: 2026, verifyUrl: "" },
     { id: "c2", img: true, cat: "cs", title: "Master ChatGPT", issuer: "Uniathena", year: 2026, verifyUrl: "" },
     { id: "c3", img: true, featured: true, cat: "design", title: "Brand Design", issuer: "atingi (UNESCO, EU)", year: 2026, verifyUrl: "" },
@@ -400,7 +400,7 @@ window.SITE = {
     { id:"confirmed-google-ai", img:false, featured:true, cat:"cs", title:"Introduction to AI", issuer:"Google", year:null, verifyUrl:"" },
     { id:"confirmed-google-cybersecurity", img:false, featured:true, cat:"cs", title:"Foundations of Cybersecurity", issuer:"Google", year:null, verifyUrl:"" },
     { id:"confirmed-calarts-design", img:false, featured:true, cat:"design", title:"Fundamentals of Graphic Design", issuer:"CalArts", year:null, verifyUrl:"" }
-  ]
+  ],
 
   /* Real awards, festival selections and screenings only. While empty, the section stays hidden.
      Example: { title:{fa:"",en:"Official Selection"}, event:"Festival name", year:2026, url:"https://..." } */
