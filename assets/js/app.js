@@ -457,31 +457,16 @@ const VT = {
     note: "This is a course completion certificate from Ansarulhaq Mubarez. It is not a university degree." }
 };
 function renderVerify() {
-  const L = VT[lang], T_ = T(), root = $("#verify"); document.title = L.t + " | " + tx(S.name);
-  const code0 = (new URLSearchParams(location.search).get("code") || "").replace(/[^\w-]/g, "").slice(0, 24).toUpperCase();
-  root.innerHTML = `${crumbHTML(T_, L.t)}<h1 class="ph1">${esc(L.h)}</h1><p class="muted">${esc(L.p)}</p>
-    <form id="vf" class="vform" novalidate><label>${esc(L.code)}<input name="code" dir="ltr" maxlength="24" autocomplete="off" value="${esc(code0)}" required></label><button class="btn go" type="submit">${esc(L.go)}</button></form>
-    <div id="vres" role="status" aria-live="polite"></div>`;
-  const res = $("#vres", root);
-  const check = async code => {
-    code = code.replace(/[^\w-]/g, "").toUpperCase(); if (code.length < 4) return;
-    if (!SB.on()) { res.innerHTML = `<p class="fstatus err">${esc(L.err)}</p>`; return; }
-    res.innerHTML = `<p class="muted">…</p>`;
-    let r; try { r = await SB.send("POST", "rpc/verify_certificate", { p_code: code }); } catch (e) { res.innerHTML = `<p class="fstatus err">${esc(L.err)}</p>`; return; }
-    const x = Array.isArray(r) ? r[0] : null; if (!x) { res.innerHTML = `<p class="fstatus err">${esc(L.none)}</p>`; return; }
-    const ct = x.course_title && typeof x.course_title === "object" ? (x.course_title[lang] || x.course_title.en || x.course_title.fa || "") : String(x.course_title || "");
-    let dt = ""; try { dt = new Date(x.issued_at).toLocaleDateString(lang === "fa" ? "fa-AF-u-ca-gregory" : "en-GB", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
-    const ok = x.status === "valid", url = location.origin + location.pathname.replace(/[^/]*$/, "") + "verify.html?code=" + encodeURIComponent(code);
-    const li = ok ? "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=" + encodeURIComponent(ct + " | " + tx(S.name)) + "&organizationName=" + encodeURIComponent(tx(S.name) + " Academy") + "&certId=" + encodeURIComponent(code) + "&certUrl=" + encodeURIComponent(url) : "";
-    res.innerHTML = '<div id="vcm"></div>';
-    SB.send("POST", "rpc/certificate_proof", { p_code: code }).then(r2 => { const z = Array.isArray(r2) ? r2[0] : null; if (!z || !z.cert_no) return; const pp = document.createElement("p"); pp.className = "muted vproof"; pp.dir = "ltr"; pp.style.wordBreak = "break-all"; pp.textContent = (lang === "fa" ? "Certificate No: " : "Certificate No: ") + z.cert_no + (/^[0-9a-f]{64}$/.test(z.sha256 || "") ? "  |  SHA-256: " + z.sha256 : ""); res.appendChild(pp); }).catch(() => {});
-    const mountC = () => window.__cert ? window.__cert.mount($("#vcm", res), { lang, name: x.full_name, course: ct, date: dt, code, ok, url, li, title: ct + " | " + tx(S.name) }) : null;
-    if (window.__cert) mountC(); else { const sc = document.createElement("script"); sc.src = "assets/js/certs.js"; sc.onload = mountC; document.head.appendChild(sc); }
-  };
-  $("#vf", root).addEventListener("submit", e => { e.preventDefault(); const c = e.target.elements.code.value; history.replaceState(null, "", "?code=" + encodeURIComponent(c.trim())); check(c); });
-  if (code0) check(code0);
+  const fa = lang === "fa", T_ = T(), root = $("#verify");
+  const title = fa ? "تأیید آنلاین گواهی‌ها هنوز فعال نیست" : "Online certificate verification is not available yet";
+  const body = fa
+    ? "در صفحهٔ گواهی‌ها فقط چهار مورد تأییدشده نمایش داده می‌شود. تا زمانی که فایل‌های اصلی و کدهای رسمی فراهم نشوند، بررسی آنلاین، QR و صدور گواهی از این صفحه فعال نیست."
+    : "The certificates page lists only four owner-confirmed records. Online checks, QR verification and certificate issuance remain unavailable until the original files and official codes are supplied.";
+  document.title = (fa ? "وضعیت تأیید گواهی" : "Certificate verification status") + " | " + tx(S.name);
+  root.innerHTML = `${crumbHTML(T_, fa ? "تأیید گواهی" : "Certificate verification")}
+    <section class="academy-soon"><p class="ab-eyebrow">${esc(fa ? "در حال آماده‌سازی" : "IN PREPARATION")}</p><h1 class="ph1">${esc(title)}</h1>
+      <p class="academy-soon-lead">${esc(body)}</p><div class="ac-cta"><a class="btn go" href="certificates.html">${esc(fa ? "دیدن گواهی‌ها" : "View certificates")}</a><a class="btn" href="contact.html">${esc(T_.abCta)}</a></div></section>`;
 }
-
 const DT = {
   fa: { t: "داشبورد من", c: "دوره‌های ثبت‌نام‌شده", l: "درس‌های کامل‌شده", w: "زمان دیدن ویدیو", k: "گواهی‌ها", b: "بهترین نمره آزمون پایانی", d: "آخرین روز یادگیری", h: "ساعت", m: "دقیقه", lid: "شناسه دانشجو", tOv: "داشبورد", tLe: "یادگیری و نتایج", tCe: "گواهی‌ها", tPr: "پروفایل و امنیت", cont: "ادامه درس", exam: "رفتن به آزمون", cert: "دیدن گواهی", qz: "آزمونک", fn: "آزمون پایانی" },
   en: { t: "My dashboard", c: "Enrolled courses", l: "Lessons completed", w: "Video watch time", k: "Certificates", b: "Best final exam score", d: "Last learning day", h: "h", m: "min", lid: "Learner ID", tOv: "Dashboard", tLe: "Learning and results", tCe: "Certificates", tPr: "Profile and security", cont: "Continue lesson", exam: "Go to the exam", cert: "View certificate", qz: "Quiz", fn: "Final exam" }
