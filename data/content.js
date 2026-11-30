@@ -472,7 +472,7 @@ window.SITE = {
       privacyTitle: "حریم خصوصی و حقوق",
       notFoundTitle: "این صفحه پیدا نشد", notFoundText: "آدرس را بررسی کن یا به صفحه اصلی برگرد.",
       foot: "© " + new Date().getFullYear() + " آکادمی سینه‌کد",
-      fCopy: "© " + new Date().getFullYear() + " آکادمی سینه‌کد · انصارالحق مبارز · همهٔ حقوق محفوظ است.", privacy: "حریم خصوصی", press: "کیت رسانه‌ای",
+      fCopy: "© " + new Date().getFullYear() + " انصارالحق مبارز · همهٔ حقوق محفوظ است.", privacy: "حریم خصوصی", press: "کیت رسانه‌ای",
       noscript: "برای دیدن این سایت جاوااسکریپت را روشن کن."
     },
     en: {
@@ -505,7 +505,7 @@ window.SITE = {
       privacyTitle: "Privacy and rights",
       notFoundTitle: "This page was not found", notFoundText: "Check the address or return to the home page.",
       foot: "© " + new Date().getFullYear() + " CineCode Academy",
-      fCopy: "© " + new Date().getFullYear() + " CineCode Academy · Ansarulhaq Mubarez · All rights reserved.", privacy: "Privacy", press: "Press kit",
+      fCopy: "© " + new Date().getFullYear() + " Ansarulhaq Mubarez · All rights reserved.", privacy: "Privacy", press: "Press kit",
       noscript: "Turn on JavaScript to view this site."
     }
   }
