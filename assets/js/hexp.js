@@ -9,7 +9,8 @@ const KIND = {
   experience: { sec: "experience", list: "xpList", card: x => ({ w: tx(x.when), h: x.org, r: tx(x.role), t: tx(x.text) }) },
   education: { sec: "education", list: "edList", card: x => ({ w: tx(x.status), h: tx(x.school), r: tx(x.field), t: "" }) }
 };
-const rows = { experience: (S.experience || []).slice(), education: (S.education || []).slice() };
+// Public resume rows are empty by default; only non-hidden records from the admin resume table are published.
+const rows = { experience: [], education: [] };
 function draw() {
   Object.keys(KIND).forEach(k => {
     const sec = document.getElementById(KIND[k].sec), list = document.getElementById(KIND[k].list); if (!sec || !list) return;
