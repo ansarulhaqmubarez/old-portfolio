@@ -567,3 +567,13 @@ html body #site-footer .fbar{background:transparent!important;border:0!important
 html body #site-footer .ft-qr{display:none!important}
 html[data-theme=dark] body #site-footer .fbar,:root[data-theme=dark] body #site-footer .fbar{border-top-color:#27315A!important}
 html body #site-footer .fbar-in{padding:16px 0!important}
+/* v216 — moving certificates strip (pauses on hover, respects reduced motion) */
+.ct-list.ct-mq{display:flex;gap:14px;overflow:hidden;width:max-content;max-width:none;animation:ctmq var(--ct-dur,60s) linear infinite;margin-inline:0}
+#certs-home:has(.ct-mq) .wrap,#certs-home:has(.ct-mq)>div{overflow:hidden}
+.ct-list.ct-mq .ct-i{flex:0 0 270px}
+.ct-list.ct-mq:hover{animation-play-state:paused}
+@keyframes ctmq{to{transform:translateX(-50%)}}
+html[dir=rtl] .ct-list.ct-mq{animation-name:ctmqr}
+@keyframes ctmqr{to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.ct-list.ct-mq{animation:none;width:auto;flex-wrap:wrap}.ct-list.ct-mq .ct-i[aria-hidden]{display:none}}
+.ct-list.ct-mq,.ct-list.ct-mq.rv{opacity:1!important;transform:none}.ct-list.ct-mq{transform:none}#certs-home .max-w-7xl:has(.ct-mq){overflow:hidden}
