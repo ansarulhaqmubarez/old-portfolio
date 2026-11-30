@@ -23,7 +23,7 @@ function certs() {
   const sec = document.getElementById("certs-home"), list = document.getElementById("ctList"); if (!list || !sec) return;
   const all = (Array.isArray(S.certs) ? S.certs : []).filter(c => c && !c.sample && tx(c.title));
   sec.hidden = !all.length;
-  const one = all.map(c => `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span></div></li>`).join("");
+  const one = all.map(c => { let date = ""; try { date = c.date ? new Date(c.date + "T12:00:00").toLocaleDateString(lang() === "fa" ? "fa-AF-u-ca-gregory" : "en-GB", { day: "numeric", month: "long", year: "numeric" }) : (c.year ? String(c.year) : ""); } catch (e) {} return `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span>${date ? `<small class="ct-date">${esc(date)}</small>` : ""}</div></li>`; }).join("");
   list.classList.toggle("ct-mq", all.length > 4);
   list.style.setProperty("--ct-dur", Math.max(30, all.length * 4) + "s");
   list.innerHTML = all.length > 4 ? one + one.replace(/<li /g, '<li aria-hidden="true" ') : one;
