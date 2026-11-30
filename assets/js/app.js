@@ -1523,7 +1523,9 @@ function setupVHero() {
 }
 
 buildChrome();
-window.__pfCtx = () => ({ S, lang, tx, esc, $, $$, gsrc, T: T(), wkOpen, setList: l => { WKLIST = l; } });
+window.__pfCtx = () => ({ S, lang, tx, esc, $, $, gsrc, T: T(), wkOpen, setList: l => { WKLIST = l; } });
+// Keep legacy education and experience records parked; the published admin resume table repopulates these arrays below.
+if (PAGE !== "admin") { S.education = []; S.experience = []; }
 renderAll();
 /* admin-edited texts (table site_content). Only localized {fa,en} texts and a short allowlist of contact fields can be overridden. */
 {
