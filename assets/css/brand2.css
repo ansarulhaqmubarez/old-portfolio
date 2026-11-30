@@ -504,3 +504,22 @@ main.page .pjl-slots{border:1px solid #E6EAF5;border-radius:18px;background:#fff
 :root[data-theme=dark] main.page .pjd-f dd,:root[data-theme=dark] main.page .pjc{color:#EEF2FF}
 :root[data-theme=dark] main.page .pjd-f>div{border-color:#27315A!important}
 :root[data-theme=dark] main.page .pjd-nav{border-color:#27315A}
+
+/* v211 — home 12-section additions: academy coming-soon card, confirmed certificates, personal photo slot */
+.cs-sec,.ct-sec{padding-block:clamp(28px,4vw,52px)!important}
+.cs-card{display:grid;grid-template-columns:1fr minmax(0,320px);gap:28px;align-items:center;padding:clamp(22px,3.4vw,44px);border-radius:28px;background:radial-gradient(60% 90% at 100% 0%,rgba(232,121,159,.16),transparent 60%),radial-gradient(50% 80% at 0% 100%,rgba(245,158,107,.14),transparent 60%),linear-gradient(135deg,#F4F7FF,#FAF5F7);border:1px solid #E6EAF5}
+.cs-k{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#3057CF}
+.cs-topics{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.cs-topics li{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #E6EAF5;font-size:13.5px;font-weight:600;color:#1E2A4A}
+.cs-art{width:100%;height:auto;border-radius:20px}
+@media(max-width:820px){.cs-card{grid-template-columns:1fr}.cs-art{max-width:260px;margin-inline:auto}}
+.ct-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:22px 0 0;padding:0}
+.ct-i{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #E6EAF5}
+.ct-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#EEF3FF;color:#3057CF}
+.ct-ic svg{width:22px;height:22px}
+.ct-i b{display:block;color:#1E2A4A;font-size:15px}.ct-i span:not(.ct-ic){font-size:13.5px;color:#55617D}
+:root[data-theme=dark] .cs-card{background:radial-gradient(60% 90% at 100% 0%,rgba(232,121,159,.16),transparent 60%),linear-gradient(135deg,#141B33,#0F1630);border-color:#27315A}
+:root[data-theme=dark] .cs-k{color:#9DB7FF}
+:root[data-theme=dark] .cs-topics li,:root[data-theme=dark] .ct-i{background:#141B33;border-color:#27315A;color:#EEF2FF}
+:root[data-theme=dark] .ct-ic{background:#1B2442;color:#9DB7FF}
+:root[data-theme=dark] .ct-i b{color:#EEF2FF}:root[data-theme=dark] .ct-i span:not(.ct-ic){color:#AEB8D6}
