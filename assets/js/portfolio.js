@@ -7,14 +7,14 @@
   var fl = "all", sp = "all", lim = 24;
   var safe = function (u) { return /^https:\/\/[^\s"'<>]+$/i.test(u || "") ? u : ""; };
   var L = function () { var f = lang === "fa"; return f ? {
-    t: "نمونه‌کارهای خلاقانه من", h: "فیلم، تدوین، طراحی گرافیک و آموزش", d: "این صفحه کارهای واقعی من را بر اساس رشته دسته‌بندی می‌کند. هر بخشی که هنوز کار منتشرشده ندارد، صادقانه خالی نشان داده می‌شود.", go: "دیدن کارها",
+    t: "نمونه‌کارهای خلاقانه من", h: "آرشیوی از کارهای واقعی و منتخب", d: "در حال حاضر مجموعهٔ طراحی‌های گرافیک منتشر شده است. بخش‌های دیگر تا زمان آماده‌شدن نمونه‌کار واقعی، شفاف و بدون پروژهٔ نمایشی باقی می‌مانند.", go: "کاوش در نمونه‌کارها",
     sel: "کارهای منتخب", all: "همه کارها", va: "دیدن همه", ex: "کاوش بر اساس رشته", cnt: "کار", noW: "هنوز کار منتشرشده‌ای در این رشته اضافه نشده است.", noWh: "این بخش پس از افزودن نمونه‌کار واقعی پر می‌شود.",
     cs: "پروژه‌ها و مطالعه موردی", csE: "هنوز مطالعه موردی کاملی ثبت نشده است. پروژه‌های واقعی با جزئیات (نقش، ابزار، فرایند، خروجی) پس از ارائه اضافه می‌شوند.", csA: "صفحه پروژه‌ها",
     so: "محتوای شبکه‌های اجتماعی", soE: "هنوز پستی در فید ثبت نشده است. پست‌ها به‌صورت دستی ثبت می‌شوند؛ تا آن زمان کانال‌های رسمی را ببینید.", soO: "باز کردن در", chan: "کانال‌های رسمی",
     sk: "مهارت‌ها در عمل", skD: "ابزارهایی که واقعاً با آن‌ها کار می‌کنم و ارتباطشان با رشته‌ها. بدون درصد؛ فقط با ارجاع به کار واقعی.", skW: "کار مرتبط", skN: "هنوز کار منتشرشده‌ای برای این مهارت ثبت نشده", skF: "فیلتر کارها",
     ar: "مقالات و انتشارات", arE: "هنوز مقاله‌ای منتشر نشده است. وبلاگ و یادداشت‌ها پس از انتشار اولین نوشته اینجا نمایش داده می‌شوند.", arB: "وبلاگ", arN: "یادداشت‌ها", read: "خواندن", share: "اشتراک‌گذاری",
     cv: "رزومه من", cvD: "سوابق، مهارت‌ها و گواهی‌ها در یک صفحه.", cvB: "دانلود رزومه من", cvV: "مشاهده رزومه", cvP: "فایل PDF رزومه هنوز بارگذاری نشده؛ از صفحه رزومه می‌توانید چاپ/ذخیره PDF کنید.", more: "نمایش بیشتر", all2: "همه", zoom: "بزرگ‌نمایی" } : {
-    t: "My Creative Portfolio", h: "Film, editing, graphic design and teaching", d: "This page groups my real work by discipline. Any section without published work is shown honestly as empty.", go: "Explore My Work",
+    t: "My Creative Portfolio", h: "A growing archive of selected real work", d: "The graphic design collection is currently published. Other disciplines stay clearly empty until real work is ready to share.", go: "Explore the portfolio",
     sel: "Selected Works", all: "All Works", va: "View all", ex: "Explore by Discipline", cnt: "works", noW: "No published work has been added to this discipline yet.", noWh: "This section fills in once real work is added.",
     cs: "Projects & Case Studies", csE: "No full case study has been recorded yet. Real projects with details (role, tools, process, output) will be added once provided.", csA: "Projects page",
     so: "Social Content Feed", soE: "No posts have been registered yet. Posts are added manually; until then, see the official channels.", soO: "Open on", chan: "Official channels",
@@ -100,7 +100,7 @@
     function drawGrid() {
       var d = ds.filter(function (x) { return x.id === fl; })[0];
       cur = fl === "all" ? allWorks() : (d ? worksOf(d) : []);
-      grid.innerHTML = cur.length ? cur.slice(0, lim).map(fig).join("") + (cur.length > lim ? '</div><p><button type="button" class="btn" id="pfMore">' + esc(l.more) + ' (' + lim + ' / ' + cur.length + ')</button></p><div hidden>' : "") : '<div class="pjl-empty"><div><p>' + esc(l.noW) + '</p><p class="muted">' + esc(l.noWh) + '</p></div></div>';
+      grid.innerHTML = cur.length ? cur.slice(0, lim).map(fig).join("") + (cur.length > lim ? '<p class="pf-more-wrap"><button type="button" class="btn" id="pfMore">' + esc(l.more) + ' (' + lim + ' / ' + cur.length + ')</button></p>' : "") : '<div class="pjl-empty"><div><p>' + esc(l.noW) + '</p><p class="muted">' + esc(l.noWh) + '</p></div></div>';
     }
     function drawPosts() {
       var box = $("#pfPosts"); if (!box) return;
