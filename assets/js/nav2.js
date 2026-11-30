@@ -36,7 +36,7 @@
     document.documentElement.classList.add("nvd-open"); btn.setAttribute("aria-expanded", "true");
     var f = $(".nvd-x", drawer); if (f) f.focus();
   }
-  function shell() { return '<div class="nvd-p"><div class="nvd-h"><strong>CineCode Academy</strong><button type="button" class="nvd-x" aria-label="Close">✕</button></div>' + build() + "</div>"; }
+  function shell() { return '<div class="nvd-p"><div class="nvd-h"><strong>Ansarulhaq Mubarez</strong><button type="button" class="nvd-x" aria-label="Close">✕</button></div>' + build() + "</div>"; }
   function close(keep) {
     if (!drawer || drawer.hidden) return; drawer.hidden = true; document.documentElement.classList.remove("nvd-open"); btn.setAttribute("aria-expanded", "false");
     if (!keep && last && last.focus) last.focus();
