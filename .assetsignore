@@ -7,3 +7,14 @@ site-v181 (1)
 HANDOFF/
 tools/
 /README.md
+HANDOFF
+.github
+supabase
+scripts
+tests
+README.md
+*.md
+*.sql
+*.map
+*.log
+.env*
