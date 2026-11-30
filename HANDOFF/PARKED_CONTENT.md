@@ -1,6 +1,6 @@
 # PARKED CONTENT (hidden from the public site, NOT deleted)
 
-Hidden on 2026-11-30 by the owner's decision (`OWNER_DECISIONS_2026-11-30.md`). The data is still in `data/content.js` and is copied to `window.SITE_PARKED` by `assets/js/early.js`.
+Hidden on 2026-11-30 by the owner's decision (`OWNER_DECISIONS_2026-11-30.md`). The source records remain in the repository for review. Public pages filter these records before rendering; no `SITE_PARKED` global is exposed.
 Owner: please review each group and answer confirm / remove / not sure. Nothing returns to the public site without your OK.
 
 ## Education (4)
