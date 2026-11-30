@@ -396,8 +396,8 @@ window.SITE = {
     { id: "c44", img: true, cat: "cs", title: { fa: "دوره ICDL (لوح موفقیت)", en: "ICDL course (certificate of achievement)" }, issuer: { fa: "مؤسسه انکشاف مسلکی ختم\u200cالنبیین (KPDI)", en: "Khatam al-Nabieen Professional Development Institute (KPDI)" }, year: "2023", verifyUrl: "" }
   ],
   certs: [
-    { id:"confirmed-ibm-html-css-js", img:false, featured:true, cat:"cs", title:"Introduction to HTML, CSS, & JavaScript", issuer:"IBM", year:null, verifyUrl:"" },
-    { id:"confirmed-google-ai", img:false, featured:true, cat:"cs", title:"Introduction to AI", issuer:"Google", year:null, verifyUrl:"" },
+    { id:"confirmed-ibm-html-css-js", img:false, featured:true, cat:"cs", title:"Introduction to HTML, CSS, & JavaScript", issuer:"IBM", year:2026, date:"2026-11-26", verifyUrl:"" },
+    { id:"confirmed-google-ai", img:false, featured:true, cat:"cs", title:"Introduction to AI", issuer:"Google", year:2026, date:"2026-11-27", verifyUrl:"" },
     { id:"confirmed-google-cybersecurity", img:false, featured:true, cat:"cs", title:"Foundations of Cybersecurity", issuer:"Google", year:null, verifyUrl:"" },
     { id:"confirmed-calarts-design", img:false, featured:true, cat:"design", title:"Fundamentals of Graphic Design", issuer:"CalArts", year:null, verifyUrl:"" }
   ],
