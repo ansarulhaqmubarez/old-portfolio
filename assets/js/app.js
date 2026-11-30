@@ -448,14 +448,7 @@ function pfWire(root, uid, prof, again) {
 }
 
 /* ---------- public certificate check + printable certificate ---------- */
-const VT = {
-  fa: { t: "تأیید گواهی", h: "تأیید گواهی پایان دوره", p: "کد گواهی را وارد کن تا ببینی واقعی است یا نه. فقط نام، دوره، تاریخ و وضعیت نشان داده می‌شود.", code: "کد گواهی", go: "بررسی", valid: "معتبر", revoked: "باطل شده", none: "گواهی‌ای با این کد پیدا نشد.", err: "نشد. دوباره امتحان کن.",
-    cert: "گواهی پایان دوره", given: "این گواهی به", done: "برای گذراندن موفق دوره", on: "تاریخ صدور", st: "وضعیت", print: "چاپ یا ذخیره PDF", li: "افزودن به لینکدین", scan: "برای تأیید، QR را بخوان",
-    note: "این گواهی پایان دوره آموزشی آکادمی سینه‌کد است و مدرک دانشگاهی نیست." },
-  en: { t: "Verify certificate", h: "Verify a course completion certificate", p: "Enter the certificate code to check that it is real. Only the name, course, date and status are shown.", code: "Certificate code", go: "Check", valid: "Valid", revoked: "Revoked", none: "No certificate was found with this code.", err: "That did not work. Try again.",
-    cert: "Course completion certificate", given: "This certificate is awarded to", done: "for successfully completing the course", on: "Issued", st: "Status", print: "Print or save as PDF", li: "Add to LinkedIn", scan: "Scan the QR to verify",
-    note: "This is a course completion certificate from Ansarulhaq Mubarez. It is not a university degree." }
-};
+
 function renderVerify() {
   const fa = lang === "fa", T_ = T(), root = $("#verify");
   const title = fa ? "تأیید آنلاین گواهی‌ها هنوز فعال نیست" : "Online certificate verification is not available yet";
