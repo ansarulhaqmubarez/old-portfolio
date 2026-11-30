@@ -24,7 +24,7 @@
     cl: "Close", pv: "Previous", nx: "Next", home: "Home", ver: "Verify certificate", by: "Issued by"
   };
   var isG = PAGE === "graphics", cat = "all", list = [], cur = -1, lb = null, opener = null;
-  var items = isG ? (S.gallery || []).filter(function (g) { return g && /^[\w-]+$/.test(g.id || "") && !g.hidden; }) : (S.certs || []).filter(function (c) { return c && /^[\w-]+$/.test(c.id || "") && !c.sample; });
+  var items = isG ? (S.gallery || []).filter(function (g) { return g && /^[\w-]+$/.test(g.id || "") && !g.hidden; }) : (S.certs || []).filter(function (c) { return c && /^[\\w-]+$/.test(c.id || "") && c.public === true; }); });
   var CATS = isG ? ST.cats : ST.ccats;
   var src = function (x, t) { return (isG ? "assets/work/" : "assets/certs/") + x.id + (t ? "-t" : "") + ".webp"; };
   var title = function (x) { return isG ? (lv(x.title) || (CATS[x.cat] || "")) : lv(x.title); };
