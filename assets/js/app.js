@@ -101,10 +101,10 @@ function buildChrome() {
   const home = PAGE === "home", pre = home ? "" : "index.html";
   const T_ = T();
   DOCK = [
-    { id: "g1", ic: "user", k: "dGroup1", items: [["", "abT", "user", "about.html"], ["about", "nAbout", "user"], ["edu", "nEdu", "edu"], ["exp", "nExp", "exp"], ["skills", "nSkills", "skills"], ["lang", "nLang", "globe"]] },
+    { id: "g1", ic: "user", k: "dGroup1", items: [["", "abT", "user", "about.html"]] },
     { id: "g2", ic: "film", k: "dGroup2", items: [["work", "nWork", "grid"], ["design", "nDesign", "spark"], ["works", "nWorks", "grid", "works.html"], ["", "nPortfolio", "film", "portfolio.html"], ["", "nGfx", "spark", "graphics.html"], ["vids", "nVid", "play"]] },
-    { id: "g3", ic: "award", k: "dGroup3", items: [["certs", "nCerts", "award"], ["", "nCertP", "award", "certificates.html"], ["courses", "nCourses", "book"], ["academy", "nAcademy", "edu", "academy.html"], ["library", "libPT", "book", "library.html"], ["blog", "nBlog", "doc", "blog.html"]] },
-    { id: "g4", ic: "link", k: "dGroup4", items: [["links", "nLinks", "link"], ["cv", "cvT", "doc", "cv.html"], ["privacy", "privacy", "lock", "privacy.html"]] }
+    { id: "g3", ic: "award", k: "dGroup3", items: [["certs", "nCerts", "award"], ["", "nCertP", "award", "certificates.html"], ["academy", "nAcademy", "edu", "academy.html"], ["library", "libPT", "book", "library.html"], ["blog", "nBlog", "doc", "blog.html"]] },
+    { id: "g4", ic: "link", k: "dGroup4", items: [["cv", "cvT", "doc", "cv.html"], ["privacy", "privacy", "lock", "privacy.html"]] }
   ];
   const mItems = (g, pfx) => g.items.map(([id, k, ic, href]) => `<a role="menuitem" href="${href || pre + "#" + id}">${icon(ic)}<span data-k="${k}"></span></a>`).join("");
   const gBtn = g => `<div class="dkg hg"><button type="button" class="gt" data-m="hm-${g.id}" aria-expanded="false" aria-haspopup="menu" aria-controls="hm-${g.id}">${icon(g.ic)}<span data-k="${g.k}"></span>${icon("chev", "chv")}</button><div class="dkm hm" id="hm-${g.id}" hidden role="menu">${mItems(g)}</div></div>`;
@@ -126,11 +126,11 @@ function buildChrome() {
   /* dock: grouped navigation, fixed at the bottom of every page */
   const menu = g => `<div class="dkm" id="m-${g.id}" hidden role="menu">${g.items.map(([id, k, ic, href]) => `<a role="menuitem" href="${href || pre + "#" + id}" data-s="${href ? "" : id}">${icon(ic)}<span data-k="${k}"></span></a>`).join("")}</div>`;
   const dk = document.createElement("div"); dk.className = "dock"; dk.id = "dock"; dk.setAttribute("role", "navigation"); dk.setAttribute("aria-label", "Sections");
-  dk.innerHTML = `<a class="dk-logo dk-av" href="${home ? "#top" : "index.html"}" id="dklogo"><img src="assets/img/me-sq.webp" width="48" height="48" alt=""></a>
+  dk.innerHTML = `<a class="dk-logo dk-av" href="${home ? "#top" : "index.html"}" id="dklogo" aria-label="Ansarulhaq Mubarez"><span class="dk-ini">AM</span></a>
     <div class="dk-in">${DOCK.map(g => `<div class="dkg"><button type="button" class="dkb" data-g="${g.id}" aria-expanded="false" aria-controls="m-${g.id}">${icon(g.ic)}<span data-k="${g.k}"></span></button>${menu(g)}</div>`).join("")}</div>
     <a class="dk-cta" href="${pre}#contact">${icon("mail")}<span data-k="nContact"></span></a>`;
   document.body.appendChild(dk);
-  try { const sg = SB.get(); if (sg) { const dl = $("#dklogo"), nm = String(sg.name || sg.email || "?").trim(); dl.href = "account.html"; dl.innerHTML = `<span class="dk-ini">${esc(nm.charAt(0).toUpperCase())}</span>`; dl.setAttribute("aria-label", nm); } } catch (e) {}
+
   const closeAll = () => { $$(".dkm").forEach(m => m.hidden = true); $$(".dkb,.gt[data-m]").forEach(b => b.setAttribute("aria-expanded", "false")); };
   CLOSE_ALL = closeAll;
   $$(".gt[data-m]").forEach(b => b.onclick = e => { e.stopPropagation(); const m = document.getElementById(b.dataset.m), open = m.hidden; closeAll(); if (open) { m.hidden = false; b.setAttribute("aria-expanded", "true"); const f = $("a,button", m); if (f) f.focus(); } });
@@ -1309,7 +1309,7 @@ function renderPress() {
 const NORM = s => String(s || "").toLowerCase().replace(/[\u064B-\u065F\u0670\u200c]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 function searchIndex() {
   const T_ = T(), idx = [], add = (g, t, sub, href, ext) => idx.push({ g, t, sub: sub || "", href, ext, n: NORM(t + " " + (sub || "")) });
-  [["about", "nAbout"], ["edu", "nEdu"], ["exp", "nExp"], ["skills", "nSkills"], ["work", "nWork"], ["design", "nDesign"], ["vids", "nVid"], ["certs", "nCerts"], ["courses", "nCourses"], ["links", "nLinks"], ["contact", "nContact"]].forEach(([id, k]) => add("pages", T_[k], "", "index.html#" + id));
+  [["about", "nAbout"], ["work", "nWork"], ["design", "nDesign"], ["vids", "nVid"], ["certs", "nCerts"], ["contact", "nContact"]].forEach(([id, k]) => add("pages", T_[k], "", "index.html#" + id));
   [["works.html", "nWorks"], ["academy.html", "nAcademy"], ["cv.html", "cvT"], ["presskit.html", "nPress"], ["privacy.html", "privacy"]].forEach(([h, k]) => add("pages", T_[k], "", h));
   { const f = lang === "fa", LB = f ? ["رنگ‌بندی سینمایی", "استودیوی پوستر", "جستجوی آثار با رنگ", "مسیر یادگیری من", "سازندهٔ ریل", "مربی ترکیب‌بندی", "تایپوگرافی متحرک", "کوررنگی و کنتراست", "سازندهٔ زیرنویس", "استوری‌بورد", "نوار نام‌نمایی", "مطالعهٔ موردی", "ماشین‌حساب فیلم", "منحنی حرکت", "پیش‌فاکتور", "کارت برند", "نواحی امن شبکه‌ها", "شات‌لیست", "پیشنهاد کار", "تقویم محتوا", "کپشن شبکه‌ها", "اندازهٔ عکس شبکه‌ها", "امضای ایمیل", "ماشین‌حساب چاپ"] : ["Cinema grade", "Poster studio", "Search by colour", "My learning path", "Reel maker", "Composition coach", "Kinetic type", "Vision & contrast", "Subtitle maker", "Storyboard", "Lower thirds", "Case study", "Film calculators", "Motion easing", "Quote sheet", "Brand kit", "Social safe zones", "Shot list", "Proposal writer", "Content calendar", "Caption maker", "Social image sizes", "Email signature", "Print size and DPI"];
     LB.forEach((n, i) => add("pages", (f ? "آزمایشگاه: " : "Lab: ") + n, "lab tool ابزار", "lab.html?t=" + i));
