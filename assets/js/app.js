@@ -152,7 +152,7 @@ function buildChrome() {
   const col = c => `<div class="fcol"><h2><span class="fti">${icon(c.ic)}</span><span data-k="${c.k}"></span></h2><ul>${c.items.map(([id, nk, ic, href]) => `<li><a href="${href || pre + "#" + id}">${icon(ic)}<span data-k="${nk}"></span></a></li>`).join("")}</ul></div>`;
   const QL = [["", "fHome", "home", "index.html"], ["", "abT", "user", "about.html"], ["", "nAcademy", "edu", "academy.html"], ["", "libPT", "book", "library.html"], ["", "nBlog", "doc", "blog.html"], ["", "nWorks", "grid", "works.html"], ["", "fVer", "award", "verify.html"], ["", "privacy", "lock", "privacy.html"]];
   const lk = (href, nk) => `<li><a href="${href}"><span data-k="${nk}"></span></a></li>`;
-  const ACA = [["about.html", "abT"], ["portfolio.html", "nPortfolio"], ["works.html", "nWorks"], ["services.html", "nServices"], ["certificates.html", "nCertP"], ["contact.html", "nContact"]];
+  const ACA = [["about.html", "abT"], ["portfolio.html", "nPortfolio"], ["works.html", "nWorks"], ["services.html", "nSkills"], ["certificates.html", "nCertP"], ["contact.html", "nContact"]];
   const ABT = [["graphics.html", "nGfx"], ["reels.html", "nReels"], ["blog.html", "nBlog"], ["events.html", "nEvents"], ["lab.html", "dLab"], ["verify.html", "fVer"], ["faq.html", "nFaq"]];
   const FCTA = PS ? ["پروژه‌ای ستاسو په ذهن کې ده؟", "خپله مفکوره ولیکئ؛ ځواب به ترلاسه کړئ.", "پیغام واستوئ"] : lang === "fa" ? ["پروژه‌ای در ذهن داری؟", "ایده‌ات را بنویس؛ جواب می‌گیری.", "فرستادن پیام"] : ["Got a project in mind?", "Write your idea and get a reply.", "Send a message"];
   $("#site-footer").innerHTML = `<div class="wrap fx"><div class="ft-grid">
