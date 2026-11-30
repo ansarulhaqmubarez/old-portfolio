@@ -902,3 +902,8 @@ html[data-hp="1"] body>footer>div:not(.gline)>div:first-child .mt-5 a {width:38p
   .academy-soon,.ab-mark{box-shadow:none!important}
   .cvx-monogram{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 40px}
+.skill-group{padding:clamp(20px,3vw,30px);border:1px solid #E3E8EF;border-radius:14px;background:#fff}
+.skill-group h2{margin:0 0 18px;color:#18263B;font-size:1.15rem}
+@media(max-width:640px){.skill-groups{grid-template-columns:1fr}}
