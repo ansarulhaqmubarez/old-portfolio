@@ -24,7 +24,7 @@ const cn = navigator.connection || {};
 let lite = still || cn.saveData === true || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2);
 try {
   const l = localStorage.getItem("am-lang"); if (l === "en" || l === "fa") lang = l;
-  if (lang === "fa" && localStorage.getItem("am-ps") === "1") PS = true;
+  PS = false; localStorage.setItem("am-ps", "0");
   const th = localStorage.getItem("am-mode"); R.dataset.theme = (th === "light" || th === "dark") ? th : "light";
   const s = localStorage.getItem("am-lite"); if (s === "1") lite = true; if (s === "0" && !still) lite = false;
 } catch (e) {}
@@ -217,10 +217,10 @@ function applyChrome() {
   const fs = $("#fsoc"); if (fs) { fs.innerHTML = S.socials.filter(s => s.show && SAFE_URL(s.url)).map(s => `<a class="sob" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.label.toLowerCase())}</a>`).join(""); }
   const si = $("#signin"), li2 = $("#loginl"); if (si) { const sg = SB.get(), lab = sg ? T_.acctT : (T_.stStart || T_.signIn); si.href = sg ? "account.html" : "auth.html#register"; si.setAttribute("aria-label", lab); si.innerHTML = icon(sg ? "user" : "spark") + `<span>${esc(lab)}</span>`; si.hidden = !sg; if (li2) { li2.hidden = true; li2.textContent = T_.signIn || ""; } }
   const lg = $("#logo"); lg.setAttribute("aria-label", tx(S.name));
-  const LANGS = [["fa", "فارسی"], ["ps", "پښتو"], ["en", "English"]], curL = PS ? "ps" : lang;
+  const LANGS = [["fa", "فارسی"], ["en", "English"]], curL = lang;
   $("#langV").textContent = (LANGS.find(x => x[0] === curL) || LANGS[0])[1];
   $("#langM").innerHTML = LANGS.map(([k, n]) => `<button type="button" role="menuitemradio" aria-checked="${k === curL}" data-l="${k}">${k === curL ? icon("check") : '<i class="ic"></i>'}<span>${esc(n)}</span></button>`).join("");
-  $$("#langM button").forEach(b => b.onclick = () => { const k = b.dataset.l; PS = k === "ps"; lang = PS ? "fa" : k; try { localStorage.setItem("am-lang", lang); localStorage.setItem("am-ps", PS ? "1" : "0"); } catch (e) {} R.dataset.ps = PS ? "1" : "0"; CLOSE_ALL(); renderAll(); });
+  $$("#langM button").forEach(b => b.onclick = () => { const k = b.dataset.l; PS = false; lang = k; try { localStorage.setItem("am-lang", lang); localStorage.setItem("am-ps", "0"); } catch (e) {} R.dataset.ps = PS ? "1" : "0"; CLOSE_ALL(); renderAll(); });
   const isDk = curGrade() === "dark", mb = $("#modeBtn");
   mb.innerHTML = icon(isDk ? "moon" : "sun"); mb.setAttribute("aria-label", isDk ? T_.modeL : T_.modeD); mb.title = isDk ? T_.modeL : T_.modeD; mb.setAttribute("aria-pressed", isDk);
   mb.onclick = () => { const n = curGrade() === "dark" ? "light" : "dark"; R.dataset.theme = n; try { localStorage.setItem("am-mode", n); } catch (e) {} renderAll(); };
@@ -806,8 +806,28 @@ function fillContact(T_, fb) {
   const sd = $("#cxSide"); if (sd) sd.innerHTML = `<h2>${esc(lang === "fa" || lang === "ps" ? "راه‌های ارتباط" : "Ways to reach me")}</h2><div class="cx-rows">${rows.join("")}</div><p class="muted">${esc(lang === "fa" || lang === "ps" ? "معمولاً پیام‌ها را خودم می‌خوانم و پاسخ می‌دهم. زمان پاسخ را وعده نمی‌دهم." : "I read and answer messages myself. I do not promise a response time.")}</p>`;
 }
 const FAQ = {
-  fa: [["آکادمی سینه‌کد چیست؟", "یک آکادمی آنلاین رایگان برای یادگیری ویدیو، تدوین و طراحی گرافیک، همراه با کتابخانه منابع و گواهی پایان دوره."], ["گواهی چگونه صادر می‌شود؟", "گواهی فقط بعد از قبولی در آزمون دوره صادر می‌شود. هر گواهی کد دارد و در صفحهٔ بررسی گواهی قابل راستی‌آزمایی است."], ["چگونه صحت یک گواهی را بررسی کنم؟", "کد گواهی را در صفحهٔ «مدارک» (verify) وارد کن. اگر کد در فهرست باشد، اطلاعات آن نشان داده می‌شود."], ["ثبت‌نام و ورود چگونه است؟", "از دکمهٔ «شروع یادگیری» حساب بساز و با «ورود» وارد شو. اگر سرور حساب‌ها در دسترس نباشد، دوباره امتحان کن."], ["برای سفارش طراحی یا ویدیو چه کنم؟", "به صفحهٔ خدمات برو و فرم سفارش را پر کن، یا از صفحهٔ تماس پیام بفرست. قیمت و زمان را بعد از دیدن پروژه با هم هماهنگ می‌کنیم."], ["نمونه‌کارها از چه کسانی است؟", "نمونه‌ها کارهای طراحی خودم است. نام و لوگوی برندهای داخل کارها متعلق به صاحبان آن‌هاست."], ["اطلاعات من چه می‌شود؟", "فقط برای پاسخ دادن به پیام تو استفاده می‌شود. جزئیات در صفحهٔ حریم خصوصی است."], ["سایت به چند زبان است؟", "فارسی، پشتو و انگلیسی. زبان را از منوی بالا عوض کن."], ["مشکل یا پیشنهاد دارم", "از صفحهٔ بازخورد برایم بنویس. همهٔ پیام‌ها را می‌خوانم."]],
-  en: [["What is Ansarulhaq Mubarez?", "A free online academy for learning video, editing and graphic design, with a study library and a completion certificate."], ["How is a certificate issued?", "A certificate is issued only after passing the course exam. Each certificate has a code that can be checked on the verification page."], ["How do I verify a certificate?", "Enter the certificate code on the Certificates verification page. If the code is on record, its details are shown."], ["How do sign-up and login work?", "Use Start learning to create an account and Login to sign in. If the accounts server is unreachable, try again later."], ["How do I order design or video work?", "Open the Services page and fill in the order form, or write from the Contact page. We agree price and timing after I see the project."], ["Whose work is shown in the portfolio?", "The samples are my own design work. Brand names and logos inside the pieces belong to their owners."], ["What happens to my data?", "It is used only to reply to your message. Details are on the Privacy page."], ["Which languages does the site support?", "Persian, Pashto and English. Switch from the top menu."], ["I have a problem or suggestion", "Write to me from the Feedback page. I read every message."]]
+  fa: [
+    ["آکادمی سینه‌کد چیست؟", "آکادمی در حال آماده‌سازی است. موضوعات برنامه‌ریزی‌شده شامل طراحی وب و برنامه‌نویسی، طراحی گرافیک، هوش مصنوعی و امنیت سایبری است. فعلاً هیچ دوره، ثبت‌نام یا پرداختی فعال نیست."],
+    ["چه گواهی‌هایی در سایت نمایش داده می‌شوند؟", "فقط چهار گواهی تأییدشده توسط صاحب سایت در فهرست آمده‌اند. دو مورد دارای تاریخ تکمیل هستند؛ فایل اصلی و پیوند تأیید هر گواهی پس از دریافت اضافه می‌شود."],
+    ["چگونه صحت گواهی را بررسی کنم؟", "فعلاً صفحهٔ گواهی‌ها اطلاعات متنی را نشان می‌دهد. فایل اصلی و پیوندهای تأیید هنوز برای همهٔ موارد فراهم نشده‌اند؛ بنابراین کد یا تأیید آنلاین وعده داده نمی‌شود."],
+    ["آیا ثبت‌نام و حساب دانشجویی فعال است؟", "خیر. ثبت‌نام، ورود دانشجویان، داشبورد، درس‌ها و پرداخت‌ها تا آماده‌شدن آکادمی غیرفعال‌اند."],
+    ["برای همکاری چگونه پیام بدهم؟", "از صفحهٔ تماس پیام بفرست. مهارت‌ها و ابزارهای کاری در صفحهٔ مهارت‌ها معرفی شده‌اند؛ جزئیات هر همکاری پس از بررسی درخواست روشن می‌شود."],
+    ["نمونه‌کارها از چه کسانی است؟", "آثار منتشرشده در گالری، نمونه‌کارهای طراحی و تصویری صاحب این وب‌سایت‌اند. نام و نشان تجاری اشخاص یا شرکت‌های دیگر متعلق به صاحبان آن‌هاست."],
+    ["اطلاعات پیام من چه می‌شود؟", "اطلاعات فرم برای رسیدگی و پاسخ به پیام استفاده می‌شود. جزئیات را در صفحهٔ حریم خصوصی بخوان."],
+    ["سایت از چه زبان‌هایی پشتیبانی می‌کند؟", "فارسی و انگلیسی فعال‌اند. زبان را از منوی بالای صفحه تغییر بده."],
+    ["مشکل یا پیشنهادی دارم", "از صفحهٔ بازخورد برای گزارش مشکل یا پیشنهاد استفاده کن."]
+  ],
+  en: [
+    ["What is CineCode Academy?", "The academy is being prepared. Planned topics include web design and programming, graphic design, AI and cybersecurity. Courses, enrolment and payments are not active yet."],
+    ["Which certificates are shown?", "Only four certificates confirmed by the site owner are listed. Two have confirmed completion dates; original files and verification links will be added when supplied."],
+    ["How can I verify a certificate?", "The certificates page currently shows text records. Original files and verification links are not yet available for every item, so online verification is not promised."],
+    ["Are student accounts available?", "No. Student registration, sign-in, dashboards, lessons and payments remain disabled until the academy is ready."],
+    ["How can I enquire about collaboration?", "Send a message through the Contact page. Published skills and tools are listed on the Skills page; details can be discussed after reviewing an enquiry."],
+    ["Whose work is shown in the portfolio?", "The published gallery and design pieces are the site owner's work. Other people's or companies' brand names and marks remain their property."],
+    ["What happens to my contact details?", "Form details are used to handle and reply to your message. See the Privacy page for more information."],
+    ["Which languages does the site support?", "Persian and English are active. Change the language from the top menu."],
+    ["I have a problem or suggestion", "Use the Feedback page to report a problem or send a suggestion."]
+  ]
 };
 function renderContact() {
   const T_ = T(), fa = lang !== "en";
