@@ -134,3 +134,30 @@ html[dir=rtl] body[data-page=home] .ct-list.ct-mq{animation-direction:reverse}
 html[dir=rtl] #spg.sp-certs-rail .sp-certs-track{animation-name:brand-cert-rail}
 @media(max-width:480px){#spg.sp-certs-rail .sp-c{flex-basis:264px;width:264px}#spg.sp-certs-rail .sp-certs-track{gap:12px}}
 @media(prefers-reduced-motion:reduce){#spg.sp-certs-rail{overflow-x:auto;mask-image:none}#spg.sp-certs-rail .sp-certs-track{animation:none;width:auto;flex-wrap:wrap}#spg.sp-certs-rail .sp-c[aria-hidden=true]{display:none}}
+
+/* Home page uses a static header/footer; align them to the same brand system. */
+body[data-page=home]>header{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--brand-bg) 94%,transparent)!important;border-bottom:1px solid var(--brand-line)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body[data-page=home]>header>div{width:min(100% - 40px,1240px)!important;min-height:76px!important;height:auto!important;margin-inline:auto;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:clamp(14px,2vw,28px)!important;padding-block:10px!important}
+body[data-page=home]>header>a img,body[data-page=home]>header>div>a img{width:auto!important;max-width:178px!important;max-height:48px!important;object-fit:contain}
+body[data-page=home]>header nav{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+body[data-page=home]>header nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 11px;border-radius:11px;color:var(--brand-muted)!important;font-size:13.5px;font-weight:650;text-decoration:none;white-space:nowrap}
+body[data-page=home]>header nav a:hover,body[data-page=home]>header nav a[aria-current=page]{background:var(--brand-paper-2);color:var(--brand-primary)!important}
+body[data-page=home]>header .btn{min-height:42px!important;border-radius:12px!important}
+body[data-page=home]>header #menuBtn{display:none}
+body[data-page=home]>footer{background:var(--brand-paper)!important;color:var(--brand-muted)!important;border-top:1px solid var(--brand-line)}
+body[data-page=home]>footer>div.mx-auto{width:min(100% - 40px,1160px)!important;margin-inline:auto!important;padding-block:48px 30px!important;display:grid!important;grid-template-columns:minmax(220px,1.35fr) repeat(3,minmax(140px,1fr))!important;gap:clamp(20px,3vw,40px)!important;align-items:start}
+body[data-page=home]>footer h2{color:var(--brand-ink)!important;font-size:14px!important;margin:0 0 14px!important}
+body[data-page=home]>footer p,body[data-page=home]>footer li a{color:var(--brand-muted)!important;line-height:1.9}
+body[data-page=home]>footer li a{min-height:40px;text-decoration:none}
+body[data-page=home]>footer .border-t{border-color:var(--brand-line)!important;background:var(--brand-paper-2)!important}
+body[data-page=home]>footer .border-t>div{width:min(100% - 40px,1160px)!important;margin-inline:auto!important;color:var(--brand-muted)!important}
+body[data-page=home]>footer .border-t p{color:var(--brand-muted)!important}
+body[data-page=home]>footer .border-t a,body[data-page=home]>footer .border-t button{color:var(--brand-muted)!important}
+@media(max-width:1099px){
+ body[data-page=home]>header>div{grid-template-columns:auto 1fr!important;width:min(100% - 28px,1240px)!important}
+ body[data-page=home]>header nav{display:none!important}
+ body[data-page=home]>header>div>div:last-child{grid-column:2;grid-row:1;justify-content:flex-end}
+ body[data-page=home]>header #menuBtn{display:inline-flex!important;align-items:center;justify-content:center;min-width:42px;min-height:42px}
+}
+@media(max-width:760px){body[data-page=home]>footer>div.mx-auto{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-block:34px 22px!important}body[data-page=home]>footer>div.mx-auto>div:first-child,body[data-page=home]>footer>div.mx-auto>div:last-child{grid-column:1/-1}}
+@media(max-width:420px){body[data-page=home]>header>div{gap:8px!important}body[data-page=home]>header>div>a img{max-width:140px!important}body[data-page=home]>header .btn{min-width:38px!important;padding-inline:8px!important}body[data-page=home]>footer>div.mx-auto{grid-template-columns:1fr!important}body[data-page=home]>footer>div.mx-auto>div{grid-column:1/-1}}
