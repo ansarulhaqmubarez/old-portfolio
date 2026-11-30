@@ -21,7 +21,7 @@ function draw() {
 const ICON = '<span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>';
 function certs() {
   const sec = document.getElementById("certs-home"), list = document.getElementById("ctList"); if (!list || !sec) return;
-  const all = (Array.isArray(S.certs) ? S.certs : []).filter(c => c && !c.sample && tx(c.title));
+  const all = (Array.isArray(S.certs) ? S.certs : []).filter(c => c && c.public === true && tx(c.title));
   sec.hidden = !all.length;
   const one = all.map(c => `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span></div></li>`).join("");
   list.classList.toggle("ct-mq", all.length > 4);
