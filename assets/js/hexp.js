@@ -4,7 +4,8 @@
 const S = window.SITE || {}, list = document.getElementById("xpList"), sec = document.getElementById("experience");
 if (!list || !sec) return;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let rows = Array.isArray(S.experience) ? S.experience.slice() : [];
+/* Owner has not confirmed work history yet (HANDOFF/OWNER_DATA.md): show only rows the owner publishes through the admin table, never the built-in file. */
+let rows = [];
 const lang = () => document.documentElement.lang === "en" ? "en" : "fa";
 const tx = v => (v && typeof v === "object") ? (v[lang()] || v.fa || v.en || "") : (v || "");
 function draw() {
