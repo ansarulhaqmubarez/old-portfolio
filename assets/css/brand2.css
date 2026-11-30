@@ -464,3 +464,43 @@ html body main.page .pf-hero::after{display:none!important}
 :root[data-theme=dark] .xp-c h3{color:#EEF2FF}
 :root[data-theme=dark] .xp-r{color:#9DB7FF}
 :root[data-theme=dark] .xp-t{color:#AEB8D6}
+
+/* v210 — project detail + project list (presentation only; markup comes from app.js renderProject) */
+main.page .pjd-note{border:1px dashed #C9D6FA!important;background:#F4F7FF!important;border-radius:16px!important;color:#1E2A4A}
+main.page .pjd-note b{color:#3057CF}
+main.page .pjd-hd{max-width:none!important;margin:6px 0 26px!important}
+main.page .pjd-hd .lbl{display:inline-block;padding:4px 12px;border-radius:999px;background:#EEF3FF;color:#3057CF;font-size:12.5px;font-weight:700;margin-bottom:10px}
+main.page .pjd-hd h1{margin:0 0 8px!important}
+main.page .pjd-sum{max-width:62ch;color:#55617D;font-size:clamp(15px,1.7vw,18px)!important}
+main.page .pjd{grid-template-columns:minmax(0,1fr) 340px!important;gap:28px!important}
+main.page .pjd-main .vid{border-radius:22px!important;box-shadow:0 24px 50px -28px rgba(30,42,74,.45)}
+main.page .pjd-main .vid.empty{background:radial-gradient(60% 80% at 85% 10%,rgba(232,121,159,.30),transparent 60%),radial-gradient(60% 80% at 10% 95%,rgba(245,158,107,.26),transparent 60%),linear-gradient(135deg,#EEF3FF,#FAF5F7)!important;border:1px dashed #C9D6FA;color:#55617D!important}
+main.page .pjd-main .vid.empty .lbl{color:#55617D!important;font-weight:600}
+main.page .pjd-sec{padding:clamp(18px,2.4vw,26px);background:#fff;border:1px solid #E6EAF5;border-radius:20px}
+main.page .pjd-sec h2{margin:0 0 10px!important;font-size:18px!important}
+main.page .pjd-sec p{line-height:1.95;color:#55617D}
+main.page .pjd-side{top:88px!important;background:#fff!important;border:1px solid #E6EAF5!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(30,42,74,.04)}
+main.page .pjd-side h2::after{display:none!important}
+main.page .pjd-f>div{border-bottom:1px solid #EEF1F8!important}
+main.page .pjd-f dt{color:#8A93AB}main.page .pjd-f dd{margin:0;color:#1E2A4A;font-weight:600}
+main.page .pjd-side .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0 0}
+main.page .pjd-side .chips li{padding:4px 12px;border-radius:999px;background:#EEF3FF;color:#3057CF;font-size:12.5px;font-weight:600}
+main.page .pjd-side .btn.go{width:100%;justify-content:center;margin-top:10px}
+main.page .pjd-nav{margin-top:40px!important;padding-top:20px;border-top:1px solid #E6EAF5}
+main.page .pjl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+main.page .pjc{display:block;border:1px solid #E6EAF5;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#1E2A4A;transition:transform .3s,box-shadow .3s}
+main.page .pjc:hover{transform:translateY(-5px);box-shadow:0 24px 44px -24px rgba(62,107,232,.45)}
+main.page .pjl-empty{padding:clamp(22px,3.4vw,40px)!important;border:1px solid #E6EAF5!important;border-radius:24px!important;background:linear-gradient(135deg,#F4F7FF,#FAF5F7)!important}
+main.page .pjl-slots{border:1px solid #E6EAF5;border-radius:18px;background:#fff;padding:6px 18px}
+@media(max-width:900px){main.page .pjd{grid-template-columns:1fr!important}}
+:root[data-theme=dark] main.page .pjd-note{background:#141B33!important;border-color:#27315A!important;color:#EEF2FF}
+:root[data-theme=dark] main.page .pjd-note b,:root[data-theme=dark] main.page .pjd-hd .lbl,:root[data-theme=dark] main.page .pjd-side .chips li{color:#9DB7FF}
+:root[data-theme=dark] main.page .pjd-hd .lbl,:root[data-theme=dark] main.page .pjd-side .chips li{background:#1B2442}
+:root[data-theme=dark] main.page .pjd-sum,:root[data-theme=dark] main.page .pjd-sec p{color:#AEB8D6}
+:root[data-theme=dark] main.page .pjd-main .vid.empty{background:radial-gradient(60% 80% at 85% 10%,rgba(232,121,159,.2),transparent 60%),radial-gradient(60% 80% at 10% 95%,rgba(245,158,107,.15),transparent 60%),linear-gradient(135deg,#141B33,#0F1630)!important;border-color:#27315A;color:#AEB8D6!important}
+:root[data-theme=dark] main.page .pjd-main .vid.empty .lbl{color:#AEB8D6!important}
+:root[data-theme=dark] main.page .pjd-sec,:root[data-theme=dark] main.page .pjd-side,:root[data-theme=dark] main.page .pjc,:root[data-theme=dark] main.page .pjl-slots{background:#141B33!important;border-color:#27315A!important}
+:root[data-theme=dark] main.page .pjl-empty{background:linear-gradient(135deg,#141B33,#0F1630)!important;border-color:#27315A!important}
+:root[data-theme=dark] main.page .pjd-f dd,:root[data-theme=dark] main.page .pjc{color:#EEF2FF}
+:root[data-theme=dark] main.page .pjd-f>div{border-color:#27315A!important}
+:root[data-theme=dark] main.page .pjd-nav{border-color:#27315A}
