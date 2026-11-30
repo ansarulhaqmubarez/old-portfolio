@@ -105,7 +105,7 @@ window.SITE = {
   /* Extra tools listed in the owner's own CV (names only, no self-rated levels). */
   cvTools: ["FL Studio", "VideoStudio", "Microsoft Office"],
   /* Certificates shown on the CV (ids from certs) */
-  cvCerts: ["c17", "c20", "c19", "c28", "c42", "c44", "c43", "c27"],
+  cvCerts: ["confirmed-ibm-html-css-js", "confirmed-google-ai", "confirmed-google-cybersecurity", "confirmed-calarts-design"],
   skills: {
     video:  [["Pr", "Premiere Pro"], ["Ae", "After Effects"], ["Dr", "DaVinci Resolve"]],
     design: [["Ps", "Photoshop"], ["Ai", "Illustrator"]]
