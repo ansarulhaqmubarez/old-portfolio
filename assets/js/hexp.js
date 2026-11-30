@@ -37,13 +37,5 @@ function skills() {
 }
 draw(); certs(); skills();
 new MutationObserver(() => { draw(); certs(); skills(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-try {
-  const u = String(S.supabaseUrl || "").replace(/\/$/, ""), k = S.supabaseAnonKey;
-  if (/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(u) && k) fetch(u + "/rest/v1/site_resume?select=id,kind,data,position,hidden&order=position.asc,created_at.asc&limit=200", { headers: { apikey: k, Accept: "application/json" } })
-    .then(r => r.ok ? r.json() : null).then(j => {
-      if (!Array.isArray(j)) return;
-      Object.keys(KIND).forEach(kind => { rows[kind] = j.filter(r => r && r.kind === kind && /^[a-z0-9_-]{1,40}$/.test(r.id) && !r.hidden && r.data && typeof r.data === "object").map(r => Object.assign({}, r.data, { id: r.id })); });
-      draw();
-    }).catch(() => {});
-} catch (e) {}
+/* Public resume sections remain hidden until the owner approves the draft records. */
 })();
