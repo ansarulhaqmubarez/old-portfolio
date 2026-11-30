@@ -215,7 +215,7 @@ function applyChrome() {
   $$(".dkb,.dk-cta").forEach(e => e.setAttribute("aria-label", e.textContent.trim()));
   const dl = $("#dklogo"); if (dl) dl.setAttribute("aria-label", tx(S.name));
   const fs = $("#fsoc"); if (fs) { fs.innerHTML = S.socials.filter(s => s.show && SAFE_URL(s.url)).map(s => `<a class="sob" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.label.toLowerCase())}</a>`).join(""); }
-  const si = $("#signin"), li2 = $("#loginl"); if (si) { const sg = SB.get(), lab = sg ? T_.acctT : (T_.stStart || T_.signIn); si.href = sg ? "account.html" : "auth.html#register"; si.setAttribute("aria-label", lab); si.innerHTML = icon(sg ? "user" : "spark") + `<span>${esc(lab)}</span>`; si.hidden = !sg; if (li2) { li2.hidden = true; li2.textContent = T_.signIn || ""; } }
+  const si = $("#signin"), li2 = $("#loginl"); if (si) { si.hidden = true; si.removeAttribute("href"); si.removeAttribute("aria-label"); si.textContent = ""; } if (li2) { li2.hidden = true; li2.removeAttribute("href"); li2.textContent = ""; }
   const lg = $("#logo"); lg.setAttribute("aria-label", tx(S.name));
   const LANGS = [["fa", "فارسی"], ["en", "English"]], curL = lang;
   $("#langV").textContent = (LANGS.find(x => x[0] === curL) || LANGS[0])[1];
