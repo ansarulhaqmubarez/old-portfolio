@@ -749,3 +749,102 @@ html[data-theme="dark"][data-hp="1"] body>footer{background:#0c1122!important;bo
 :root[data-theme="dark"] .sv-lead,:root[data-theme="dark"] .sv-card-desc{color:#aeb8d6!important}
 :root[data-theme="dark"] .sv-foot{background:#182344!important}
 :root[data-theme="dark"] .sv-foot p{color:#c8d2ef!important}
+
+
+/* v197 — Quiet unified visual system: one header, one footer, restrained surfaces.
+   Applied to public pages only; the admin and kiosk retain their own interface. */
+body:not([data-page="admin"]):not([data-page="kiosk"]) {
+  --b-brand:#315C9B; --b-brand-h:#244A82; --b-sky:#9DB6D5; --b-soft:#EDF2F8;
+  --b-bg:#F7F8FA; --b-alt:#F0F2F5; --b-card:#FFFFFF; --b-line:#E3E7ED;
+  --b-mut:#687386; --b-navy:#18263B;
+}
+body:not([data-page="admin"]):not([data-page="kiosk"]) .gline,
+body:not([data-page="admin"]):not([data-page="kiosk"]) #site-header .gline,
+body:not([data-page="admin"]):not([data-page="kiosk"]) #site-footer>.gline {display:none!important}
+body:not([data-page="admin"]):not([data-page="kiosk"]) #annBar,
+html[data-hp="1"] body>div.bg-dk.text-xs,
+html[data-hp="1"] body>div.bg-dk.text-sm {display:none!important}
+
+/* One navigation row. Remove the duplicate fixed dock and duplicate desktop tab groups. */
+body:not([data-page="admin"]):not([data-page="kiosk"]) .dock,
+body:not([data-page="admin"]):not([data-page="kiosk"]) #site-header .gtabs {display:none!important}
+html[data-hp="1"] #qrBtn {display:none!important}
+body:not([data-page="admin"]):not([data-page="kiosk"]) #liteBtn {display:none!important}
+html[data-hp="1"] header.sticky,
+body:not([data-page="admin"]):not([data-page="kiosk"]) #site-header {
+  position:sticky!important;top:0!important;z-index:100!important;
+  min-height:76px!important;background:rgba(255,255,255,.94)!important;
+  border-bottom:1px solid #E6EAF0!important;box-shadow:0 4px 18px rgba(25,42,67,.035)!important;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+html[data-hp="1"] header.sticky>div:first-child,
+#site-header .bar {max-width:1240px!important;min-height:76px!important;margin-inline:auto!important;padding-inline:clamp(18px,4vw,48px)!important}
+#site-header .hnav {gap:4px!important}
+#site-header .hnav>a,#site-header .hnav>.nvg>.gt {
+  min-height:42px!important;padding:8px 12px!important;border-radius:9px!important;
+  color:#46546A!important;font-size:14px!important;font-weight:600!important;
+  background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#site-header .hnav>a:hover,#site-header .hnav>.nvg>.gt:hover,
+#site-header .hnav>a[aria-current="page"] {background:#F0F3F7!important;color:#244A82!important}
+#site-header .tools {gap:7px!important}
+#site-header .tools .gt,#site-header #loginl {
+  min-width:40px!important;min-height:40px!important;border-radius:10px!important;
+  border:1px solid #E3E7ED!important;background:#fff!important;color:#35445B!important;
+  box-shadow:none!important;
+}
+#site-header .tools .hcta {background:#244A82!important;color:#fff!important;border-color:#244A82!important;padding-inline:16px!important}
+#site-header .logo img {max-height:42px!important;width:auto!important}
+html[data-hp="1"] header.sticky .nl {padding:9px 12px!important;border-radius:9px!important;color:#46546A!important;font-size:14px!important}
+html[data-hp="1"] header.sticky .nl:hover,
+html[data-hp="1"] header.sticky .nl[aria-current="page"] {background:#F0F3F7!important;color:#244A82!important}
+
+/* A calm page canvas and consistent reading width. */
+body:not([data-page="admin"]):not([data-page="kiosk"]),html[data-hp="1"] body {background:#F7F8FA!important;color:#46546A!important}
+main.page:not(.pf),html[data-hp="1"] main {max-width:1160px!important;margin-inline:auto!important;padding-inline:clamp(18px,4vw,42px)!important}
+main.page:not(.pf) .ph1 {font-size:clamp(28px,3.5vw,40px)!important;font-weight:800!important;margin:10px 0 18px!important}
+main.page:not(.pf) .ph1:after {width:42px!important;height:3px!important;background:#315C9B!important;margin-top:12px!important}
+.sec {padding-block:clamp(52px,7vw,88px)!important}
+.card,.panel,.cc,.tile,[class*="-card"] {border-radius:14px!important;box-shadow:0 2px 12px rgba(28,44,68,.045)!important}
+.card:hover,.cc:hover {transform:translateY(-2px)!important;box-shadow:0 8px 22px rgba(28,44,68,.08)!important}
+
+/* Shared restrained footer across the home and inner pages. */
+#site-footer,html[data-hp="1"] body>footer {
+  background:#17263B!important;color:#C4CEDB!important;border-top:1px solid #24364F!important;
+}
+#site-footer .ft-grid {max-width:1160px!important;grid-template-columns:1.35fr 1fr 1fr!important;gap:clamp(24px,4vw,52px)!important;padding-block:48px 34px!important}
+#site-footer .ft-brand p,#site-footer .ft-about {max-width:34ch!important;color:#B5C1D0!important;line-height:1.85!important}
+#site-footer .ft-c h2 {color:#F2F5F9!important;font-size:14px!important;font-weight:750!important;margin-bottom:14px!important}
+#site-footer .ft-c li a {color:#C4CEDB!important;min-height:36px!important;font-size:14px!important}
+#site-footer .ft-c li a:hover,#site-footer .fbar-r a:hover {color:#fff!important}
+#site-footer .ft-exp,#site-footer .ft-more,#site-footer .fsoc-row {display:none!important}
+#site-footer .ft-qr {display:none!important}
+#site-footer .fbar {background:#111E30!important;border-top:1px solid rgba(255,255,255,.08)!important}
+#site-footer .fbar-in {max-width:1160px!important;padding-block:16px!important}
+#site-footer .fmis {display:none!important}
+#site-footer .fbar-r {gap:8px 16px!important;font-size:12px!important}
+html[data-hp="1"] body>footer {padding-top:0!important}
+html[data-hp="1"] body>footer .gline {display:none!important}
+html[data-hp="1"] body>footer>div:not(.gline) {max-width:1160px!important;padding-block:48px 34px!important;gap:32px!important}
+html[data-hp="1"] body>footer h2 {color:#F2F5F9!important;font-size:14px!important;margin-bottom:14px!important}
+html[data-hp="1"] body>footer a,html[data-hp="1"] body>footer p {color:#C4CEDB!important}
+html[data-hp="1"] body>footer a:hover {color:#fff!important}
+html[data-hp="1"] body>footer .text-\[\#39A9E8\] {color:#9DB6D5!important}
+html[data-hp="1"] body>footer .border-t {border-color:rgba(255,255,255,.1)!important}
+
+/* De-clutter floating extras; essential navigation and content remain available. */
+#bot,.mv {display:none!important}
+@media(max-width:999px) {
+  html[data-hp="1"] header.sticky>div:first-child,#site-header .bar {min-height:66px!important;padding-inline:16px!important}
+  #site-header .tools .gt {min-width:40px!important;min-height:40px!important}
+  #site-footer .ft-grid {grid-template-columns:1fr 1fr!important}
+  #site-footer .ft-brand,#site-footer .ft-con {grid-column:1/-1!important}
+}
+@media(max-width:640px) {
+  #site-footer .ft-grid {grid-template-columns:1fr!important;gap:22px!important;padding-block:34px 24px!important}
+  #site-footer .ft-brand,#site-footer .ft-con {grid-column:auto!important}
+  html[data-hp="1"] body>footer>div:not(.gline) {grid-template-columns:1fr!important;padding-block:34px 24px!important;gap:24px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
