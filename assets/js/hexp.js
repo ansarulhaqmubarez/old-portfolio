@@ -1,5 +1,4 @@
-/* Home: work experience and education. Shows ONLY rows the owner publishes in the admin resume table (site_resume, kinds experience/education).
-   Nothing from the built-in content file is shown: the owner has not confirmed those entries yet (HANDOFF/OWNER_DATA.md). Sections stay hidden until rows exist. */
+/* Home: work experience, education and featured certificates. Source: window.SITE (data/content.js, confirmed real by the owner); rows published in the admin resume table (site_resume) replace the built-in list when present. Empty = section hidden. */
 (() => {
 "use strict";
 const S = window.SITE || {};
@@ -10,7 +9,7 @@ const KIND = {
   experience: { sec: "experience", list: "xpList", card: x => ({ w: tx(x.when), h: x.org, r: tx(x.role), t: tx(x.text) }) },
   education: { sec: "education", list: "edList", card: x => ({ w: tx(x.status), h: tx(x.school), r: tx(x.field), t: "" }) }
 };
-const rows = { experience: [], education: [] };
+const rows = { experience: (S.experience || []).slice(), education: (S.education || []).slice() };
 function draw() {
   Object.keys(KIND).forEach(k => {
     const sec = document.getElementById(KIND[k].sec), list = document.getElementById(KIND[k].list); if (!sec || !list) return;
@@ -19,8 +18,15 @@ function draw() {
     list.innerHTML = items.map(c => `<li class="xp-i"><span class="xp-d" aria-hidden="true"></span><div class="xp-c">${c.w ? `<span class="xp-w">${esc(c.w)}</span>` : ""}<h3>${esc(c.h)}</h3>${c.r ? `<p class="xp-r">${esc(c.r)}</p>` : ""}${c.t ? `<p class="xp-t">${esc(c.t)}</p>` : ""}</div></li>`).join("");
   });
 }
-draw();
-new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+const ICON = '<span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>';
+function certs() {
+  const sec = document.getElementById("certs-home"), list = document.getElementById("ctList"); if (!list || !sec) return;
+  const all = (Array.isArray(S.certs) ? S.certs : []).filter(c => c && !c.sample && tx(c.title));
+  sec.hidden = !all.length;
+  list.innerHTML = all.slice(0, 8).map(c => `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span></div></li>`).join("");
+}
+draw(); certs();
+new MutationObserver(() => { draw(); certs(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 try {
   const u = String(S.supabaseUrl || "").replace(/\/$/, ""), k = S.supabaseAnonKey;
   if (/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(u) && k) fetch(u + "/rest/v1/site_resume?select=id,kind,data,position,hidden&order=position.asc,created_at.asc&limit=200", { headers: { apikey: k, Accept: "application/json" } })
