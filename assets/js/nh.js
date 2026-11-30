@@ -30,7 +30,7 @@
   });
 
   /* search over site pages */
-  var PAGES = [["index.html", "خانه", "Home"], ["portfolio.html", "نمونه‌کارها", "Portfolio"], ["events.html", "رویدادها و وبینار", "Events and webinars"], ["works.html", "همه نمونه‌کارها", "All works"], ["graphics.html", "نمونه‌کار گرافیک", "Graphic design"], ["reels.html", "ریلز", "Reels"], ["academy.html", "آکادمی سینه‌کد", "CineCode Academy"], ["library.html", "کتابخانه و منابع", "Library and resources"], ["certificates.html", "گواهی‌ها", "Certificates"], ["verify.html", "استعلام گواهی", "Verify a certificate"], ["services.html", "خدمات", "Services"], ["lab.html", "آزمایشگاه خلاق", "Creative Lab"], ["about.html", "درباره من", "About me"], ["cv.html", "رزومه", "CV"], ["presskit.html", "کیت رسانه‌ای", "Press kit"], ["blog.html", "وبلاگ", "Blog"], ["notes.html", "یادداشت‌ها", "Notes"], ["project.html", "پروژه‌ها", "Projects"], ["timeline.html", "خط زمانی", "Timeline"], ["toolkit.html", "جعبه‌ابزار", "Toolkit"], ["resources.html", "آرشیو منابع", "Resource archive"], ["card.html", "کارت دیجیتال", "Digital card"], ["social.html", "شبکه‌های اجتماعی", "Social media"], ["contact.html", "تماس", "Contact"], ["faq.html", "سوالات متداول", "FAQ"], ["feedback.html", "بازخورد", "Feedback"], ["privacy.html", "حریم خصوصی", "Privacy"], ["terms.html", "قوانین استفاده", "Terms"]];
+  var PAGES = [["index.html", "خانه", "Home"], ["portfolio.html", "نمونه‌کارها", "Portfolio"], ["events.html", "رویدادها و وبینار", "Events and webinars"], ["works.html", "همه نمونه‌کارها", "All works"], ["graphics.html", "نمونه‌کار گرافیک", "Graphic design"], ["reels.html", "ریلز", "Reels"], ["academy.html", "آکادمی سینه‌کد", "CineCode Academy"], ["library.html", "کتابخانه و منابع", "Library and resources"], ["certificates.html", "گواهی‌ها", "Certificates"], ["verify.html", "استعلام گواهی", "Verify a certificate"], ["services.html", "مهارت‌ها و ابزارها", "Skills & tools"], ["lab.html", "آزمایشگاه خلاق", "Creative Lab"], ["about.html", "درباره من", "About me"], ["cv.html", "رزومه", "CV"], ["presskit.html", "کیت رسانه‌ای", "Press kit"], ["blog.html", "وبلاگ", "Blog"], ["notes.html", "یادداشت‌ها", "Notes"], ["timeline.html", "خط زمانی", "Timeline"], ["toolkit.html", "جعبه‌ابزار", "Toolkit"], ["resources.html", "آرشیو منابع", "Resource archive"], ["card.html", "کارت دیجیتال", "Digital card"], ["social.html", "شبکه‌های اجتماعی", "Social media"], ["contact.html", "تماس", "Contact"], ["faq.html", "سوالات متداول", "FAQ"], ["feedback.html", "بازخورد", "Feedback"], ["privacy.html", "حریم خصوصی", "Privacy"], ["terms.html", "قوانین استفاده", "Terms"]];
   function drawList() {
     var q = ($("#srchQ").value || "").trim().toLowerCase(), ul = $("#srchL"); ul.innerHTML = "";
     PAGES.filter(function (p) { return !q || (p[1] + " " + p[2]).toLowerCase().indexOf(q) >= 0; }).slice(0, 12).forEach(function (p) {
@@ -45,39 +45,6 @@
   $("#srchQ").oninput = drawList;
   $("#srchQ").addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); sd.close ? sd.close() : sd.removeAttribute("open"); } });
   document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#srchBtn").click(); } });
-
-  /* course filter */
-  $$("#ctabs button").forEach(function (b) {
-    b.onclick = function () {
-      var f = b.dataset.f;
-      $$("#ctabs button").forEach(function (x) { var on = x === b; x.setAttribute("aria-pressed", on ? "true" : "false"); x.classList.toggle("btn-p", on); x.classList.toggle("btn-o", !on); });
-      $$("#cgrid [data-c]").forEach(function (c) { c.hidden = !(f === "all" || c.dataset.c === f); });
-    };
-  });
-
-  /* live courses from Supabase (published only, public read): shown first, with a working enroll link */
-  (function () {
-    var g = $("#cgrid"), tpl = g && g.querySelector("article"); if (!g || !tpl || !S.supabaseUrl || !S.supabaseAnonKey) return;
-    fetch(String(S.supabaseUrl).replace(/\/$/, "") + "/rest/v1/courses?select=id,title,summary,level&status=eq.published&order=created_at", { headers: { apikey: S.supabaseAnonKey, Accept: "application/json" } })
-      .then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
-        if (!Array.isArray(rows) || !rows.length) return;
-        var LV = { beginner: ["مقدماتی", "Beginner"], intermediate: ["متوسط", "Intermediate"], advanced: ["پیشرفته", "Advanced"] };
-        function two(el, fa, en) { el.dataset.fa = fa; el.dataset.en = en; el.textContent = lang === "en" ? en : fa; }
-        rows.slice().reverse().forEach(function (c) {
-          if (!c || !/^[\w-]+$/.test(c.id || "")) return;
-          var a = tpl.cloneNode(true), t = c.title || {}, su = c.summary || {}, lv = LV[c.level] || LV.beginner;
-          a.dataset.c = "live"; a.dataset.live = "1";
-          var badge = a.querySelector(".absolute.top-3.end-3"); if (badge) { two(badge, "فعال", "Open"); badge.className = badge.className.replace("bg-[#07172D]", "bg-[#39A9E8]").replace("text-white", "text-[#07172D]"); }
-          var cat = a.querySelector(".absolute.top-3.start-3"); if (cat) two(cat, "دورهٔ فعال", "Live course");
-          var lvl = a.querySelector(".text-accx.text-xs, span.text-xs.font-medium"); if (lvl) two(lvl, lv[0], lv[1]);
-          var h = a.querySelector("h3"); if (h) two(h, t.fa || t.en || c.id, t.en || t.fa || c.id);
-          var pp = a.querySelector("p.text-mut"); if (pp) two(pp, su.fa || "", su.en || "");
-          var go = a.querySelector("a.btn"); if (go) { go.href = "course.html#" + encodeURIComponent(c.id); two(go, "ثبت‌نام رایگان و شروع درس‌ها", "Enrol free and start lessons"); }
-          g.insertBefore(a, g.firstChild);
-        });
-        var note = $("#courses .max-w-2xl p"); if (note) two(note, "این دوره‌ها همین حالا برای ثبت‌نام باز هستند. بقیه دوره‌های برنامه‌ریزی‌شده به‌زودی فعال می‌شوند.", "These courses are open for enrolment now. The other planned courses will open soon.");
-      }).catch(function () {});
-  })();
 
   /* contact form (Web3Forms public key, honeypot, consent) */
   var form = $("#form"), st = $("#fstatus");
