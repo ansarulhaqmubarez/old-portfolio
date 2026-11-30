@@ -4,10 +4,8 @@ wrangler.jsonc
 .git
 node_modules
 site-v181 (1)
-HANDOFF/
-tools/
-/README.md
 HANDOFF
+tools
 .github
 supabase
 scripts
