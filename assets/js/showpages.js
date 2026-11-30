@@ -24,7 +24,7 @@
     cl: "Close", pv: "Previous", nx: "Next", home: "Home", ver: "Verify certificate", by: "Issued by"
   };
   var isG = PAGE === "graphics", cat = "all", list = [], cur = -1, lb = null, opener = null;
-  var items = isG ? (S.gallery || []).filter(function (g) { return g && /^[\w-]+$/.test(g.id || "") && !g.hidden; }) : (S.certs || []).filter(function (c) { return c && /^[\w-]+$/.test(c.id || "") && c.img; });
+  var items = isG ? (S.gallery || []).filter(function (g) { return g && /^[\w-]+$/.test(g.id || "") && !g.hidden; }) : (S.certs || []).filter(function (c) { return c && /^[\w-]+$/.test(c.id || "") && lv(c.title) && lv(c.issuer); });
   var CATS = isG ? ST.cats : ST.ccats;
   var src = function (x, t) { return (isG ? "assets/work/" : "assets/certs/") + x.id + (t ? "-t" : "") + ".webp"; };
   var title = function (x) { return isG ? (lv(x.title) || (CATS[x.cat] || "")) : lv(x.title); };
@@ -43,7 +43,7 @@
     g.innerHTML = list.map(function (x, i) {
       var t = esc(title(x));
       if (isG) return '<button type="button" class="sp-g" data-i="' + i + '" style="--d:' + Math.min(i, 24) * 40 + 'ms" aria-label="' + t + '"><img src="' + src(x, true) + '" alt="' + t + '" loading="lazy" width="' + (x.w || 640) + '" height="' + (x.h || 640) + '"><span class="sp-cap">' + esc(CATS[x.cat] || "") + "</span></button>";
-      return '<button type="button" class="sp-c" data-i="' + i + '" style="--d:' + Math.min(i, 24) * 40 + 'ms" aria-label="' + t + '"><span class="sp-ci"><img src="' + src(x, true) + '" alt="" loading="lazy" width="320" height="226"></span><span class="sp-ct"><b>' + t + "</b><small>" + esc(lv(x.issuer)) + (x.year ? " · " + esc(x.year) : "") + "</small>" + (x.featured ? '<em>' + esc(ST.feat) + "</em>" : "") + "</span></button>";
+      return '<article class="sp-c sp-c-text" style="--d:' + Math.min(i, 24) * 40 + 'ms"><span class="sp-ci sp-ci-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h14l9 9v27H14z"/><path d="M28 5v10h9M20 25h11M20 31h11M20 37h7"/></svg></span><span class="sp-ct"><b>' + t + "</b><small>" + esc(lv(x.issuer)) + '</small><span class="sp-c-note">' + esc(fa ? "گواهی تکمیل دوره" : "Course completion certificate") + "</span></span></article>";
     }).join("");
   }
   function show(i) {
