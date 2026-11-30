@@ -250,7 +250,7 @@ async function copyText(text, btn) {
 function renderCV() {
   const T_ = T(); document.title = T_.cvT + " | " + tx(S.name);
   const sk = [...(S.skills.video || []), ...(S.skills.design || [])].map(x => x[1]).concat(S.cvTools || []);
-  const certs = (S.cvCerts || []).map(id => S.certs.find(c => c.id === id)).filter(Boolean);
+  const certs = (S.cvCerts || []).map(id => S.certs.find(c => c.id === id && c.public === true)).filter(Boolean);
   const links = (S.socials || []).filter(s => s.show && SAFE_URL(s.url)).slice(0, 5);
   const CT = ["modern", "classic", "compact"]; let ct = "modern"; try { const v = localStorage.getItem("am-cvt"), d = (JSON.parse(localStorage.getItem("am-design") || "{}") || {}).cv_tpl; ct = CT.includes(v) ? v : (CT.includes(d) ? d : "modern"); } catch (e) {}
   const CN = lang === "fa" ? { modern: "مدرن", classic: "کلاسیک", compact: "فشرده", st: "قالب رزومه" } : { modern: "Modern", classic: "Classic", compact: "Compact", st: "Résumé style" };
