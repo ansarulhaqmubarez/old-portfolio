@@ -6,7 +6,7 @@ test.describe("public brand experience", () => {
   test("homepage keeps its public shell and search available", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await expect(page.locator("body[data-hp='1']")).toBeVisible();
+    await expect(page.locator("html[data-hp='1']")).toBeVisible();
     await expect(page.locator("body > header")).toBeVisible();
     await expect(page.locator("body > footer")).toBeVisible();
     await expect(page.locator("#srch")).toHaveCount(1);
@@ -33,7 +33,16 @@ test.describe("public brand experience", () => {
   test("certificates page publishes exactly four owner-confirmed text cards", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/certificates.html");
-    const cards = page.locator("#spg > .sp-certs-track > .sp-c.sp-text:not([aria-hidden='true'])");
+    const state = await page.evaluate(() => ({
+      page: document.body.dataset.page,
+      hasSite: !!window.SITE,
+      certs: Array.isArray(window.SITE && window.SITE.certs) ? window.SITE.certs.map(c => ({ id: c.id, public: c.public, img: c.img })) : null,
+      cardsRoot: document.querySelector("#spg") ? document.querySelector("#spg").innerHTML : null
+    }));
+    console.log("CERTIFICATE_DIAGNOSTIC", JSON.stringify(state));
+    expect(state.page).toBe("certs");
+    expect(state.certs && state.certs.filter(c => c.public === true).length).toBe(4);
+    const cards = page.locator("#spg .sp-c.sp-text:not([aria-hidden='true'])");
     await expect(cards).toHaveCount(4);
     await expect(page.locator("#spg img")).toHaveCount(0);
     const text = await cards.allTextContents();
