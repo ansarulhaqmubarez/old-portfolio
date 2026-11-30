@@ -523,3 +523,16 @@ main.page .pjl-slots{border:1px solid #E6EAF5;border-radius:18px;background:#fff
 :root[data-theme=dark] .cs-topics li,:root[data-theme=dark] .ct-i{background:#141B33;border-color:#27315A;color:#EEF2FF}
 :root[data-theme=dark] .ct-ic{background:#1B2442;color:#9DB7FF}
 :root[data-theme=dark] .ct-i b{color:#EEF2FF}:root[data-theme=dark] .ct-i span:not(.ct-ic){color:#AEB8D6}
+
+/* v214 — home skills (grouped) */
+.sk-sec{padding-block:clamp(28px,4vw,52px)!important}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
+.sk-g{padding:20px;border-radius:22px;background:#fff;border:1px solid #E6EAF5}
+.sk-g h3{margin:0 0 12px;font-size:16px;color:#1E2A4A}
+.sk-g ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.sk-g li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#F4F7FF;border:1px solid #E6EAF5;font-size:13.5px;font-weight:600;color:#1E2A4A}
+.sk-ab{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#3E6BE8,#7A77EA);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;direction:ltr}
+:root[data-theme=dark] .sk-g{background:#141B33;border-color:#27315A}
+:root[data-theme=dark] .sk-g h3{color:#EEF2FF}
+:root[data-theme=dark] .sk-g li{background:#0F1630;border-color:#27315A;color:#EEF2FF}
+#disciplines>div>div:first-child{margin-bottom:22px}

@@ -25,8 +25,15 @@ function certs() {
   sec.hidden = !all.length;
   list.innerHTML = all.slice(0, 8).map(c => `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span></div></li>`).join("");
 }
-draw(); certs();
-new MutationObserver(() => { draw(); certs(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+const SKG = { video: ["Film and editing", "فیلم و تدوین"], design: ["Graphic design", "طراحی گرافیک"], code: ["Programming", "برنامه‌نویسی"], web: ["Web", "وب"] };
+function skills() {
+  const sec = document.getElementById("skills-home"), box = document.getElementById("skGrid"); if (!sec || !box) return;
+  const sk = S.skills && typeof S.skills === "object" ? S.skills : {}, keys = Object.keys(sk).filter(k => Array.isArray(sk[k]) && sk[k].length);
+  sec.hidden = !keys.length;
+  box.innerHTML = keys.map(k => `<div class="sk-g"><h3>${esc((SKG[k] || [k, k])[lang() === "en" ? 0 : 1])}</h3><ul>${sk[k].map(t => `<li><span class="sk-ab">${esc(t[0])}</span><span>${esc(t[1])}</span></li>`).join("")}</ul></div>`).join("");
+}
+draw(); certs(); skills();
+new MutationObserver(() => { draw(); certs(); skills(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 try {
   const u = String(S.supabaseUrl || "").replace(/\/$/, ""), k = S.supabaseAnonKey;
   if (/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(u) && k) fetch(u + "/rest/v1/site_resume?select=id,kind,data,position,hidden&order=position.asc,created_at.asc&limit=200", { headers: { apikey: k, Accept: "application/json" } })
