@@ -4,6 +4,9 @@
   var R = document.documentElement, page = document.body.dataset.page || "";
   if (page === "home" || page === "admin" || page === "kiosk") return;
   function go() {
+    if (!document.querySelector("link[data-brand-experience='v1']")) {
+      var brand = document.createElement("link"); brand.rel = "stylesheet"; brand.href = "assets/css/brand3.css"; brand.dataset.brandExperience = "v1"; document.head.appendChild(brand);
+    }
     var hd = document.getElementById("site-header"), ft = document.getElementById("site-footer");
     if (hd && !document.getElementById("annBar")) {
       var a = document.createElement("div"); a.id = "annBar"; a.className = "ann";
