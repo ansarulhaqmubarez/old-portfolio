@@ -299,14 +299,20 @@ function renderAbout() {
 }
 
 function renderServices() {
-  const T_ = T(); document.title = T_.svT + " | " + tx(S.name);
-  const sv = [["sv1", "play"], ["sv2", "spark"], ["sv3", "film"]], sp = ["sp1", "sp2", "sp3", "sp4"];
-  $("#services").innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(T_.svT)}</span></nav>
-  <h1 class="ph1">${esc(T_.svT)}</h1><p class="muted">${esc(T_.svP)}</p>
-  <div class="ac-grid">${sv.map(([k, ic]) => `<article class="ac-card"><span class="wkt-ic" aria-hidden="true">${icon(ic)}</span><h2 class="ac-h">${esc(T_[k])}</h2><p>${esc(T_[k + "D"])}</p></article>`).join("")}</div>
-  <section class="ac-sec"><h2>${esc(T_.svH)}</h2><ol class="ac-how">${sp.map((k, i) => `<li><span class="ac-n">${i + 1}</span><h3>${esc(T_[k])}</h3><p>${esc(T_[k + "D"])}</p></li>`).join("")}</ol></section>
-  <section class="ac-promo"><div><h2>${esc(T_.svCta)}</h2></div><a class="btn go" href="index.html#contact">${esc(T_.abCta)}</a></section>`;
+  const fa = lang === "fa", T_ = T(), skills = S.skills || {};
+  document.title = (fa ? "مهارت‌ها و ابزارها" : "Skills & Tools") + " | " + tx(S.name);
+  const groups = [
+    { title: fa ? "تدوین ویدیو" : "Video editing", items: (skills.video || []).map(x => Array.isArray(x) ? x[1] : x) },
+    { title: fa ? "طراحی گرافیک" : "Graphic design", items: (skills.design || []).map(x => Array.isArray(x) ? x[1] : x) }
+  ].filter(g => g.items.length);
+  $("#services").innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(fa ? "مهارت‌ها و ابزارها" : "Skills & Tools")}</span></nav>
+    <header class="pjl-hd"><p class="ab-eyebrow">${esc(fa ? "مهارت‌های ثبت‌شده" : "PUBLISHED SKILLS")}</p><h1 class="ph1">${esc(fa ? "مهارت‌ها و ابزارها" : "Skills & Tools")}</h1>
+      <p>${esc(fa ? "نرم‌افزارهایی که در کارهای تصویری، تدوین و طراحی استفاده می‌کنم." : "Software used across my visual storytelling, editing and design work.")}</p></header>
+    <div class="skill-groups">${groups.map(g => `<section class="skill-group"><h2>${esc(g.title)}</h2><ul class="chips">${g.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>
+    <section class="ac-promo"><div><h2>${esc(fa ? "برای دیدن نمونه‌کارهای واقعی" : "Explore published work")}</h2><p>${esc(fa ? "نمونه‌کارهای منتشرشده را در بخش نمونه‌کارها ببینید." : "See the work currently published in the portfolio.")}</p></div><a class="btn go" href="portfolio.html">${esc(T_.abWk)}</a></section>
+    <div class="ac-cta"><a class="btn" href="contact.html">${esc(T_.abCta)}</a></div>`;
 }
+
 /* ---------- items model + directory engine: one list for works, credentials and learning ---------- */
 function buildItems() {
   const T_ = T(), it = [], GN = { poster: "gpost", academy: "gacad", banner: "gban", brand: "gbra", print: "gprn" };
@@ -334,7 +340,7 @@ function renderDirectory() {
   const chip = (arr, cur, key, lab) => arr.map(v => `<button type="button" class="${String(v) === String(cur) ? "on" : ""}" data-${key}="${esc(v)}" aria-pressed="${String(v) === String(cur)}">${esc(lab(v))}</button>`).join("");
   $("#directory").innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(T_.dirT)}</span></nav>
   <h1 class="ph1">${esc(T_.dirT)}</h1><p class="muted">${esc(T_.dirP)}</p>
-  <section class="ac-stats" aria-label="${esc(T_.dirReal)}"><div><b>${real.length}</b><span>${esc(T_.dirReal)}</span></div>${layers.map(l => `<div><b>${cnt(l)}</b><span>${esc(T_["ly_" + l])}</span></div>`).join("")}</section>
+  <section class="ac-stats" aria-label="${esc(T_.dirReal)}"><div><b>${real.length}</b><span>${esc(T_.dirReal)}</span></div>${layers.filter(l => cnt(l) > 0).map(l => `<div><b>${cnt(l)}</b><span>${esc(T_["ly_" + l])}</span></div>`).join("")}</section>
   <div class="ac-tools"><label class="ac-q"><span class="lbl">${esc(T_.dirQ)}</span><input type="search" id="dQ" value="${esc(dirQ)}" autocomplete="off"></label>
   </div>
   <div class="ac-f"><div class="wf" id="dLs">${chip(["all", ...layers], dirL, "l", v => v === "all" ? T_.dirAllL : T_["ly_" + v])}</div></div>
@@ -359,7 +365,7 @@ function statsEngine(it) {
   const real = it.filter(i => i.status === "real");
   return [["sx_work", real.filter(i => i.layer === "projects").length], ["sx_cert", real.filter(i => i.type === "certificate").length], ["sx_act", real.filter(i => i.layer === "activity").length], ["sx_hours", real.filter(i => i.type === "mentoring").reduce((n, i) => n + (i.hours || 0), 0)], ["sx_notes", real.filter(i => i.type === "til" || i.type === "article" || i.type === "checklist" || i.type === "bookshelf" || i.type === "translation" || i.type === "newsletter").length], ["sx_ms", real.filter(i => i.type === "milestone").length]];
 }
-const statsHTML = (T_, it) => `<section class="ac-stats">${statsEngine(it).filter(([k, n]) => n > 0).map(([k, n]) => `<div><b>${n}</b><span>${esc(T_[k])}</span></div>`).join("")}</section>`;
+const statsHTML = (T_, it) => `<section class="ac-stats">${statsEngine((it || []).filter(i => i.status === "real")).filter(([k, n]) => n > 0).map(([k, n]) => `<div><b>${n}</b><span>${esc(T_[k])}</span></div>`).join("")}</section>`;
 const crumbHTML = (T_, t) => `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(t)}</span></nav>`;
 function itemLink(i) { const body = `<span class="lbl">${esc(i.date || (i.year ? i.year : ""))}${i.date || i.year ? " · " : ""}${esc(i.type)}</span><b>${esc(i.title)}</b><span class="muted">${esc(i.meta)}</span>`; return body; }
 function renderTimeline() {
