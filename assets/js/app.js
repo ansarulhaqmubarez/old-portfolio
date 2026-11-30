@@ -118,7 +118,7 @@ function buildChrome() {
         `<a href="about.html"${cur("about")} data-k="nAbout"></a><a href="certificates.html"${cur("certificates")} data-k="nCertP"></a><a href="services.html"${cur("services")} data-k="nServices"></a><a href="contact.html"${cur("contact")} data-k="nContact"></a>`;
     })()}</nav><div class="gtabs" id="gtabs">${DOCK.map(gBtn).join("")}</div>
     <div class="tools">
-      <a class="gt loginl" href="auth.html" id="loginl" hidden></a><a class="gt signin" href="auth.html#register" id="signin" hidden></a>
+      
       <a class="gt hcta" href="contact.html" data-k="nContact"></a>${sel("lang", "globe")}<button type="button" class="gt mode" id="modeBtn" aria-pressed="false"><span class="mi" aria-hidden="true"></span></button>
       <button type="button" class="gt" id="srchBtn" aria-haspopup="dialog">${icon("search")}<span id="srchV"></span></button>
       <button type="button" class="gt" id="liteBtn" aria-pressed="false">${icon("bolt")}<span id="liteV"></span></button>
@@ -144,9 +144,9 @@ function buildChrome() {
   }
   /* footer: columns, dotted rule, legal row and social row */
   const FC = [
-    { k: "dGroup1", ic: "user", items: [["", "abT", "user", "about.html"], ["about", "nAbout", "user"], ["edu", "nEdu", "edu"], ["exp", "nExp", "exp"], ["skills", "nSkills", "skills"]] },
+    { k: "dGroup1", ic: "user", items: [["", "abT", "user", "about.html"]] },
     { k: "dGroup2", ic: "film", items: [["work", "nWork", "grid"], ["design", "nDesign", "spark"], ["", "nWorks", "grid", "works.html"], ["vids", "nVid", "play"]] },
-    { k: "dGroup3", ic: "award", items: [["certs", "nCerts", "award"], ["", "nCertP", "award", "certificates.html"], ["courses", "nCourses", "book"], ["", "nAcademy", "edu", "academy.html"], ["", "libPT", "book", "library.html"], ["", "nBlog", "doc", "blog.html"]] },
+    { k: "dGroup3", ic: "award", items: [["certs", "nCerts", "award"], ["", "nCertP", "award", "certificates.html"], ["", "nAcademy", "edu", "academy.html"], ["", "libPT", "book", "library.html"], ["", "nBlog", "doc", "blog.html"]] },
     { k: "dGroup4", ic: "link", items: [["links", "nLinks", "link"], ["contact", "nContact", "mail"], ["", "cvT", "doc", "cv.html"], ["", "signIn", "lock", "auth.html"]] }
   ];
   const col = c => `<div class="fcol"><h2><span class="fti">${icon(c.ic)}</span><span data-k="${c.k}"></span></h2><ul>${c.items.map(([id, nk, ic, href]) => `<li><a href="${href || pre + "#" + id}">${icon(ic)}<span data-k="${nk}"></span></a></li>`).join("")}</ul></div>`;
@@ -248,28 +248,28 @@ async function copyText(text, btn) {
    ===================================================================== */
 /* ---------- printable CV (built only from verified data in content.js) ---------- */
 function renderCV() {
-  const T_ = T(); document.title = T_.cvT + " | " + tx(S.name);
-  const sk = [...(S.skills.video || []), ...(S.skills.design || [])].map(x => x[1]).concat(S.cvTools || []);
-  const certs = (S.cvCerts || []).map(id => S.certs.find(c => c.id === id)).filter(Boolean);
-  const links = (S.socials || []).filter(s => s.show && SAFE_URL(s.url)).slice(0, 5);
-  const CT = ["modern", "classic", "compact"]; let ct = "modern"; try { const v = localStorage.getItem("am-cvt"), d = (JSON.parse(localStorage.getItem("am-design") || "{}") || {}).cv_tpl; ct = CT.includes(v) ? v : (CT.includes(d) ? d : "modern"); } catch (e) {}
-  const CN = lang === "fa" ? { modern: "مدرن", classic: "کلاسیک", compact: "فشرده", st: "قالب رزومه" } : { modern: "Modern", classic: "Classic", compact: "Compact", st: "Résumé style" };
-  const side = `<div class="cvx-s"><img src="assets/img/me-sq.webp" width="120" height="120" alt=""><h1>${esc(tx(S.name))}</h1><p class="cvr">${esc(tx(S.roles))}</p>
-    <h2>${esc(lang === "fa" ? "تماس" : "Contact")}</h2><ul class="cvx-c"><li>${esc(tx(S.city))}</li><li><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></li>${S.phone ? `<li dir="ltr">${esc(S.phone)}</li>` : ""}${links.map(l => `<li dir="ltr">${esc(l.url.replace(/^https?:\/\/(www\.)?/, ""))}</li>`).join("")}</ul>
-    <h2>${esc(T_.cvSk)}</h2><ul class="cvx-chips">${sk.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <h2>${esc(T_.cvLg)}</h2><ul class="cvx-chips">${(S.languages || []).map(l => `<li>${esc(tx(l))}</li>`).join("")}</ul></div>`;
+  const T_ = T(), fa = lang === "fa";
+  document.title = T_.cvT + " | " + tx(S.name);
+  const skills = S.skills || {}, tools = [...new Set([].concat(skills.video || [], skills.design || [], skills.cs || []).map(x => Array.isArray(x) ? x[1] : x).concat(S.cvTools || []).filter(Boolean))];
+  const certs = (S.cvCerts || []).map(id => (S.certs || []).find(c => c && c.id === id)).filter(c => c && /^confirmed-/.test(c.id || "") && c.title && c.issuer);
+  const exp = S.experience || [], edu = S.education || [], links = (S.socials || []).filter(x => x.show && SAFE_URL(x.url)).slice(0, 5);
   const main = `<div class="cvx-m"><section class="cvx-b"><h2>${esc(T_.cvSum)}</h2><p>${esc(tx(S.about))}</p></section>
-    <section class="cvx-b"><h2>${esc(T_.cvExp)}</h2><ol class="cvx-tl">${(S.experience || []).map(x => `<li><div class="cvt"><b>${esc(x.org)}</b><span>${esc(tx(x.when))}</span></div><p class="cvs">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>
-    <section class="cvx-b"><h2>${esc(T_.cvEdu)}</h2>${(S.education || []).map(e => `<div class="cvi2"><div class="cvt"><b>${esc(tx(e.school))}</b><span>${esc(tx(e.status))}</span></div><p class="cvs">${esc(tx(e.field))}</p></div>`).join("")}</section>
-    ${certs.length ? `<section class="cvx-b"><h2>${esc(T_.cvCe)}</h2><ul class="cvl">${certs.map(c => `<li><b>${esc(LV(c.title))}</b> · ${esc(LV(c.issuer))}${c.year ? " · " + esc(c.year) : ""}</li>`).join("")}</ul><p class="cvn">${esc(T_.cvNote)}</p></section>` : ""}</div>`;
-  $("#cv").innerHTML = `<div class="cv-bar"><a class="back" href="index.html">${lang === "fa" ? "→" : "←"} ${esc(T_.wkBack)}</a><div class="cvx-sw" role="group" aria-label="${esc(CN.st)}">${CT.map(k => `<button type="button" class="btn" data-ct="${k}" aria-pressed="${k === ct}">${esc(CN[k])}</button>`).join("")}</div><button type="button" class="btn go" id="cvPrint">${esc(T_.cvPrint)}</button></div>
-  <article class="cvp cvx cvx-${ct}">${side}${main}</article>`;
-  $$("[data-ct]", $("#cv")).forEach(b => b.onclick = () => { try { localStorage.setItem("am-cvt", b.dataset.ct); } catch (e) {} renderCV(); const n = $('[data-ct="' + b.dataset.ct + '"]'); if (n) n.focus(); });
+    ${exp.length ? `<section class="cvx-b"><h2>${esc(T_.cvExp)}</h2><ol class="cvx-tl">${exp.map(x => `<li><div class="cvt"><b>${esc(x.org)}</b><span>${esc(tx(x.when))}</span></div><p class="cvs">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>` : ""}
+    ${edu.length ? `<section class="cvx-b"><h2>${esc(T_.cvEdu)}</h2>${edu.map(e => `<div class="cvi2"><div class="cvt"><b>${esc(tx(e.school))}</b><span>${esc(tx(e.status))}</span></div><p class="cvs">${esc(tx(e.field))}</p></div>`).join("")}</section>` : ""}
+    ${certs.length ? `<section class="cvx-b"><h2>${esc(T_.cvCe)}</h2><ul class="cvl">${certs.map(c => `<li><b>${esc(LV(c.title))}</b><span>${esc(LV(c.issuer))}</span></li>`).join("")}</ul></section>` : ""}
+    <section class="cvx-b"><h2>${esc(fa ? "نمونه‌کارها" : "Selected work")}</h2><p>${esc(fa ? "برای دیدن کارهای منتشرشده، صفحه نمونه‌کارها را ببینید." : "Explore the work currently published in my portfolio.")}</p><a class="btn" href="portfolio.html">${esc(T_.abWk)}</a></section></div>`;
+  const side = `<aside class="cvx-s"><div class="cvx-monogram">AM</div><h1>${esc(tx(S.name))}</h1><p class="cvr">${esc(tx(S.roles))}</p>
+    <h2>${esc(fa ? "تماس" : "Contact")}</h2><ul class="cvx-c"><li>${esc(tx(S.city))}</li><li><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></li>${S.phone ? `<li dir="ltr">${esc(S.phone)}</li>` : ""}${links.map(l => `<li dir="ltr"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.url.replace(/^https?:\/\/(www\.)?/, ""))}</a></li>`).join("")}</ul>
+    ${tools.length ? `<h2>${esc(T_.cvSk)}</h2><ul class="cvx-chips">${tools.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${(S.languages || []).length ? `<h2>${esc(T_.cvLg)}</h2><ul class="cvx-chips">${S.languages.map(l => `<li>${esc(tx(l))}</li>`).join("")}</ul>` : ""}</aside>`;
+  $("#cv").innerHTML = `<div class="cv-bar"><a class="back" href="index.html">${fa ? "→" : "←"} ${esc(T_.wkBack)}</a><div class="cv-actions"><button type="button" class="btn go" id="cvPrint">${esc(T_.cvPrint)}</button><button type="button" class="btn" id="cvPdf">${esc(fa ? "دانلود PDF" : "Download PDF")}</button></div></div><article class="cvp cvx cvx-modern cv-verified">${side}${main}</article>`;
   $("#cvPrint").onclick = () => window.print();
-  { const pb = document.createElement("button"); pb.type = "button"; pb.className = $("#cvPrint").className; pb.id = "cvPdf"; pb.textContent = lang === "fa" ? "دانلود فایل PDF" : "Download PDF file"; $("#cvPrint").after(pb);
-    pb.onclick = () => { const el = $("#cv .cvx"), lab = pb.textContent; if (!el) return; pb.disabled = true; pb.textContent = lang === "fa" ? "در حال ساخت PDF…" : "Building PDF…";
-      const run = () => window.__pdf.fromElement(el, "CV-Ansarulhaq-Mubarez.pdf", { fit: false }).catch(() => alert(lang === "fa" ? "ساخت PDF نشد. از دکمهٔ چاپ استفاده کن." : "Could not build the PDF. Use Print.")).then(() => { pb.disabled = false; pb.textContent = lab; });
-      if (window.__pdf) run(); else { const sc = document.createElement("script"); sc.src = "assets/js/pdf.js"; sc.onload = run; document.head.appendChild(sc); } }; }
+  $("#cvPdf").onclick = () => {
+    const el = $("#cv .cvx"), b = $("#cvPdf"), label = b.textContent;
+    if (!el) return; b.disabled = true; b.textContent = fa ? "در حال ساخت…" : "Building…";
+    const run = () => window.__pdf.fromElement(el, "CV-Ansarulhaq-Mubarez.pdf", { fit: false }).catch(() => alert(fa ? "ساخت PDF نشد؛ از چاپ استفاده کن." : "Could not build the PDF; use Print instead.")).then(() => { b.disabled = false; b.textContent = label; });
+    if (window.__pdf) run(); else { const sc = document.createElement("script"); sc.src = "assets/js/pdf.js"; sc.onload = run; document.head.appendChild(sc); }
+  };
 }
 
 /* ---------- academy landing page ---------- */
@@ -283,15 +283,21 @@ const AC2 = {
 };
 let acLvl = "all", acSub = "all", acQ = "", acSort = "0";
 function renderAbout() {
-  const T_ = T(); document.title = T_.abT + " | " + tx(S.name);
+  const T_ = T(), edu = S.education || [], exp = S.experience || [], fa = lang === "fa";
+  const tools = [...new Set([].concat((S.skills && S.skills.video) || [], (S.skills && S.skills.design) || [], (S.skills && S.skills.cs) || []).map(x => Array.isArray(x) ? x[1] : x).concat(S.cvTools || []).filter(Boolean))];
+  const languages = S.languages || [];
+  document.title = T_.abT + " | " + tx(S.name);
+  const intro = fa ? "این وب‌سایت مجموعه‌ای از نمونه‌کارهای منتشرشده، مهارت‌ها و راه‌های ارتباط با من است." : "A clear home for my published work, creative tools and ways to get in touch.";
   $("#about").innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(T_.abT)}</span></nav>
-  <section class="ac-hero"><div class="ac-t"><span class="lbl">${esc(tx(S.roles))}</span><h1 class="ph1">${esc(tx(S.name))}</h1><p>${esc(tx(S.about))}${S.about.sample ? " " + pill(true) : ""}</p>
-    <div class="ac-cta"><a class="btn go" href="index.html#contact">${esc(T_.abCta)}</a><a class="btn" href="works.html">${esc(T_.abWk)}</a></div></div>
-    <div class="ac-ph" aria-hidden="true"><span class="ac-ring"></span><span class="ac-dot"></span><div class="ac-arch"><img src="assets/img/me.webp" alt="" width="954" height="959"></div></div></section>
-  <section class="ac-sec"><h2>${esc(T_.nEdu)}</h2><div class="ac-grid">${(S.education || []).map(e => `<article class="ac-card"><h3>${esc(tx(e.school))}</h3><p>${esc(tx(e.field))}</p><span class="lbl">${esc(tx(e.status))}</span></article>`).join("")}</div></section>
-  <section class="ac-sec"><h2>${esc(T_.nExp)}</h2><ol class="tlv">${(S.experience || []).map(x => `<li><span class="lbl">${esc(tx(x.when))}</span><h3>${esc(x.org)}</h3><p class="rl">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>
-  <section class="ac-sec"><h2>${esc(T_.abLg)}</h2><ul class="chips">${(S.languages || []).map(l => `<li>${esc(tx(l))}</li>`).join("")}</ul></section>`;
+    <section class="ac-hero ab-hero"><div class="ac-t"><span class="lbl">${esc(fa ? "درباره من" : "ABOUT")}</span><h1 class="ph1">${esc(tx(S.name))}</h1><p>${esc(intro)}</p>
+      <div class="ac-cta"><a class="btn go" href="contact.html">${esc(T_.abCta)}</a><a class="btn" href="portfolio.html">${esc(T_.abWk)}</a></div></div>
+      <div class="ab-mark" role="img" aria-label="Ansarulhaq Mubarez"><span>AM</span><small>CREATIVE PORTFOLIO</small></div></section>
+    ${tools.length ? `<section class="ac-sec"><span class="lbl">${esc(fa ? "مهارت‌ها و ابزارها" : "TOOLS & SKILLS")}</span><h2>${esc(fa ? "ابزارهای کاری" : "Tools in my workflow")}</h2><ul class="chips">${tools.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+    ${edu.length ? `<section class="ac-sec"><h2>${esc(T_.nEdu)}</h2><div class="ac-grid">${edu.map(e => `<article class="ac-card"><h3>${esc(tx(e.school))}</h3><p>${esc(tx(e.field))}</p><span class="lbl">${esc(tx(e.status))}</span></article>`).join("")}</div></section>` : ""}
+    ${exp.length ? `<section class="ac-sec"><h2>${esc(T_.nExp)}</h2><ol class="tlv">${exp.map(x => `<li><span class="lbl">${esc(tx(x.when))}</span><h3>${esc(x.org)}</h3><p class="rl">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>` : ""}
+    ${languages.length ? `<section class="ac-sec"><h2>${esc(T_.abLg)}</h2><ul class="chips">${languages.map(l => `<li>${esc(tx(l))}</li>`).join("")}</ul></section>` : ""}`;
 }
+
 function renderServices() {
   const T_ = T(); document.title = T_.svT + " | " + tx(S.name);
   const sv = [["sv1", "play"], ["sv2", "spark"], ["sv3", "film"]], sp = ["sp1", "sp2", "sp3", "sp4"];
@@ -322,7 +328,7 @@ function renderDirectory() {
   const T_ = T(), all = buildItems(); document.title = T_.dirT + " | " + tx(S.name);
   const layers = ["projects", "credentials", "knowledge", "activity"];
   const real = all.filter(i => i.status === "real"), cnt = l => real.filter(i => i.layer === l).length;
-  const pool = all.filter(i => dirS || i.status !== "sample");
+  const pool = all.filter(i => i.status !== "sample");
   const types = ["all", ...new Set(pool.filter(i => dirL === "all" || i.layer === dirL).map(i => i.type))];
   const years = ["all", ...[...new Set(pool.map(i => i.year).filter(Boolean))].sort((a, b) => b - a)];
   const chip = (arr, cur, key, lab) => arr.map(v => `<button type="button" class="${String(v) === String(cur) ? "on" : ""}" data-${key}="${esc(v)}" aria-pressed="${String(v) === String(cur)}">${esc(lab(v))}</button>`).join("");
@@ -330,7 +336,7 @@ function renderDirectory() {
   <h1 class="ph1">${esc(T_.dirT)}</h1><p class="muted">${esc(T_.dirP)}</p>
   <section class="ac-stats" aria-label="${esc(T_.dirReal)}"><div><b>${real.length}</b><span>${esc(T_.dirReal)}</span></div>${layers.map(l => `<div><b>${cnt(l)}</b><span>${esc(T_["ly_" + l])}</span></div>`).join("")}</section>
   <div class="ac-tools"><label class="ac-q"><span class="lbl">${esc(T_.dirQ)}</span><input type="search" id="dQ" value="${esc(dirQ)}" autocomplete="off"></label>
-  <label class="check"><input type="checkbox" id="dS"${dirS ? " checked" : ""}><span>${esc(T_.dirSam)}</span></label></div>
+  </div>
   <div class="ac-f"><div class="wf" id="dLs">${chip(["all", ...layers], dirL, "l", v => v === "all" ? T_.dirAllL : T_["ly_" + v])}</div></div>
   <div class="ac-f"><div class="wf" id="dTs">${chip(types, dirT, "t", v => v === "all" ? T_.dirAllT : T_["ty_" + v] || v)}</div></div>
   ${years.length > 1 ? `<div class="ac-f"><div class="wf" id="dYs">${chip(years, dirY, "y", v => v === "all" ? T_.dirAllY : v)}</div></div>` : ""}
@@ -345,7 +351,6 @@ function renderDirectory() {
   };
   grid(); $("#dQ").oninput = e => { dirQ = e.target.value; dirN = 24; grid(); };
   $("#dMore").onclick = () => { dirN += 24; grid(); };
-  $("#dS").onchange = e => { dirS = e.target.checked; dirN = 24; renderDirectory(); };
   $$("#dLs button").forEach(b => b.onclick = () => { dirL = b.dataset.l; dirT = "all"; dirN = 24; renderDirectory(); });
   $$("#dTs button").forEach(b => b.onclick = () => { dirT = b.dataset.t; dirN = 24; renderDirectory(); });
   $$("#dYs button").forEach(b => b.onclick = () => { dirY = b.dataset.y; dirN = 24; renderDirectory(); });
@@ -476,6 +481,10 @@ const DT = {
   en: { t: "My dashboard", c: "Enrolled courses", l: "Lessons completed", w: "Video watch time", k: "Certificates", b: "Best final exam score", d: "Last learning day", h: "h", m: "min", lid: "Learner ID", tOv: "Dashboard", tLe: "Learning and results", tCe: "Certificates", tPr: "Profile and security", cont: "Continue lesson", exam: "Go to the exam", cert: "View certificate", qz: "Quiz", fn: "Final exam" }
 };
 async function renderAccount() {
+  const disabledRoot = $("#account"), disabledFa = lang === "fa";
+  document.title = (disabledFa ? "حساب دانشجویی غیرفعال است" : "Student dashboard is disabled") + " | " + tx(S.name);
+  if (disabledRoot) disabledRoot.innerHTML = `<section class="academy-soon"><p class="ab-eyebrow">${disabledFa ? "به‌زودی" : "COMING SOON"}</p><h1 class="ph1">${disabledFa ? "داشبورد دانشجویی فعلاً غیرفعال است" : "The student dashboard is not available yet"}</h1><p class="academy-soon-lead">${disabledFa ? "وقتی آکادمی آماده شود، بخش دانشجویان نیز فعال خواهد شد." : "The student area will open when the academy is ready."}</p><div class="ac-cta"><a class="btn go" href="academy.html">${disabledFa ? "صفحه آکادمی" : "Academy page"}</a><a class="btn" href="index.html">${disabledFa ? "خانه" : "Home"}</a></div></section>`;
+  return;
   const T_ = T(), root = $("#account"); document.title = T_.acctT + " | " + tx(S.name);
   const s = SB.get(); if (!SB.on() || !s) { location.replace("auth.html"); return; }
   root.innerHTML = `<p class="muted" role="status">${esc(T_.acctLoad)}</p>`;
@@ -568,42 +577,16 @@ function renderLibrary() {
   $$("#lbTs button").forEach(b => b.onclick = () => { lbT = b.dataset.t; rerun(); }); $$("#lbLs button").forEach(b => b.onclick = () => { lbL = b.dataset.l; rerun(); });
 }
 function renderAcademy() {
-  const C = AC[lang], X = AC2[lang], cs = S.courses || [];
-  document.title = C.h1 + " | " + tx(S.name);
-  const lv = ["all", ...new Set(cs.map(c => tx(c.level)))], sb = ["all", ...new Set(cs.map(c => tx(c.cat)))];
-  const chips = (arr, cur, key) => arr.map(v => `<button type="button" class="${v === cur ? "on" : ""}" data-${key}="${esc(v)}" aria-pressed="${v === cur}">${esc(v === "all" ? C.all : v)}</button>`).join("");
-  const list = cs.filter(c => (acLvl === "all" || tx(c.level) === acLvl) && (acSub === "all" || tx(c.cat) === acSub));
-  const lessons = cs.reduce((n, c) => n + (c.lessons || []).length, 0);
-  $("#academy").innerHTML = `
-  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(C.home)}</a> / <span aria-current="page">${esc(C.crumb)}</span></nav>
-  <section class="ac-hero"><div class="ac-t"><span class="lbl">${esc(C.lab)}</span><h1 class="ph1">${esc(C.h1)}</h1><p>${esc(C.intro)}</p>
-    <div class="ac-cta"><a class="btn go" href="auth.html#register">${esc(C.c1)}</a><a class="btn" href="auth.html">${esc(C.c2)}</a><a class="btn" href="#courses">${esc(C.c3)}</a></div></div>
-    <div class="ac-ph" aria-hidden="true"><span class="ac-ring"></span><span class="ac-dot"></span><div class="ac-arch"><img src="assets/img/me.webp" alt="" width="954" height="959"></div></div></section>
-  <section class="ac-sec"><h2>${esc(C.how)}</h2><ol class="ac-how">${C.hs.map((s, i) => `<li><span class="ac-n">${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join("")}</ol></section>
-  <section class="ac-stats" aria-label="Stats"><div><b>${cs.length}</b><span>${esc(C.st[0])}${cs.some(c => c.sample) ? " · " + esc(C.sample) : ""}</span></div><div><b>${lessons}</b><span>${esc(C.st[1])}</span></div><div><b>${esc(C.stv)}</b><span>${esc(C.st[2])}</span></div><div><b>${icon("award")}</b><span>${esc(C.st[3])}</span></div></section>
-  <section class="ac-sec" id="courses"><h2>${esc(C.learn)}</h2><p class="muted">${esc(C.note)}</p>
-    <div class="ac-f"><span class="lbl">${esc(C.lvl)}</span><div class="wf" id="acL">${chips(lv, acLvl, "l")}</div></div>
-    <div class="ac-f"><span class="lbl">${esc(C.sub)}</span><div class="wf" id="acS">${chips(sb, acSub, "s")}</div></div>
-    <div class="ac-tools"><label class="ac-q"><span class="lbl">${esc(X.q)}</span><input type="search" id="acQ" value="${esc(acQ)}" autocomplete="off"></label><label class="ac-q"><span class="lbl">${esc(X.sort)}</span><select id="acSo"><option value="0">${esc(X.s0)}</option><option value="1">${esc(X.s1)}</option><option value="2">${esc(X.s2)}</option></select></label></div>
-    <p class="muted" id="acCnt" role="status" aria-live="polite"></p><div class="ac-grid" id="acGrid"></div></section>
-  <section class="ac-promo"><div><h2>${esc(C.crumb)}</h2><p>${esc(C.cert)}</p></div><a class="btn go" href="index.html#certs">${esc(C.certb)}</a></section>
-  <section class="ac-sec" id="library"><span class="lbl">${esc(X.libT)}</span><h2>${esc(X.libH)}</h2><p class="muted">${esc(X.libP)}</p><a class="btn go" href="library.html">${esc(X.libB)}</a></section>
-  <section class="ac-sec" id="teach"><span class="lbl">${esc(X.tchT)}</span><h2>${esc(X.tchH)}</h2><p class="muted">${esc(X.tchP)}</p><a class="btn" href="mailto:${esc(S.contactEmail)}?subject=${encodeURIComponent(X.tchT)}">${esc(X.tchB)}</a></section>`;
-  const grid = () => {
-    const nq = NORM(acQ), list = cs.filter(c => (acLvl === "all" || tx(c.level) === acLvl) && (acSub === "all" || tx(c.cat) === acSub) && (!nq || NORM([tx(c.title), tx(c.text), tx(c.cat)].join(" ")).includes(nq)));
-    if (acSort === "1") list.sort((p, q) => tx(p.title).localeCompare(tx(q.title), lang)); if (acSort === "2") list.sort((p, q) => (q.lessons || []).length - (p.lessons || []).length);
-    $("#acCnt").textContent = list.length + " " + X.cnt;
-    $("#acGrid").innerHTML = list.map(c => `<article class="ac-card"><div class="ac-meta"><span class="ac-tag">${esc(tx(c.level))}</span><span>${(c.lessons || []).length} ${esc(C.les)}</span>${c.sample ? `<span class="pill">${esc(C.sample)}</span>` : ""}${c.status === "soon" ? `<span class="pill">${esc(X.soon)}</span>` : ""}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.text))}</p><div class="ac-foot"><b>${esc(C.free)}</b><a href="course.html#${esc(c.id)}">${esc(C.view)} ${lang === "fa" ? "←" : "→"}</a></div></article>`).join("") || `<p class="muted">${esc(C.none)}</p>`;
-  };
-  grid(); $("#acSo").value = acSort;
-  (async () => { if (!SB.on()) return; try {
-    const rows = await SB.rest("courses?select=id,title,summary,level&status=eq.published&order=created_at"); if (!rows.length || !$("#acGrid")) return;
-    const t = o => (o && typeof o === "object") ? (o[lang] || o.en || o.fa || "") : (o || ""), LVN = { beginner: lang === "fa" ? "مبتدی" : "Beginner", intermediate: lang === "fa" ? "متوسط" : "Intermediate", advanced: lang === "fa" ? "پیشرفته" : "Advanced" };
-    $("#acGrid").insertAdjacentHTML("beforebegin", `<h3 class="lv-h">${esc(lang === "fa" ? "دوره‌های فعال" : "Live courses")}</h3><div class="ac-grid" id="liveGrid">${rows.map(c => `<article class="ac-card"><div class="ac-meta"><span class="ac-tag">${esc(LVN[c.level] || c.level)}</span><span class="pill">${esc(lang === "fa" ? "رایگان" : "Free")}</span></div><h3>${esc(t(c.title))}</h3><p>${esc(t(c.summary))}</p><a class="btn go" href="course.html#${esc(c.id)}">${esc(lang === "fa" ? "دیدن دوره" : "Open course")}</a></article>`).join("")}</div>`);
-  } catch (e) {} })();
-  $("#acQ").oninput = e => { acQ = e.target.value; grid(); }; $("#acSo").onchange = e => { acSort = e.target.value; grid(); };
-  $$("#acL button").forEach(b => b.onclick = () => { acLvl = b.dataset.l; renderAcademy(); });
-  $$("#acS button").forEach(b => b.onclick = () => { acSub = b.dataset.s; renderAcademy(); });
+  const fa = lang === "fa", root = $("#academy");
+  const title = fa ? "آکادمی سینه‌کد" : "CineCode Academy";
+  const lead = fa ? "آکادمی در حال آماده‌سازی است. هنوز هیچ دوره، درس، ثبت‌نام یا پرداختی فعال نیست." : "The academy is being prepared. Courses, lessons, enrolment and payments are not available yet.";
+  const topics = fa ? ["طراحی وب و برنامه‌نویسی", "طراحی گرافیک", "هوش مصنوعی و تکنولوژی", "امنیت سایبری"] : ["Web design and programming", "Graphic design", "AI and technology", "Cybersecurity"];
+  document.title = title + " | " + tx(S.name);
+  if (!root) return;
+  root.innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(fa ? "خانه" : "Home")}</a> / <span aria-current="page">${esc(title)}</span></nav>
+    <section class="academy-soon"><p class="ab-eyebrow">${esc(fa ? "به‌زودی" : "COMING SOON")}</p><h1 class="ph1">${esc(title)}</h1><p class="academy-soon-lead">${esc(lead)}</p>
+      <div class="academy-topics">${topics.map((t, i) => `<article class="academy-topic"><span>${String(i + 1).padStart(2, "0")}</span><h2>${esc(t)}</h2></article>`).join("")}</div>
+      <div class="ac-cta"><a class="btn go" href="contact.html">${esc(fa ? "تماس با من" : "Contact me")}</a><a class="btn" href="portfolio.html">${esc(fa ? "دیدن نمونه‌کارها" : "View portfolio")}</a></div></section>`;
 }
 
 /* ---------- works page: categories, frames, lightbox with arrows ---------- */
@@ -945,14 +928,20 @@ function setupMotion() {
 function renderProject() {
   const T_ = T(), root = $("#project"), fa = lang === "fa";
   const id = decodeURIComponent(location.hash.slice(1));
-  const idx = S.projects.findIndex(x => x.id === id), p = S.projects[idx];
+  const projects = S.projects || [];
+  const idx = projects.findIndex(x => x.id === id), p = projects[idx];
   const catName = c => c === "design" ? T_.cats.designW : T_.cats[c];
   const L = fa ? { pj: "پروژه‌ها", works: "نمونه‌کارها", lead: "پروژه‌های ویدیویی و تدوین من. فقط کارهای واقعی به‌عنوان پروژه منتشر می‌شوند.", none: "هنوز پروژهٔ ویدیویی منتشر نشده", noneP: "کارهای طراحی واقعی من در بخش نمونه‌کارها هستند. پروژه‌های ویدیویی بعد از آماده شدن اینجا می‌آیند.", seeW: "دیدن نمونه‌کارهای طراحی", svc: "سفارش پروژه", slots: "جایگاه‌های رزروشده (محتوای نمونه)", slotsP: "این‌ها پروژهٔ واقعی نیستند؛ فقط قالب صفحه هستند تا محتوا اضافه شود.", ph: "قالب نمونه", phN: "این صفحه قالب است، نه کار واقعی. اطلاعات این پروژه هنوز اضافه نشده است.", need: "برای تکمیل لازم است", info: "اطلاعات پروژه", prev: "قبلی", next: "بعدی", all: "همهٔ پروژه‌ها", story: "داستان پروژه", m: { title: "عنوان", summary: "توضیح کوتاه", year: "سال", role: "نقش", tools: "ابزارها", video: "ویدیو یا لینک یوتیوب", brief: "خلاصهٔ کار", process: "روند", result: "نتیجه", img: "تصویر کاور" } } : { pj: "Projects", works: "Works", lead: "My video and editing projects. Only real work is published as a project.", none: "No video project has been published yet", noneP: "My real design work is in the Works section. Video projects will appear here once they are ready.", seeW: "See design works", svc: "Order a project", slots: "Reserved slots (placeholder content)", slotsP: "These are not real projects. They are page templates waiting for content.", ph: "Template", phN: "This page is a template, not finished work. Its project details have not been added yet.", need: "Needed to complete it", info: "Project details", prev: "Previous", next: "Next", all: "All projects", story: "The story", m: { title: "Title", summary: "Short description", year: "Year", role: "Role", tools: "Tools", video: "Video or YouTube link", brief: "Brief", process: "Process", result: "Result", img: "Cover image" } };
   const crumbs = last => `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <a href="works.html">${esc(L.works)}</a> / ${last}</nav>`;
+  if (p && p.sample) {
+    document.title = L.pj + " | " + tx(S.name);
+    root.innerHTML = crumbs(`<span aria-current="page">${esc(L.pj)}</span>`) + `<section class="pjl-empty"><div><h1>${esc(fa ? "این پروژه هنوز منتشر نشده است" : "This project is not published yet")}</h1><p>${esc(fa ? "فقط پروژه‌های واقعی و تأییدشده در این بخش نمایش داده می‌شوند." : "Only real, confirmed projects are shown here.")}</p><a class="btn go" href="portfolio.html">${esc(T_.abWk)}</a></div></section>`;
+    return;
+  }
   const ttl = (q_, n) => q_.title ? tx(q_.title) : `${T_.projectTitle} ${n + 1}`;
   if (!p) {
     document.title = L.pj + " | " + tx(S.name);
-    const real = S.projects.map((q_, n) => ({ q_, n })).filter(o => !o.q_.sample), slots = S.projects.map((q_, n) => ({ q_, n })).filter(o => o.q_.sample);
+    const real = projects.map((q_, n) => ({ q_, n })).filter(o => !o.q_.sample), slots = [];
     const card = ({ q_, n }) => `<a class="pjc" href="#${esc(q_.id)}"><div class="thumb" style="--x:${esc(q_.x)};--y:${esc(q_.y)}${pcover(q_)}"><span>${esc(q_.tc)}</span></div><div class="pjc-b"><h2>${esc(ttl(q_, n))}</h2><p>${esc(catName(q_.cat))}${q_.year ? " · " + esc(q_.year) : ""}</p></div></a>`;
     root.innerHTML = `${crumbs(`<span aria-current="page">${esc(L.pj)}</span>`)}<header class="pjl-hd"><span class="lbl">${esc(tx(S.name))}</span><h1 class="ph1">${esc(L.pj)}</h1><p>${esc(L.lead)}</p></header>
     ${real.length ? `<div class="pjl-grid">${real.map(card).join("")}</div>` : `<section class="pjl-empty"><span class="pjl-ic" aria-hidden="true">${icon("film")}</span><div><h2>${esc(L.none)}</h2><p>${esc(L.noneP)}</p><div class="pjl-cta"><a class="btn go" href="works.html">${esc(L.seeW)}</a><a class="btn" href="services.html">${esc(L.svc)}</a></div></div></section>`}
@@ -973,7 +962,7 @@ function renderProject() {
   const tg = p.tags || {}, extra = [["tgClient", tg.client], ["tgScale", tg.scale], ["tgIndustry", tg.industry], ["tgCountry", tg.country], ["tgOutcome", tg.outcome]].filter(x => x[1]).map(([k, v]) => [T_[k], LV(v)]);
   const facts = [[T_.year, p.year || dash], [T_.role, p.role ? tx(p.role) : catName(p.cat)], [T_.duration, p.tc], ...extra];
   const credits = p.credits && p.credits.length ? `<h3>${esc(T_.credits)}</h3><dl class="pjd-f">${p.credits.map(c => `<div><dt>${esc(tx(c.k))}</dt><dd>${esc(c.v)}</dd></div>`).join("")}</dl>` : "";
-  const prev = S.projects[idx - 1], next = S.projects[idx + 1];
+  const prev = projects[idx - 1], next = projects[idx + 1];
   root.innerHTML = `${crumbs(`<a href="project.html">${esc(L.pj)}</a> / <span aria-current="page">${esc(title)}</span>`)}
   ${p.sample ? `<aside class="pjd-note" role="note"><b>${esc(L.ph)}</b><p>${esc(L.phN)}</p>${miss.length ? `<details><summary>${esc(L.need)} (${miss.length})</summary><ul>${miss.map(m => `<li>${esc(m)}</li>`).join("")}</ul></details>` : ""}</aside>` : ""}
   <header class="pjd-hd"><span class="lbl">${esc(catName(p.cat))}</span><h1 class="ph1">${esc(title)}</h1>${p.summary ? `<p class="pjd-sum">${esc(tx(p.summary))}</p>` : ""}</header>
@@ -1130,6 +1119,10 @@ async function liveCourse(id, root, C0) {
 
 let authMode = location.hash === "#register" ? "register" : "login";
 function renderAuth() {
+  const disabledRoot = $("#auth"), disabledFa = lang === "fa";
+  document.title = (disabledFa ? "ورود غیرفعال است" : "Sign-in is disabled") + " | " + tx(S.name);
+  if (disabledRoot) disabledRoot.innerHTML = `<section class="academy-soon"><p class="ab-eyebrow">${disabledFa ? "به‌زودی" : "COMING SOON"}</p><h1 class="ph1">${disabledFa ? "حساب دانشجویی فعلاً فعال نیست" : "Student accounts are not available yet"}</h1><p class="academy-soon-lead">${disabledFa ? "ثبت‌نام و ورود دانشجویان تا زمان آماده‌شدن آکادمی غیرفعال است." : "Student registration and sign-in are disabled until the academy is ready."}</p><div class="ac-cta"><a class="btn go" href="academy.html">${disabledFa ? "صفحه آکادمی" : "Academy page"}</a><a class="btn" href="contact.html">${disabledFa ? "تماس" : "Contact"}</a></div></section>`;
+  return;
   if (SB.get()) { location.replace("account.html"); return; }
   const T_ = T(), root = $("#auth"), on = SAFE_URL(S.supabaseUrl) && S.supabaseAnonKey;
   const reg = authMode === "register";
@@ -1273,45 +1266,14 @@ const CT = {
   en: { tick: "The academy opens soon · Free courses · Course completion certificate", enroll: "Enroll for free", soon: "Coming soon", free: "Free", intro: "Intro video not added yet", by: "Instructor", cat: "Category", fmt: "Format", lng: "Language", dur: "Duration", lvl: "Level", online: "Online", dari: "Dari", tbd: "Announced soon", chapters: "Explore every course chapter", lesson: "Lesson", time: "Duration", locked: "Locked", meet: "Meet the instructor", feats: "Features", f1: "Certificate of course completion (not a university degree)", f2: "Free", f3: "On mobile and desktop", f4: "Videos hosted on YouTube", note: "This is a sample page. Courses and enrollment go live once accounts (Supabase) are connected.", related: "Related courses", more: "More courses", big: "Learn it, make it, level up · ", back: "Back to courses", about: "About this course", sampleL: "Certificate", sampleH: "Sample certificate for this course", sampleP: "After you finish the course and pass the exam you get a certificate like this. This is only a sample; the name and code are not real.", soonMsg: "Enrollment is not open yet. Coming soon." }
 };
 function renderCourse() {
-  const C = CT[lang], root = $("#course"), id = decodeURIComponent(location.hash.slice(1)) || (S.courses[0] || {}).id;
-  const c = (S.courses || []).find(x => x.id === id) || (/^[\w-]+$/.test(id || "") && SB.on() ? { id, title: { fa: "…", en: "…" }, text: { fa: "", en: "" }, cat: { fa: "", en: "" }, level: { fa: "", en: "" }, lessons: [], sample: false } : S.courses[0]);
-  const tk = $("#tickt"); if (tk) tk.innerHTML = Array(6).fill(`<span>${esc(C.tick)}</span>`).join("");
-  if (!c) { root.innerHTML = `<p class="muted">${esc(C.note)}</p>`; return; }
-  const title = tx(c.title); document.title = title + " | " + tx(S.name);
-  const rows = (c.lessons || []).map((l, i) => `<div class="lrow${i ? " lk" : ""}"><span class="ln">${esc(C.lesson)} ${i + 1}</span><span class="lt">${i ? icon("lock") : icon("play")}${esc(tx(l))}</span><span class="ld">—</span></div>`).join("");
-  const rel = S.courses.filter(x => x.id !== c.id).map(x => `<a class="card glass" href="#${esc(x.id)}"><span class="lbl">${esc(C.soon)}</span><h3>${esc(tx(x.title))}</h3><p>${esc(tx(x.text))}</p>${pill(x.sample)}</a>`).join("");
-  const meta = [[C.cat, tx(c.cat)], [C.fmt, C.online], [C.lng, C.dari], [C.dur, C.tbd], [C.lvl, tx(c.level)]];
-  root.innerHTML = `<a class="back" href="index.html#courses">${lang === "fa" ? "→" : "←"} ${esc(C.back)}</a>
-    <div class="cv"><div class="cvm"><div class="cvf" role="img" aria-label="${esc(C.intro)}"><span class="play" aria-hidden="true"></span><span class="lbl">${esc(C.intro)}</span></div>
-      <ul class="cvi"><li>${icon("award")} ${esc(C.f1)}</li><li>${icon("globe")} ${esc(C.dari)}</li><li>${icon("book")} ${esc(c.lessons.length)} ${esc(C.lesson)}</li></ul></div>
-    <aside class="cvc"><div class="ptitle">${pill(c.sample)}</div><h1 class="ph1">${esc(title)}</h1>
-      <p class="muted">${esc(C.by)}: ${esc(tx(S.name))}</p>
-      <p class="cprice">${esc(C.free)}</p>
-      <button type="button" class="btn go cenr" id="cenr">${icon("lock")} ${esc(C.enroll)}</button>
-      <p class="fstatus" id="cmsg" role="status" aria-live="polite"></p>
-      <p class="muted cnote">${esc(C.note)}</p></aside></div>
-    <p class="cbig">${esc(tx(c.text))}</p>
-    <div class="cmeta">${meta.map(m => `<div><span class="lbl">${esc(m[0])}</span><strong>${esc(m[1])}</strong></div>`).join("")}</div>
-    <section class="csec"><span class="lbl">${esc(C.chapters.split(" ")[0] === "Explore" ? "Course content" : "محتوا")}</span><h2>${esc(C.chapters)}</h2>
-      <div class="ltab"><div class="lhead"><span>${esc(C.lesson)}</span><span></span><span>${esc(C.time)}</span></div>${rows}</div></section>
-    <section class="csec ccert"><span class="lbl">${lang === "fa" ? "درباره گواهی این دوره" : "About this course certificate"}</span><h2>${lang === "fa" ? "گواهی «" + esc(title) + "» چه چیزی را نشان می‌دهد؟" : "What the “" + esc(title) + "” certificate shows"}</h2>
-      <ul class="cfeat ccf"><li>${icon("award")}${lang === "fa" ? "پس از دیدن همهٔ " + esc(c.lessons.length) + " درس این دوره صادر می‌شود. این گواهی پایان دوره است، نه مدرک دانشگاهی." : "Issued after you finish all " + esc(c.lessons.length) + " lessons of this course. It is a course completion certificate, not a university degree."}</li>
-      <li>${icon("book")}${lang === "fa" ? "نام تو، نام دوره، تاریخ صدور، کد یکتا، QR، بارکد، مهر و امضای مدرس روی آن است." : "It carries your name, the course name, the issue date, a unique code, a QR, a barcode, a seal and the instructor's signature."}</li>
-      <li>${icon("globe")}${lang === "fa" ? "هر کسی با کد یا QR می‌تواند در صفحهٔ تأیید گواهی درستی آن را ببیند و یک تصدیق‌نامهٔ رسمی (روز، تاریخ شمسی و میلادی، ساعت) بگیرد." : "Anyone can check it with the code or QR on the verify page and get an official verification statement (weekday, Solar Hijri and Gregorian date, time)."}</li>
-      <li>${icon("grid")}${lang === "fa" ? "با یک کلیک در لینکدین، ایکس، واتساپ، تلگرام، فیسبوک، اینستاگرام و ایمیل با متن آمادهٔ مخصوص هر شبکه و تصویر QR‌دار به اشتراک گذاشته می‌شود." : "Share it in one click to LinkedIn, X, WhatsApp, Telegram, Facebook, Instagram and email, with a ready text for each network and a share image with the QR."}</li></ul>
-      <p class="muted">${lang === "fa" ? "پایین، نمونهٔ این گواهی را ببین. «تصدیق‌نامهٔ رسمی» را هم بزن تا نمونهٔ آن را ببینی. این‌ها نمونه‌اند و واقعی نیستند." : "See the sample below and press “Official verification statement” to preview it. These are samples, not real records."}</p></section>
-    <section class="csec csample"><span class="lbl">${esc(C.sampleL)}</span><h2>${esc(C.sampleH)}</h2><p class="muted">${esc(C.sampleP)}</p><div id="csamp"></div></section>
-    <section class="csec cteach"><span class="lbl">${esc(C.meet)}</span><div class="cname">${tx(S.name).split(/\s+/).map(w => `<span>${esc(w)}</span>`).join("")}</div><p class="sub">${esc(tx(S.about))}</p></section>
-    <section class="csec"><h2>${esc(C.feats)}</h2><ul class="cfeat"><li>${icon("award")}${esc(C.f1)}</li><li>${icon("book")}${esc(C.f2)}</li><li>${icon("grid")}${esc(C.f3)}</li><li>${icon("play")}${esc(C.f4)}</li></ul></section>
-    <div class="cmq" aria-hidden="true"><div class="cmqt">${Array(4).fill(`<span>${esc(C.big)}</span>`).join("")}</div></div>
-    <section class="csec"><span class="lbl">${esc(C.related)}</span><h2>${esc(C.more)}</h2><div class="grid">${rel}</div></section>`;
-  { const sb = $("#csamp"), go = () => window.__cert && sb && window.__cert.mount(sb, { lang, name: lang === "fa" ? "نام دانشجو (نمونه)" : "Student Name (sample)", course: title, date: lang === "fa" ? "تاریخ صدور" : "Issue date", code: "CCA-SAMPLE", ok: true, sample: true, url: location.origin + location.pathname.replace(/[^/]*$/, "") + "verify.html?code=CCA-SAMPLE" }); if (window.__cert) go(); else { const sc = document.createElement("script"); sc.src = "assets/js/certs.js"; sc.onload = go; document.head.appendChild(sc); } }
-  { const bt = $("#cenr"), mg = $("#cmsg"), fa0 = lang === "fa";
-    const h = async () => { if (!SB.on()) { mg.textContent = C.soonMsg; mg.className = "fstatus err"; return; }
-      mg.textContent = fa0 ? "در حال بارگذاری دوره…" : "Loading the course…"; mg.className = "fstatus";
-      await liveCourse(c.id, root, C); if (bt.onclick !== h && !bt.disabled) { mg.textContent = ""; bt.click(); } };
-    bt.onclick = h; }
-  liveCourse(c.id, root, C);
+  const fa = lang === "fa", root = $("#course");
+  const title = fa ? "این بخش هنوز آماده نیست" : "This section is not available yet";
+  const body = fa ? "دوره‌ها و فضای یادگیری آکادمی هنوز فعال نشده‌اند. به‌محض آماده‌شدن، همین‌جا اطلاع‌رسانی می‌شود." : "Courses and the learning area are not active yet. Updates will be shared here when they are ready.";
+  document.title = (fa ? "آکادمی سینه‌کد" : "CineCode Academy") + " | " + tx(S.name);
+  if (!root) return;
+  root.innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(fa ? "خانه" : "Home")}</a> / <a href="academy.html">${esc(fa ? "آکادمی" : "Academy")}</a></nav>
+    <section class="academy-soon"><p class="ab-eyebrow">${esc(fa ? "به‌زودی" : "COMING SOON")}</p><h1 class="ph1">${esc(title)}</h1><p class="academy-soon-lead">${esc(body)}</p>
+      <div class="ac-cta"><a class="btn go" href="academy.html">${esc(fa ? "صفحه آکادمی" : "Academy page")}</a><a class="btn" href="contact.html">${esc(fa ? "تماس" : "Contact")}</a></div></section>`;
 }
 
 /* =====================================================================
@@ -1353,7 +1315,7 @@ function searchIndex() {
     LB.forEach((n, i) => add("pages", (f ? "آزمایشگاه: " : "Lab: ") + n, "lab tool ابزار", "lab.html?t=" + i));
     [["card.html", f ? "کارت دیجیتال" : "Digital card"], ["social.html", f ? "صفحه‌های اجتماعی من" : "My social pages"], ["services.html#dx", f ? "خدمات طراحی گرافیک و تبلیغات" : "Graphic design and advertising services"], ["verify.html", f ? "تأیید گواهی" : "Verify certificate"], ["reels.html", f ? "ریلز" : "Reels"], ["library.html", f ? "کتابخانه" : "Library"], ["kiosk.html", f ? "حالت نمایشگاه" : "Exhibition kiosk mode"]].forEach(([h, t]) => add("pages", t, "", h)); }
   (S.certs || []).forEach(c => add("certs", LV(c.title), LV(c.issuer), "index.html#certs"));
-  (S.courses || []).forEach(c => add("courses", tx(c.title), tx(c.cat), "course.html#" + c.id));
+  (S.courses || []).filter(c => !c.sample).forEach(c => add("courses", tx(c.title), tx(c.cat), "course.html#" + c.id));
   (S.education || []).forEach(e => add("edu", tx(e.school), tx(e.field), "index.html#edu"));
   (S.experience || []).forEach(x => add("exp", x.org, tx(x.role), "index.html#exp"));
   (S.socials || []).filter(s => s.show && SAFE_URL(s.url)).forEach(s => add("links", s.label, "", s.url, true));
