@@ -722,3 +722,30 @@ html[data-theme="dark"][data-hp="1"] body>footer{background:#0c1122!important;bo
 #about .about-wordmark-caption{font-size:11px;letter-spacing:.22em;color:#BFE4FA}
 #about .section-eyebrow{margin-bottom:10px;color:var(--accent,#39A9E8);font-size:12px;font-weight:800;letter-spacing:.08em}
 @media(max-width:640px){#about .about-wordmark{min-height:230px;border-radius:22px}}
+
+
+/* Verified skills page */
+.sv-page{max-width:1080px;margin:0 auto;padding:clamp(24px,5vw,64px) 0}
+.sv-head{max-width:760px;margin:0 auto 34px;text-align:center}
+.sv-eyebrow{margin:0 0 12px;color:#3E6BE8;font-weight:800;font-size:.82rem;letter-spacing:.04em}
+.sv-head .ph1{font-size:clamp(1.8rem,4vw,3rem);margin:0 0 16px}
+.sv-lead{max-width:66ch;margin:0 auto;color:#55617D;line-height:2}
+.sv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sv-card,.sv-extra{background:#fff;border:1px solid #E6EAF5;border-radius:22px;padding:clamp(22px,3vw,32px);box-shadow:0 10px 30px -22px rgba(15,23,42,.22)}
+.sv-card-k{display:inline-flex;padding:5px 10px;border-radius:999px;background:#EEF3FF;color:#3057CF;font-size:.78rem;font-weight:700}
+.sv-card h2,.sv-extra h2{margin:14px 0 6px;color:#1E2A4A;font-size:1.25rem;font-weight:800}
+.sv-card-desc{margin:0 0 20px;color:#68758b}
+.sv-tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.sv-tags li{padding:9px 14px;border:1px solid #E6EAF5;border-radius:12px;background:#F9FAFF;color:#1E2A4A;font-weight:650}
+.sv-extra{margin-top:20px}
+.sv-extra h2{margin-top:0}
+.sv-foot{margin-top:26px;padding:26px;border-radius:20px;background:#EEF3FF;text-align:center}
+.sv-foot p{margin:0 0 16px;color:#405078}
+.sv-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.sv-grid{grid-template-columns:1fr}.sv-head{text-align:start;padding-inline:4px}.sv-foot{text-align:start}.sv-actions{justify-content:flex-start}}
+:root[data-theme="dark"] .sv-card,:root[data-theme="dark"] .sv-extra{background:#111a31!important;border-color:#27315a!important}
+:root[data-theme="dark"] .sv-card h2,:root[data-theme="dark"] .sv-extra h2,:root[data-theme="dark"] .sv-tags li{color:#eef2ff!important}
+:root[data-theme="dark"] .sv-tags li{background:#182344!important;border-color:#27315a!important}
+:root[data-theme="dark"] .sv-lead,:root[data-theme="dark"] .sv-card-desc{color:#aeb8d6!important}
+:root[data-theme="dark"] .sv-foot{background:#182344!important}
+:root[data-theme="dark"] .sv-foot p{color:#c8d2ef!important}
