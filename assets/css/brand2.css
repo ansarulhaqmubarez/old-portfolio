@@ -848,3 +848,20 @@ html[data-hp="1"] body>footer .border-t {border-color:rgba(255,255,255,.1)!impor
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Home footer has four intentional columns: brand, quick links, resources, direct contact. */
+html[data-hp="1"] body>footer>div:not(.gline) {
+  display:grid!important;
+  grid-template-columns:1.35fr .9fr 1fr 1.15fr!important;
+  align-items:start!important;
+  gap:clamp(22px,3vw,38px)!important;
+}
+html[data-hp="1"] body>footer>div:not(.gline)>div {min-width:0!important}
+html[data-hp="1"] body>footer>div:not(.gline)>div:first-child img {max-width:174px!important;height:auto!important}
+html[data-hp="1"] body>footer>div:not(.gline)>div:first-child .mt-5 {gap:8px!important}
+html[data-hp="1"] body>footer>div:not(.gline)>div:first-child .mt-5 a {width:38px!important;height:38px!important;border-radius:10px!important}
+@media(max-width:900px) {
+  html[data-hp="1"] body>footer>div:not(.gline) {grid-template-columns:1fr 1fr!important}
+  html[data-hp="1"] body>footer>div:not(.gline)>div:first-child,
+  html[data-hp="1"] body>footer>div:not(.gline)>div:last-child {grid-column:1/-1!important}
+}
