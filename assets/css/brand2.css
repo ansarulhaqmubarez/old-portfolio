@@ -670,7 +670,7 @@ html[data-hp="1"] body>header.sticky nav a.nl{
 }
 html[data-hp="1"] body>header.sticky nav a.nl[aria-current="page"],
 html[data-hp="1"] body>header.sticky nav a.nl:hover{background:var(--shell-soft)!important;color:var(--shell-accent)!important}
-html[data-hp="1"] body>header.sticky a[aria-label="CineCode Academy"] img{max-height:48px;width:auto}
+html[data-hp="1"] body>header.sticky a[aria-label="Ansarulhaq Mubarez"] img{max-height:48px;width:auto}
 html[data-hp="1"] body>footer{
   margin-top:80px!important;background:#fbfcff!important;color:var(--shell-muted)!important;
   border-top:1px solid var(--shell-line)!important;
@@ -702,7 +702,7 @@ html[data-hp="1"] body>footer .border-t>.mx-auto{min-height:70px}
 :root[data-theme="dark"] #site-header .hnav>a[aria-current="page"],
 :root[data-theme="dark"] #site-header .tools>.gt:hover{background:#1b2650!important;color:#b9c9ff!important;border-color:#27315a!important}
 :root[data-theme="dark"] #site-footer,
-:root[data-theme="dark"] html[data-hp="1"] body>footer{background:#0c1122!important;border-color:#27315a!important}
+html[data-theme="dark"][data-hp="1"] body>footer{background:#0c1122!important;border-color:#27315a!important}
 :root[data-theme="dark"] #site-footer .ft-c h2,
 :root[data-theme="dark"] #site-footer .ft-more summary{color:#eef2ff!important}
 :root[data-theme="dark"] #site-footer .ft-brand>p,
