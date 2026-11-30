@@ -907,3 +907,6 @@ html[data-hp="1"] body>footer>div:not(.gline)>div:first-child .mt-5 a {width:38p
 .skill-group{padding:clamp(20px,3vw,30px);border:1px solid #E3E8EF;border-radius:14px;background:#fff}
 .skill-group h2{margin:0 0 18px;color:#18263B;font-size:1.15rem}
 @media(max-width:640px){.skill-groups{grid-template-columns:1fr}}
+
+.ct-date{display:block;margin-top:4px;color:#748197;font-size:11.5px;font-weight:600;line-height:1.5}
+:root[data-theme=dark] .ct-date{color:#A8B4C8}
