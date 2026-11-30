@@ -4,9 +4,12 @@ const widths = [320, 390, 768, 1024, 1440];
 
 test.describe("public brand experience", () => {
   test("homepage keeps its public shell and search available", async ({ page }) => {
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await expect(page.locator("html[data-hp='1']")).toBeVisible();
+    expect(pageErrors, "homepage JavaScript errors").toEqual([]);
     await expect(page.locator("body > header")).toBeVisible();
     await expect(page.locator("body > footer")).toBeVisible();
     await expect(page.locator("#srch")).toHaveCount(1);
@@ -20,7 +23,8 @@ test.describe("public brand experience", () => {
         await page.goto(path, { waitUntil: "domcontentloaded" });
         const dimensions = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
-          document: document.documentElement.scrollWidth
+          document: document.documentElement.scrollWidth,
+          offenders: [...document.querySelectorAll("body *")].map(el => ({ tag: el.tagName, id: el.id, className: String(el.className || "").slice(0,100), left: Math.round(el.getBoundingClientRect().left), right: Math.round(el.getBoundingClientRect().right), width: Math.round(el.getBoundingClientRect().width) })).filter(x => x.right > document.documentElement.clientWidth + 1 || x.left < -1).slice(0,12)
         }));
         expect(
           dimensions.document,
@@ -31,6 +35,8 @@ test.describe("public brand experience", () => {
   });
 
   test("certificates page publishes exactly four owner-confirmed text cards", async ({ page }) => {
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/certificates.html");
     const state = await page.evaluate(() => ({
@@ -40,6 +46,7 @@ test.describe("public brand experience", () => {
       cardsRoot: document.querySelector("#spg") ? document.querySelector("#spg").innerHTML : null
     }));
     console.log("CERTIFICATE_DIAGNOSTIC", JSON.stringify(state));
+    console.log("CERTIFICATE_PAGE_ERRORS", JSON.stringify(pageErrors));
     expect(state.page).toBe("certs");
     expect(state.certs && state.certs.filter(c => c.public === true).length).toBe(4);
     const cards = page.locator("#spg .sp-c.sp-text:not([aria-hidden='true'])");
