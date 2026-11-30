@@ -15,5 +15,11 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: |
+          node --check data/content.js
+          node --check assets/js/app.js
+          node --check assets/js/showpages.js
+          node --check assets/js/hexp.js
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
