@@ -40,11 +40,17 @@
     list = items.filter(function (x) { return cat === "all" || x.cat === cat; });
     if (!isG) list.sort(function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0); });
     var g = document.getElementById("spg");
-    g.innerHTML = list.map(function (x, i) {
+    var cards = list.map(function (x, i) {
       var t = esc(title(x));
       if (isG) return '<button type="button" class="sp-g" data-i="' + i + '" style="--d:' + Math.min(i, 24) * 40 + 'ms" aria-label="' + t + '"><img src="' + src(x, true) + '" alt="' + t + '" loading="lazy" width="' + (x.w || 640) + '" height="' + (x.h || 640) + '"><span class="sp-cap">' + esc(CATS[x.cat] || "") + "</span></button>";
+      if (!x.img) return '<article class="sp-c sp-text" style="--d:' + Math.min(i, 24) * 40 + 'ms"><span class="sp-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4M9 12h6M9 16h6"/></svg></span><span class="sp-ct"><b>' + t + "</b><small>" + esc(lv(x.issuer)) + (x.date ? " · " + esc(x.date) : "") + "</small>" + (x.featured ? '<em>' + esc(ST.feat) + "</em>" : "") + "</span></article>";
       return '<button type="button" class="sp-c" data-i="' + i + '" style="--d:' + Math.min(i, 24) * 40 + 'ms" aria-label="' + t + '"><span class="sp-ci"><img src="' + src(x, true) + '" alt="" loading="lazy" width="320" height="226"></span><span class="sp-ct"><b>' + t + "</b><small>" + esc(lv(x.issuer)) + (x.year ? " · " + esc(x.year) : "") + "</small>" + (x.featured ? '<em>' + esc(ST.feat) + "</em>" : "") + "</span></button>";
     }).join("");
+    if (!isG && list.length) {
+      g.classList.add("sp-certs-rail");
+      var duplicate = cards.replace(/<article class="sp-c sp-text"/g, '<article class="sp-c sp-text" aria-hidden="true"').replace(/<button type="button" class="sp-c"/g, '<button type="button" class="sp-c" aria-hidden="true" tabindex="-1"');
+      g.innerHTML = '<div class="sp-certs-track">' + cards + duplicate + '</div>';
+    } else { g.classList.remove("sp-certs-rail"); g.innerHTML = cards; }
   }
   function show(i) {
     if (i < 0) i = list.length - 1; if (i >= list.length) i = 0; cur = i; var x = list[i];
