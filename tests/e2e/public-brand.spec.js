@@ -17,8 +17,7 @@ test.describe("public brand experience", () => {
     for (const path of ["/", "/certificates.html"]) {
       for (const width of widths) {
         await page.setViewportSize({ width, height: 850 });
-        await page.goto(path);
-        await page.waitForLoadState("networkidle");
+        await page.goto(path, { waitUntil: "domcontentloaded" });
         const dimensions = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth
