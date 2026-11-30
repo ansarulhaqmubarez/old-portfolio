@@ -58,8 +58,8 @@ window.SITE = {
   /* Short intro on the home page. Write from verified facts only. */
   about: {
     sample: false,
-    fa: "فیلم‌ساز، تدوینگر و طراح گرافیک از کابل. در دانشگاه کابل هنر سمعی و بصری (سینما) و در دانشگاه سلام علوم کامپیوتر می‌خوانم. برای مراکز آموزشی طراحی و تدوین کرده‌ام و فیلم‌های تبلیغاتی و آموزشی ساخته‌ام. هدفم رساندن مهارت فیلم‌سازی و پست‌پروداکشن به سطح بین‌المللی و ساختن قصه‌های معنادار است.",
-    en: "Filmmaker, video editor and graphic designer from Kabul. I study audio-visual arts (cinema) at Kabul University and computer science at Salam University. I have designed and edited for educational centers and made promotional and educational films. My goal is to bring my filmmaking and post-production to an international level and to tell meaningful stories."
+    fa: "این وب‌سایت مجموعه‌ای از نمونه‌کارها، گواهی‌های تأییدشده و راه‌های ارتباط را در یک‌جا گردآوری می‌کند.",
+    en: "This website brings selected work, confirmed certificates and contact information together in one place."
   },
 
   socials: [
@@ -215,23 +215,27 @@ window.SITE = {
 
   /* cat: cs | design | film. verifyUrl: the issuer's official verification page, "" if none. */
   /* Work history. Years only until exact dates are confirmed. No numbers or claims without proof. */
-  experience: [
+  draftExperience: [
     { id:"x1", org:"AlifBa Educational Center", role:{fa:"طراح گرافیک و تدوینگر ویدیو",en:"Graphic designer and video editor"}, when:{fa:"۲۰۲۳ تا ۲۰۲۴",en:"2023 to 2024"}, text:{fa:"طراحی و تدوین مواد تبلیغاتی و آموزشی مرکز آموزشی.",en:"Designed and edited promotional and educational material for the center."} },
     { id:"x2", org:"Academy Baitul Hamd", role:{fa:"طراح گرافیک و فیلم‌ساز آموزشی",en:"Graphic designer and educational filmmaker"}, when:{fa:"۲۰۲۴ تا ۲۰۲۵",en:"2024 to 2025"}, text:{fa:"ساخت فیلم‌های آموزشی و تبلیغاتی و طراحی گرافیکی برای آکادمی.",en:"Made educational and promotional films and graphic design for the academy."} }
   ],
+  experience: [],
+
 
   /* Languages: names only. Add a level only when it is proven (EF SET shows English B2). */
   languages: [
-    { fa:"دری", en:"Dari" }, { fa:"پشتو", en:"Pashto" }, { fa:"انگلیسی", en:"English" }, { fa:"عربی", en:"Arabic" }
+    { fa:"دری", en:"Dari" }, { fa:"انگلیسی", en:"English" }
   ],
 
   /* Education: current studies, as stated by the owner. Keep proof documents ready if an organisation asks. */
-  education: [
+  draftEducation: [
     { id:"e1", school:{fa:"دانشگاه کابل",en:"Kabul University"}, field:{fa:"هنر سمعی و بصری (سینما)",en:"Audio-visual arts (cinema)"}, status:{fa:"سمستر ششم، سال سوم",en:"Semester 6, year 3"} },
     { id:"e2", school:{fa:"دانشگاه سلام",en:"Salam University"}, field:{fa:"علوم کامپیوتر",en:"Computer science"}, status:{fa:"سمستر سوم، سال دوم",en:"Semester 3, year 2"} },
     { id:"e3", school:{fa:"دانشگاه باز افغانستان (آنلاین)",en:"Afghanistan Open University (online)"}, field:{fa:"علوم کامپیوتر",en:"Computer science"}, status:{fa:"سمستر اول، سال اول",en:"Semester 1, year 1"} },
     { id:"e4", school:{fa:"یونیورسیتی آف د پیپل (آنلاین)",en:"University of the People (online)"}, field:{fa:"علوم کامپیوتر",en:"Computer science"}, status:{fa:"سمستر اول",en:"Semester 1"} }
   ],
+  education: [],
+
 
   /* Academy courses shown as "coming soon". Sample until the owner writes real courses. */
   courses: [
@@ -345,7 +349,7 @@ window.SITE = {
   cvPdf: "",
   booking: "",   /* paste a Cal.com / TidyCal link here to turn on booking */
 
-  certs: [
+  draftCerts: 
     { id: "c1", img: true, cat: "cs", title: "AI for Beginners", issuer: "HP LIFE", year: 2026, verifyUrl: "" },
     { id: "c2", img: true, cat: "cs", title: "Master ChatGPT", issuer: "Uniathena", year: 2026, verifyUrl: "" },
     { id: "c3", img: true, featured: true, cat: "design", title: "Brand Design", issuer: "atingi (UNESCO, EU)", year: 2026, verifyUrl: "" },
@@ -391,6 +395,12 @@ window.SITE = {
     { id: "c43", img: true, cat: "work", title: { fa: "تصدیق‌نامه کاری: طراح گرافیک", en: "Work certificate: Graphic Designer" }, issuer: { fa: "مرکز آموزشی الف\u200cبا", en: "AlifBa Educational Center" }, year: "2023–2024", verifyUrl: "" },
     { id: "c44", img: true, cat: "cs", title: { fa: "دوره ICDL (لوح موفقیت)", en: "ICDL course (certificate of achievement)" }, issuer: { fa: "مؤسسه انکشاف مسلکی ختم\u200cالنبیین (KPDI)", en: "Khatam al-Nabieen Professional Development Institute (KPDI)" }, year: "2023", verifyUrl: "" }
   ],
+  certs: [
+    { id:"confirmed-ibm-html-css-js", img:false, featured:true, cat:"cs", title:"Introduction to HTML, CSS, & JavaScript", issuer:"IBM", year:null, verifyUrl:"" },
+    { id:"confirmed-google-ai", img:false, featured:true, cat:"cs", title:"Introduction to AI", issuer:"Google", year:null, verifyUrl:"" },
+    { id:"confirmed-google-cybersecurity", img:false, featured:true, cat:"cs", title:"Foundations of Cybersecurity", issuer:"Google", year:null, verifyUrl:"" },
+    { id:"confirmed-calarts-design", img:false, featured:true, cat:"design", title:"Fundamentals of Graphic Design", issuer:"CalArts", year:null, verifyUrl:"" }
+  ]
 
   /* Real awards, festival selections and screenings only. While empty, the section stays hidden.
      Example: { title:{fa:"",en:"Official Selection"}, event:"Festival name", year:2026, url:"https://..." } */
