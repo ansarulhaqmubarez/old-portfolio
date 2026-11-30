@@ -23,7 +23,10 @@ function certs() {
   const sec = document.getElementById("certs-home"), list = document.getElementById("ctList"); if (!list || !sec) return;
   const all = (Array.isArray(S.certs) ? S.certs : []).filter(c => c && !c.sample && tx(c.title));
   sec.hidden = !all.length;
-  list.innerHTML = all.slice(0, 8).map(c => `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span></div></li>`).join("");
+  const one = all.map(c => `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span></div></li>`).join("");
+  list.classList.toggle("ct-mq", all.length > 4);
+  list.style.setProperty("--ct-dur", Math.max(30, all.length * 4) + "s");
+  list.innerHTML = all.length > 4 ? one + one.replace(/<li /g, '<li aria-hidden="true" ') : one;
 }
 const SKG = { video: ["Film and editing", "فیلم و تدوین"], design: ["Graphic design", "طراحی گرافیک"], code: ["Programming", "برنامه‌نویسی"], web: ["Web", "وب"] };
 function skills() {
