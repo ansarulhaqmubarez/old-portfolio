@@ -536,3 +536,34 @@ main.page .pjl-slots{border:1px solid #E6EAF5;border-radius:18px;background:#fff
 :root[data-theme=dark] .sk-g h3{color:#EEF2FF}
 :root[data-theme=dark] .sk-g li{background:#0F1630;border-color:#27315A;color:#EEF2FF}
 #disciplines>div>div:first-child{margin-bottom:22px}
+
+/* v215 — shared shell hardening */
+#site-header [hidden],#site-header .dkm[hidden],#site-header .hm[hidden]{display:none!important}
+footer .rv,#site-footer .rv,#site-footer .ft-c,#site-footer .ft-brand{opacity:1!important;transform:none!important}
+#site-header .hcta{background:#3E6BE8!important;color:#fff!important;border-radius:12px;padding-inline:16px;font-weight:700}
+#site-header .hcta:hover{background:#3057CF!important}
+@media(max-width:700px){#site-header .hcta{display:none}}
+/* v215 — footer structure: one clean grid + one slim legal bar (no nested boxes) */
+#site-footer .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:clamp(20px,3vw,44px);padding-block:clamp(36px,5vw,64px) 24px}
+#site-footer .ft-c h2{font-size:14px;letter-spacing:.04em;margin:0 0 14px;color:#1E2A4A}
+#site-footer .ft-c ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#site-footer .ft-c a{color:#55617D;text-decoration:none;font-size:14.5px}
+#site-footer .ft-c a:hover{color:#3E6BE8}
+#site-footer .ft-brand p{margin:14px 0 0;max-width:34ch;line-height:1.9;color:#55617D;font-size:14px}
+#site-footer .fsoc-row{grid-column:1/-1;display:flex;justify-content:flex-start}
+#site-footer .fbar{border-top:1px solid #E6EAF5;background:none!important;margin-top:8px}
+#site-footer .fbar-in{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-block:18px!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+#site-footer .fbar-l p{margin:0;font-size:13px;color:#55617D}
+#site-footer .fbar-r{display:flex;flex-wrap:wrap;gap:6px 18px}
+#site-footer .fbar-r a{font-size:13px;color:#55617D;text-decoration:none;border:0!important;padding:4px 0!important;background:none!important}
+#site-footer .fbar-r a:hover{color:#3E6BE8}
+@media(max-width:900px){#site-footer .ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#site-footer .ft-grid{grid-template-columns:1fr}}
+:root[data-theme=dark] #site-footer .ft-c h2{color:#EEF2FF}
+:root[data-theme=dark] #site-footer .ft-c a,:root[data-theme=dark] #site-footer .ft-brand p,:root[data-theme=dark] #site-footer .fbar-l p,:root[data-theme=dark] #site-footer .fbar-r a{color:#AEB8D6}
+:root[data-theme=dark] #site-footer .fbar{border-color:#27315A}
+/* v215b — flatten the legal bar and drop the empty QR box */
+html body #site-footer .fbar{background:transparent!important;border:0!important;border-top:1px solid #E6EAF5!important;border-radius:0!important;box-shadow:none!important;margin:8px 0 0!important;padding:0!important}
+html body #site-footer .ft-qr{display:none!important}
+html[data-theme=dark] body #site-footer .fbar,:root[data-theme=dark] body #site-footer .fbar{border-top-color:#27315A!important}
+html body #site-footer .fbar-in{padding:16px 0!important}
