@@ -161,3 +161,11 @@ body[data-hp="1"]>footer .border-t a,body[data-hp="1"]>footer .border-t button{c
 }
 @media(max-width:760px){body[data-hp="1"]>footer>div.mx-auto{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-block:34px 22px!important}body[data-hp="1"]>footer>div.mx-auto>div:first-child,body[data-hp="1"]>footer>div.mx-auto>div:last-child{grid-column:1/-1}}
 @media(max-width:420px){body[data-hp="1"]>header>div{gap:8px!important}body[data-hp="1"]>header>div>a img{max-width:140px!important}body[data-hp="1"]>header .btn{min-width:38px!important;padding-inline:8px!important}body[data-hp="1"]>footer>div.mx-auto{grid-template-columns:1fr!important}body[data-hp="1"]>footer>div.mx-auto>div{grid-column:1/-1}}
+
+/* Ultra-narrow phones: preserve the logo and all essential header controls without wrapping. */
+@media(max-width:360px){
+ body[data-hp="1"]>header>div{gap:4px!important;width:calc(100% - 20px)!important}
+ body[data-hp="1"]>header>div>a img{max-width:112px!important;max-height:38px!important}
+ body[data-hp="1"]>header .btn{width:36px!important;min-width:34px!important;min-height:38px!important;padding-inline:4px!important}
+ body[data-hp="1"]>header>div>div:last-child{gap:2px!important}
+}
