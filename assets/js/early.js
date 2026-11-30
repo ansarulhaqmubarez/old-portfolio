@@ -20,6 +20,8 @@
       try {
         if (!S || typeof S !== "object" || S.__publicFiltered) return S;
         HIDE.forEach(function (k) { if (k in S) S[k] = []; });
+        /* Only the four owner-confirmed certificates are public; draft scans stay private. */
+        if (Array.isArray(S.certs)) S.certs = S.certs.filter(function (c) { return c && /^confirmed-/.test(c.id || "") && c.title && c.issuer; });
         if (Array.isArray(S.banners)) S.banners = S.banners.filter(function (b) { return !(b && b.id === "b2"); });
         Object.defineProperty(S, "__publicFiltered", { value: true });
       } catch (e) {}
