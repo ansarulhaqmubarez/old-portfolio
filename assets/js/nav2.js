@@ -16,7 +16,7 @@
     var mo = $$("#site-footer .ft-more a").map(function (a) { return '<a class="nvd-s" href="' + esc(a.getAttribute("href")) + '">' + esc((a.textContent || "").trim()) + "</a>"; });
     if (mo.length) h.push('<details class="nvd-g"><summary>' + esc(document.documentElement.lang === "en" ? "More" : "بیشتر") + "</summary>" + mo.join("") + "</details>");
     var lg = $("#loginl"), su = $("#signin"), logged = su && /account\.html/.test(su.getAttribute("href") || "");
-    var acts = '<div class="nvd-a">' + (logged ? "" : '<a class="btn nvd-b" href="auth.html">' + esc(lg ? lg.textContent : "Login") + "</a>") + '<a class="btn go nvd-b" href="' + esc(su ? su.getAttribute("href") : "auth.html#register") + '">' + esc(su ? (su.textContent || "").trim() : "Sign up") + "</a></div>";
+    var acts = '<div class="nvd-a">' + (logged ? '<a class="btn go nvd-b" href="' + esc(su.getAttribute("href")) + '">' + esc((su.textContent || "").trim()) + "</a>" : '<a class="btn go nvd-b" href="contact.html">' + esc(document.documentElement.lang === "en" ? "Contact" : "تماس") + "</a>") + "</div>";
     var langs = $$("#langM button").map(function (b) { return '<button type="button" class="nvd-c" data-l="' + esc(b.dataset.l) + '" aria-pressed="' + (b.getAttribute("aria-checked") === "true") + '">' + esc((b.textContent || "").trim()) + "</button>"; }).join("");
     var tools = '<div class="nvd-t">' + langs + '<button type="button" class="nvd-c" data-act="mode">◐</button></div>';
     return acts + '<nav class="nvd-n" aria-label="Menu">' + h.join("") + "</nav>" + tools;

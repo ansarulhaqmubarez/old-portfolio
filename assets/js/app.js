@@ -114,15 +114,12 @@ function buildChrome() {
     <nav class="hnav" aria-label="${lang === "fa" ? "منوی اصلی" : "Main menu"}">${(() => {
       const cur = (id) => (PAGE === id ? ' aria-current="page"' : "");
       const dd = (id, k, items) => `<div class="dkg hg nvg"><button type="button" class="gt nv" data-m="hm-${id}" aria-expanded="false" aria-haspopup="menu" aria-controls="hm-${id}"><span data-k="${k}"></span>${icon("chev", "chv")}</button><div class="dkm hm" id="hm-${id}" hidden role="menu">${items.map(([h, kk, ic]) => `<a role="menuitem" href="${h}">${icon(ic)}<span data-k="${kk}"></span></a>`).join("")}</div></div>`;
-      return `<a href="index.html"${cur("home")} data-k="nHome"></a>` +
-        dd("ac", "nAcad", [["academy.html", "nAcademy", "edu"], ["library.html", "libPT", "book"], ["certificates.html", "nCertP", "award"], ["verify.html", "nCerts", "award"], ["faq.html", "nFaq", "doc"]]) +
-        `<a href="academy.html#courses" data-k="nCourses"></a>` +
-        dd("st", "nWorks", [["portfolio.html", "nPortfolio", "film"], ["works.html", "nWorks", "grid"], ["graphics.html", "nGfx", "spark"], ["reels.html", "nReels", "play"], ["services.html", "nServices", "film"], ["lab.html", "dLab", "spark"]]) +
-        `<a href="about.html"${cur("about")} data-k="nAbout"></a><a href="contact.html"${cur("contact")} data-k="nContact"></a>`;
+      return dd("st", "nWorks", [["portfolio.html", "nPortfolio", "film"], ["works.html", "nWorks", "grid"], ["graphics.html", "nGfx", "spark"], ["reels.html", "nReels", "play"]]) +
+        `<a href="about.html"${cur("about")} data-k="nAbout"></a><a href="certificates.html"${cur("certificates")} data-k="nCertP"></a><a href="services.html"${cur("services")} data-k="nServices"></a><a href="contact.html"${cur("contact")} data-k="nContact"></a>`;
     })()}</nav><div class="gtabs" id="gtabs">${DOCK.map(gBtn).join("")}</div>
     <div class="tools">
-      <a class="gt loginl" href="auth.html" id="loginl"></a><a class="gt signin" href="auth.html#register" id="signin"></a>
-      ${sel("lang", "globe")}<button type="button" class="gt mode" id="modeBtn" aria-pressed="false"><span class="mi" aria-hidden="true"></span></button>
+      <a class="gt loginl" href="auth.html" id="loginl" hidden></a><a class="gt signin" href="auth.html#register" id="signin" hidden></a>
+      <a class="gt hcta" href="contact.html" data-k="nContact"></a>${sel("lang", "globe")}<button type="button" class="gt mode" id="modeBtn" aria-pressed="false"><span class="mi" aria-hidden="true"></span></button>
       <button type="button" class="gt" id="srchBtn" aria-haspopup="dialog">${icon("search")}<span id="srchV"></span></button>
       <button type="button" class="gt" id="liteBtn" aria-pressed="false">${icon("bolt")}<span id="liteV"></span></button>
     </div></div>`;
@@ -155,12 +152,12 @@ function buildChrome() {
   const col = c => `<div class="fcol"><h2><span class="fti">${icon(c.ic)}</span><span data-k="${c.k}"></span></h2><ul>${c.items.map(([id, nk, ic, href]) => `<li><a href="${href || pre + "#" + id}">${icon(ic)}<span data-k="${nk}"></span></a></li>`).join("")}</ul></div>`;
   const QL = [["", "fHome", "home", "index.html"], ["", "abT", "user", "about.html"], ["", "nAcademy", "edu", "academy.html"], ["", "libPT", "book", "library.html"], ["", "nBlog", "doc", "blog.html"], ["", "nWorks", "grid", "works.html"], ["", "fVer", "award", "verify.html"], ["", "privacy", "lock", "privacy.html"]];
   const lk = (href, nk) => `<li><a href="${href}"><span data-k="${nk}"></span></a></li>`;
-  const ACA = [["academy.html", "nAcademy"], ["academy.html#courses", "nCourses"], ["library.html", "libPT"], ["certificates.html", "nCertP"], ["verify.html", "fVer"], ["faq.html", "nFaq"], ["events.html", "nEvents"]];
-  const ABT = [["about.html", "abT"], ["portfolio.html", "nPortfolio"], ["works.html", "nWorks"], ["services.html", "nServices"], ["lab.html", "dLab"], ["blog.html", "nBlog"]];
+  const ACA = [["about.html", "abT"], ["portfolio.html", "nPortfolio"], ["works.html", "nWorks"], ["services.html", "nServices"], ["certificates.html", "nCertP"], ["contact.html", "nContact"]];
+  const ABT = [["graphics.html", "nGfx"], ["reels.html", "nReels"], ["blog.html", "nBlog"], ["events.html", "nEvents"], ["lab.html", "dLab"], ["verify.html", "fVer"], ["faq.html", "nFaq"]];
   const FCTA = PS ? ["پروژه‌ای ستاسو په ذهن کې ده؟", "خپله مفکوره ولیکئ؛ ځواب به ترلاسه کړئ.", "پیغام واستوئ"] : lang === "fa" ? ["پروژه‌ای در ذهن داری؟", "ایده‌ات را بنویس؛ جواب می‌گیری.", "فرستادن پیام"] : ["Got a project in mind?", "Write your idea and get a reply.", "Send a message"];
   $("#site-footer").innerHTML = `<div class="wrap fx"><div class="ft-grid">
     <div class="ft-brand" id="ftBrand"><a class="ft-logo" href="index.html" aria-label="CineCode Academy"><img class="lg lg-l" src="assets/img/logo-full.png" width="184" height="47" alt="CineCode Academy" loading="lazy"><img class="lg lg-d" src="assets/img/logo-full-light.png" width="184" height="47" alt="" aria-hidden="true" loading="lazy"></a><p data-k="hsite"></p></div>
-    <div class="ft-c ft-aca"><h2 data-k="nAcademy"></h2><ul>${ACA.map(([h, k]) => lk(h, k)).join("")}</ul></div>
+    <div class="ft-c ft-aca"><h2>${lang === "fa" ? "صفحه‌ها" : "Pages"}</h2><ul>${ACA.map(([h, k]) => lk(h, k)).join("")}</ul></div>
     <div class="ft-c ft-exp"><h2 data-k="ftExplore"></h2><ul>${ABT.map(([h, k]) => lk(h, k)).join("")}</ul></div>
     <div class="ft-c ft-con"><h2 data-k="fGT"></h2><ul><li><a href="mailto:${esc(S.contactEmail)}" dir="ltr">${icon("mail")}<span>${esc(S.contactEmail)}</span></a></li>${(S.phones || []).slice(0, 1).map(ph => `<li class="ft-ph"><a href="tel:${esc(ph.n)}" dir="ltr">${icon("phone")}<span>${esc(ph.show)}</span></a>${ph.wa ? `<a class="ft-ch" href="https://wa.me/${esc(ph.n.replace(/\D/g, ""))}" target="_blank" rel="noopener noreferrer" aria-label="${lang === "fa" ? "واتساپ" : "WhatsApp"}">${icon("chat")}${lang === "fa" ? "واتساپ" : "WhatsApp"}</a>` : ""}${ph.tg ? `<a class="ft-ch" href="https://t.me/${esc(ph.n)}" target="_blank" rel="noopener noreferrer" aria-label="${lang === "fa" ? "تلگرام" : "Telegram"}">${icon("telegram")}${lang === "fa" ? "تلگرام" : "Telegram"}</a>` : ""}</li>`).join("")}<li><span class="ft-t">${icon("pin")}<span data-k="fLoc"></span></span></li><li><a class="btn go ft-btn" href="contact.html">${icon("mail")}<span data-k="fSend"></span></a></li></ul></div>
     <details class="ft-more"><summary>${PS ? "نور پاڼې" : lang === "fa" ? "بخش‌های بیشتر" : "More pages"}</summary><nav aria-label="${lang === "fa" ? "بخش‌های بیشتر" : "More pages"}">${[["graphics.html", "nGfx"], ["reels.html", "nReels"], ["cv.html", "cvT"], ["presskit.html", "press"], ["notes.html", "ntT"], ["activity.html", "actT"], ["timeline.html", "tlT"], ["toolkit.html", "tkT"], ["directory.html", "dirT"], ["project.html", "projectsAll"], ["card.html", "dCard"], ["social.html", "nSocial"], ["resources.html", "nResources"]].map(([h, k]) => `<a href="${h}" data-k="${k}"></a>`).join("")}</nav></details>
@@ -218,7 +215,7 @@ function applyChrome() {
   $$(".dkb,.dk-cta").forEach(e => e.setAttribute("aria-label", e.textContent.trim()));
   const dl = $("#dklogo"); if (dl) dl.setAttribute("aria-label", tx(S.name));
   const fs = $("#fsoc"); if (fs) { fs.innerHTML = S.socials.filter(s => s.show && SAFE_URL(s.url)).map(s => `<a class="sob" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" title="${esc(s.label)}">${icon(s.label.toLowerCase())}</a>`).join(""); }
-  const si = $("#signin"), li2 = $("#loginl"); if (si) { const sg = SB.get(), lab = sg ? T_.acctT : (T_.stStart || T_.signIn); si.href = sg ? "account.html" : "auth.html#register"; si.setAttribute("aria-label", lab); si.innerHTML = icon(sg ? "user" : "spark") + `<span>${esc(lab)}</span>`; if (li2) { li2.hidden = !!sg; li2.textContent = T_.signIn || ""; } }
+  const si = $("#signin"), li2 = $("#loginl"); if (si) { const sg = SB.get(), lab = sg ? T_.acctT : (T_.stStart || T_.signIn); si.href = sg ? "account.html" : "auth.html#register"; si.setAttribute("aria-label", lab); si.innerHTML = icon(sg ? "user" : "spark") + `<span>${esc(lab)}</span>`; si.hidden = !sg; if (li2) { li2.hidden = true; li2.textContent = T_.signIn || ""; } }
   const lg = $("#logo"); lg.setAttribute("aria-label", tx(S.name));
   const LANGS = [["fa", "فارسی"], ["ps", "پښتو"], ["en", "English"]], curL = PS ? "ps" : lang;
   $("#langV").textContent = (LANGS.find(x => x[0] === curL) || LANGS[0])[1];
