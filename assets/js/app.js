@@ -147,7 +147,7 @@ function buildChrome() {
     { k: "dGroup1", ic: "user", items: [["", "abT", "user", "about.html"]] },
     { k: "dGroup2", ic: "film", items: [["work", "nWork", "grid"], ["design", "nDesign", "spark"], ["", "nWorks", "grid", "works.html"], ["vids", "nVid", "play"]] },
     { k: "dGroup3", ic: "award", items: [["certs", "nCerts", "award"], ["", "nCertP", "award", "certificates.html"], ["", "nAcademy", "edu", "academy.html"], ["", "libPT", "book", "library.html"], ["", "nBlog", "doc", "blog.html"]] },
-    { k: "dGroup4", ic: "link", items: [["links", "nLinks", "link"], ["contact", "nContact", "mail"], ["", "cvT", "doc", "cv.html"], ["", "signIn", "lock", "auth.html"]] }
+    { k: "dGroup4", ic: "link", items: [["contact", "nContact", "mail"], ["", "cvT", "doc", "cv.html"]] }
   ];
   const col = c => `<div class="fcol"><h2><span class="fti">${icon(c.ic)}</span><span data-k="${c.k}"></span></h2><ul>${c.items.map(([id, nk, ic, href]) => `<li><a href="${href || pre + "#" + id}">${icon(ic)}<span data-k="${nk}"></span></a></li>`).join("")}</ul></div>`;
   const QL = [["", "fHome", "home", "index.html"], ["", "abT", "user", "about.html"], ["", "nAcademy", "edu", "academy.html"], ["", "libPT", "book", "library.html"], ["", "nBlog", "doc", "blog.html"], ["", "nWorks", "grid", "works.html"], ["", "fVer", "award", "verify.html"], ["", "privacy", "lock", "privacy.html"]];
