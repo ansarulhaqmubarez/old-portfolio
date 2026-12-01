@@ -7,7 +7,7 @@
  color-scheme:light;
  --b-brand:#3E6BE8;--b-brand-h:#3057CF;--b-sky:#8FA8F5;--b-soft:#EEF3FF;--b-navy:#1E2A4A;
  --b-bg:#F9FAFF;--b-alt:#F1F5F9;--b-card:#FFFFFF;--b-line:#E6EAF5;--b-mut:#55617D;
- --b-sans:"Vazirmatn","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --b-sans:"Inter","Farhang FA","Farhang","Vazirmatn",system-ui,-apple-system,"Segoe UI",sans-serif;
  --b-r:16px;--b-sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);--b-sh2:0 10px 30px -12px rgba(15,23,42,.16);
  --accent:#3E6BE8!important;--accent2:#8FA8F5!important;--sky:#8FA8F5!important;
  --brand:#3E6BE8!important;--brandh:#3057CF!important;--acc:#8FA8F5!important;--accx:#3E6BE8!important;
