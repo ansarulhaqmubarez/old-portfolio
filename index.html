@@ -190,10 +190,8 @@
 <!-- MOBILE DRAWER -->
 <div id="drawer" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-label="منو" data-en-aria="Menu">
   <div id="drawerBg" class="absolute inset-0 bg-black/50"></div>
-  <div class="absolute top-0 bottom-0 end-0 w-[86%] max-w-sm bg-bg border-s border-line p-5 overflow-y-auto flex flex-col gap-1">
-    <div class="flex items-center justify-between mb-3">
-      <span class="font-extrabold" data-en="Menu">منو</span>
-      <button type="button" id="drawerX" class="btn btn-o !px-0 w-9 sm:w-10 !min-h-[40px]" aria-label="بستن" data-en-aria="Close"><svg class="ico" aria-hidden="true" focusable="false"
+  <div class="hd-p">
+    <div class="hd-h"><a class="nv-logo" href="index.html" aria-label="CineCode Academy"><img src="assets/img/logo-full.png" width="168" height="43" alt="CineCode Academy"></a><button type="button" id="drawerX" class="btn btn-o !px-0 w-9 sm:w-10 !min-h-[40px]" aria-label="بستن" data-en-aria="Close"><svg class="ico" aria-hidden="true" focusable="false"
   
   xmlns="http://www.w3.org/2000/svg"
  
@@ -207,22 +205,9 @@
 >
   <path d="M18 6 6 18" />
   <path d="m6 6 12 12" />
-</svg></button>
-    </div>
-    <a class="dl px-3 py-3 rounded-xl font-medium hover:bg-alt" href="index.html" data-en="Home">خانه</a>
-    <a class="dl px-3 py-3 rounded-xl font-medium hover:bg-alt" href="portfolio.html" data-en="Portfolio &amp; works">پورتفولیو و نمونه‌کارها</a>
-    <a class="dl px-3 py-3 rounded-xl font-medium hover:bg-alt" href="certificates.html" data-en="Certificates &amp; honours">گواهینامه‌ها و افتخارات</a>
-    <a class="dl px-3 py-3 rounded-xl font-medium hover:bg-alt" href="#about" data-en="About me">درباره من</a>
-    <a class="dl px-3 py-3 rounded-xl font-medium hover:bg-alt" href="#contact" data-en="Contact">تماس با ما</a>
-    <hr class="my-2 border-line">
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="blog.html" data-en="Blog">وبلاگ</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="project.html" data-en="Projects">پروژه‌ها</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="services.html" data-en="Services">خدمات</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="lab.html" data-en="Creative Lab">آزمایشگاه خلاق</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="timeline.html" data-en="Timeline">خط زمانی</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="toolkit.html" data-en="Toolkit">جعبه‌ابزار</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="resources.html" data-en="Resource archive">آرشیو منابع</a>
-    <a class="dl px-3 py-3 rounded-xl text-mut hover:bg-alt" href="card.html" data-en="Digital card">کارت دیجیتال</a>
+</svg></button></div>
+    <a href="#contact" class="btn btn-p dl nv-cta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-en="Contact me">تماس با من</span></a>
+    <div class="nv-n" role="navigation" aria-label="Menu"><div class="nv-g"><ul class="nv-l"><li><a class="dl" href="index.html" data-en="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></a></li><li><a class="dl" href="about.html" data-en="About me"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>دربارهٔ من</span></a></li></ul></div><div class="nv-g"><h3 class="nv-t" data-en="Work">نمونه‌کارها</h3><ul class="nv-l"><li><a class="dl" href="portfolio.html" data-en="Portfolio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>پورتفولیو</span></a></li><li><a class="dl" href="works.html" data-en="All works"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg><span>همهٔ نمونه‌کارها</span></a></li><li><a class="dl" href="graphics.html" data-en="Graphic design"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg><span>طراحی گرافیک</span></a></li><li><a class="dl" href="reels.html" data-en="Reels and video"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>ریلز و ویدیو</span></a></li></ul></div><div class="nv-g"><h3 class="nv-t" data-en="Credentials">اعتبار و مهارت</h3><ul class="nv-l"><li><a class="dl" href="certificates.html" data-en="Certificates"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>گواهی‌ها</span></a></li><li><a class="dl" href="services.html" data-en="Skills and tools"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>مهارت‌ها و ابزارها</span></a></li><li><a class="dl" href="verify.html" data-en="Verify a certificate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>تأیید گواهی</span></a></li></ul></div><div class="nv-g"><h3 class="nv-t" data-en="More">بیشتر</h3><ul class="nv-l"><li><a class="dl" href="blog.html" data-en="Blog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>وبلاگ</span></a></li><li><a class="dl" href="events.html" data-en="Events"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>رویدادها</span></a></li><li><a class="dl" href="faq.html" data-en="FAQ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>پرسش‌های متداول</span></a></li></ul></div></div>
     <button type="button" id="qrBtn2" class="btn btn-o mt-4"><svg class="ico" aria-hidden="true" focusable="false"
   
   xmlns="http://www.w3.org/2000/svg"
@@ -248,7 +233,6 @@
   <path d="M21 12v.01" />
   <path d="M12 21v-1" />
 </svg><span data-en="Site QR code">کد QR سایت</span></button>
-    <a href="#contact" class="btn btn-p" data-en="Contact">تماس</a>
   </div>
 </div>
 

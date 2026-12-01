@@ -5,21 +5,40 @@
   var drawer, btn, last;
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function txt(el) { var s = el.querySelector("span[data-k]") || el; return (s.textContent || "").trim(); }
+  var IC = {
+    home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    pen: '<path d="m12 19 7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+    play: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+    award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>',
+    tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    shield: '<path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+    doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + "</svg>"; }
+  var MENU = [
+    [null, [["index.html", "خانه", "Home", "home"], ["about.html", "دربارهٔ من", "About me", "user"]]],
+    ["نمونه‌کارها", "Work", [["portfolio.html", "پورتفولیو", "Portfolio", "grid"], ["works.html", "همهٔ نمونه‌کارها", "All works", "pen"], ["graphics.html", "طراحی گرافیک", "Graphic design", "pen"], ["reels.html", "ریلز و ویدیو", "Reels and video", "play"]]],
+    ["اعتبار و مهارت", "Credentials", [["certificates.html", "گواهی‌ها", "Certificates", "award"], ["services.html", "مهارت‌ها و ابزارها", "Skills and tools", "tool"], ["verify.html", "تأیید گواهی", "Verify a certificate", "shield"]]],
+    ["بیشتر", "More", [["blog.html", "وبلاگ", "Blog", "doc"], ["events.html", "رویدادها", "Events", "cal"], ["faq.html", "پرسش‌های متداول", "FAQ", "help"]]]
+  ];
   function build() {
-    var h = [], nav = $("#site-header .hnav");
-    if (!nav) return "";
-    $$(":scope > a, :scope > .nvg", nav).forEach(function (n) {
-      if (n.tagName === "A") { h.push('<a class="nvd-l" href="' + esc(n.getAttribute("href")) + '"' + (n.getAttribute("aria-current") ? ' aria-current="page"' : "") + ">" + esc(txt(n)) + "</a>"); return; }
-      var b = $("button", n), m = $(".dkm", n); if (!b || !m) return;
-      h.push('<details class="nvd-g"><summary>' + esc(txt(b)) + "</summary>" + $$("a", m).map(function (a) { return '<a class="nvd-s" href="' + esc(a.getAttribute("href")) + '">' + esc(txt(a)) + "</a>"; }).join("") + "</details>");
-    });
-    var mo = $$("#site-footer .ft-more a").map(function (a) { return '<a class="nvd-s" href="' + esc(a.getAttribute("href")) + '">' + esc((a.textContent || "").trim()) + "</a>"; });
-    if (mo.length) h.push('<details class="nvd-g"><summary>' + esc(document.documentElement.lang === "en" ? "More" : "بیشتر") + "</summary>" + mo.join("") + "</details>");
-    var lg = $("#loginl"), su = $("#signin"), logged = su && /account\.html/.test(su.getAttribute("href") || "");
-    var acts = '<div class="nvd-a">' + (logged ? '<a class="btn go nvd-b" href="' + esc(su.getAttribute("href")) + '">' + esc((su.textContent || "").trim()) + "</a>" : '<a class="btn go nvd-b" href="contact.html">' + esc(document.documentElement.lang === "en" ? "Contact" : "تماس") + "</a>") + "</div>";
+    var en = document.documentElement.lang === "en", here = (location.pathname.split("/").pop() || "index.html");
+    var h = MENU.map(function (g) {
+      var items = g.length === 2 ? g[1] : g[2], title = g.length === 2 ? "" : (en ? g[1] : g[0]);
+      return '<div class="nv-g">' + (title ? '<h3 class="nv-t">' + esc(title) + "</h3>" : "") + '<ul class="nv-l">' + items.map(function (i) {
+        return '<li><a href="' + i[0] + '"' + (here === i[0] ? ' aria-current="page"' : "") + ">" + svg(i[3]) + "<span>" + esc(en ? i[2] : i[1]) + "</span></a></li>";
+      }).join("") + "</ul></div>";
+    }).join("");
+    var su = $("#signin"), logged = su && !su.hidden && /account\.html/.test(su.getAttribute("href") || "");
+    var acts = '<a class="btn go nv-cta" href="' + (logged ? esc(su.getAttribute("href")) : "contact.html") + '">' + svg("mail") + "<span>" + esc(logged ? (su.textContent || "").trim() : (en ? "Contact me" : "تماس با من")) + "</span></a>";
     var langs = $$("#langM button").map(function (b) { return '<button type="button" class="nvd-c" data-l="' + esc(b.dataset.l) + '" aria-pressed="' + (b.getAttribute("aria-checked") === "true") + '">' + esc((b.textContent || "").trim()) + "</button>"; }).join("");
-    var tools = '<div class="nvd-t">' + langs + '<button type="button" class="nvd-c" data-act="mode">◐</button></div>';
-    return acts + '<nav class="nvd-n" aria-label="Menu">' + h.join("") + "</nav>" + tools;
+    var tools = '<div class="nvd-t nv-tools">' + langs + '<button type="button" class="nvd-c" data-act="mode" aria-label="Theme">◐</button></div>';
+    return acts + '<div class="nv-n" role="navigation" aria-label="Menu">' + h + "</div>" + tools;
   }
   function open() {
     if (!drawer) {
@@ -36,7 +55,7 @@
     document.documentElement.classList.add("nvd-open"); btn.setAttribute("aria-expanded", "true");
     var f = $(".nvd-x", drawer); if (f) f.focus();
   }
-  function shell() { return '<div class="nvd-p"><div class="nvd-h"><strong>Ansarulhaq Mubarez</strong><button type="button" class="nvd-x" aria-label="Close">✕</button></div>' + build() + "</div>"; }
+  function shell() { return '<div class="nvd-p"><div class="nvd-h"><a class="nv-logo" href="index.html" aria-label="CineCode Academy"><img src="assets/img/logo-full.png" width="168" height="43" alt="CineCode Academy"></a><button type="button" class="nvd-x" aria-label="Close">✕</button></div>' + build() + "</div>"; }
   function close(keep) {
     if (!drawer || drawer.hidden) return; drawer.hidden = true; document.documentElement.classList.remove("nvd-open"); btn.setAttribute("aria-expanded", "false");
     if (!keep && last && last.focus) last.focus();
