@@ -286,7 +286,7 @@ body[data-page=home] #doors{display:none}
  .hnav>a[aria-current=page]{color:var(--accent);background:transparent!important}
  .hnav .gt.nv:hover,.hnav .gt.nv[aria-expanded=true]{color:var(--accent)}
  .hnav .nvg{position:relative}
- .hnav .dkm.hm{inset-inline-start:0;min-width:260px;display:grid;grid-template-columns:1fr;padding:10px;border-radius:12px}
+ .hnav .dkm.hm:not([hidden]){inset-inline-start:0;min-width:260px;display:grid;grid-template-columns:1fr;padding:10px;border-radius:12px}
  #site-header .signin{background:linear-gradient(135deg,var(--accent),#1F7EC2);color:#fff;border-color:transparent;border-radius:10px;padding-inline:18px;width:auto}
  #site-header .signin span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important;margin-inline-start:6px;font-weight:700}
 }
