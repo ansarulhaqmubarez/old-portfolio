@@ -977,3 +977,8 @@ html body .hf .hf-bar{border-top:1px solid #1C2A55!important}
 .ab-ph figcaption b{font-size:16px}.ab-ph figcaption span{font-size:13.5px;opacity:.9}
 .ab-ph figcaption *{color:#fff}
 @media(prefers-reduced-motion:reduce){.ab-ph img{transition:none}}
+/* v218 — skills page polish */
+html body main.page .sv-page .sv-card-desc{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;margin:0 0 18px!important;color:#68758B}
+html body main.page .sv-page .sv-extra{margin-top:20px!important}
+html body main.page .sv-page .sv-head{background:none!important;border:0!important;box-shadow:none!important}
+html body main.page .sv-page .sv-card h2,html body main.page .sv-page .sv-extra h2{margin-bottom:10px}
