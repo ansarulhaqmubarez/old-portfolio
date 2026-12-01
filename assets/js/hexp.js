@@ -24,9 +24,11 @@ function certs() {
   const all = (Array.isArray(S.certs) ? S.certs : []).filter(c => c && !c.sample && tx(c.title));
   sec.hidden = !all.length;
   const one = all.map(c => { let date = ""; try { date = c.date ? new Date(c.date + "T12:00:00").toLocaleDateString(lang() === "fa" ? "fa-AF-u-ca-gregory" : "en-GB", { day: "numeric", month: "long", year: "numeric" }) : (c.year ? String(c.year) : ""); } catch (e) {} return `<li class="ct-i">${ICON}<div><b>${esc(tx(c.issuer))}</b><span>${esc(tx(c.title))}</span>${date ? `<small class="ct-date">${esc(date)}</small>` : ""}</div></li>`; }).join("");
-  list.classList.toggle("ct-mq", all.length > 4);
-  list.style.setProperty("--ct-dur", Math.max(30, all.length * 4) + "s");
-  list.innerHTML = all.length > 4 ? one + one.replace(/<li /g, '<li aria-hidden="true" ') : one;
+  const mq = all.length >= 3, rep = Math.max(1, Math.ceil(1800 / (all.length * 284)));
+  list.classList.toggle("ct-mq", mq);
+  list.style.setProperty("--ct-dur", Math.max(30, all.length * rep * 6) + "s");
+  const half = one.repeat(rep);
+  list.innerHTML = mq ? half + half.replace(/<li /g, '<li aria-hidden="true" ') : one;
 }
 const SKG = { video: ["Film and editing", "فیلم و تدوین"], design: ["Graphic design", "طراحی گرافیک"], code: ["Programming", "برنامه‌نویسی"], web: ["Web", "وب"] };
 function skills() {
