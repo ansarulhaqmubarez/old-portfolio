@@ -291,7 +291,7 @@ function renderAbout() {
   $("#about").innerHTML = `<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">${esc(T_.nHome)}</a> / <span aria-current="page">${esc(T_.abT)}</span></nav>
     <section class="ac-hero ab-hero"><div class="ac-t"><span class="lbl">${esc(fa ? "درباره من" : "ABOUT")}</span><h1 class="ph1">${esc(tx(S.name))}</h1><p>${esc(intro)}</p>
       <div class="ac-cta"><a class="btn go" href="contact.html">${esc(T_.abCta)}</a><a class="btn" href="portfolio.html">${esc(T_.abWk)}</a></div></div>
-      <div class="ab-mark" role="img" aria-label="Ansarulhaq Mubarez"><span>AM</span><small>CREATIVE PORTFOLIO</small></div></section>
+      <figure class="ab-ph"><img src="assets/img/me-pro.webp" width="960" height="960" alt="${esc(tx(S.name))}" decoding="async"><figcaption><b>${esc(tx(S.name))}</b><span>${esc(tx(S.city))}</span></figcaption></figure></section>
     ${tools.length ? `<section class="ac-sec"><span class="lbl">${esc(fa ? "مهارت‌ها و ابزارها" : "TOOLS & SKILLS")}</span><h2>${esc(fa ? "ابزارهای کاری" : "Tools in my workflow")}</h2><ul class="chips">${tools.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
     ${edu.length ? `<section class="ac-sec"><h2>${esc(T_.nEdu)}</h2><div class="ac-grid">${edu.map(e => `<article class="ac-card"><h3>${esc(tx(e.school))}</h3><p>${esc(tx(e.field))}</p><span class="lbl">${esc(tx(e.status))}</span></article>`).join("")}</div></section>` : ""}
     ${exp.length ? `<section class="ac-sec"><h2>${esc(T_.nExp)}</h2><ol class="tlv">${exp.map(x => `<li><span class="lbl">${esc(tx(x.when))}</span><h3>${esc(x.org)}</h3><p class="rl">${esc(tx(x.role))}</p><p>${esc(tx(x.text))}</p>${taskList(x)}</li>`).join("")}</ol></section>` : ""}

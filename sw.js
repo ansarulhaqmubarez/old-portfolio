@@ -1,5 +1,5 @@
 /* Offline support. Network first, so updates always show; the cache is only a fallback. Change V when you want to clear old caches. */
-const V = "mub-v217b";
+const V = "mub-v217bb";
 const CORE = ["./", "blog.html", "verify.html", "activity.html", "works.html", "assets/css/nh.css", "assets/js/nh.js", "assets/js/bot2.js",
   
   
