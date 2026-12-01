@@ -1,5 +1,5 @@
 /* Offline support. Network first, so updates always show; the cache is only a fallback. Change V when you want to clear old caches. */
-const V = "mub-v220";
+const V = "mub-v221";
 const CORE = ["./", "blog.html", "verify.html", "activity.html", "works.html", "assets/css/nh.css", "assets/js/nh.js", "assets/js/bot2.js",
   
   
@@ -11,5 +11,5 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Pro
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
-  e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; }).catch(() => caches.match(r).then(m => m || caches.match("index.html"))));
+  e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; }).catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : Response.error()))));
 });
