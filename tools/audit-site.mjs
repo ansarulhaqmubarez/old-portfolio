@@ -3,7 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 
 const root = process.cwd();
-const ignored = new Set([".git", "node_modules", "site-v181 (1)", ".wrangler"]);
+const ignored = new Set([".git", "node_modules", "site-v181 (1)", ".wrangler", "HANDOFF"]);
 const files = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
