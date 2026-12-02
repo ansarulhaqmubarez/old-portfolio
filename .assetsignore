@@ -1,0 +1,9 @@
+HANDOFF
+README.md
+wrangler.jsonc
+.assetsignore
+.gitignore
+.nojekyll
+.git
+.github
+node_modules
