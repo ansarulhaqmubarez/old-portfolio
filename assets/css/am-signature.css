@@ -13,7 +13,7 @@ html[data-brand="am-signature"] .am-wordmark{display:flex;flex-direction:column;
 .am-footer-wordmark small{font:500 9px/1.4 Inter,sans-serif;letter-spacing:.22em;color:#858c96}
 html[data-brand="am-signature"] main>section:first-of-type{background:radial-gradient(ellipse at 82% 18%,rgba(190,199,210,.12),transparent 38%),radial-gradient(ellipse at 0% 95%,rgba(106,116,129,.10),transparent 44%),#090a0c!important;min-height:min(790px,calc(100svh - 76px));border-bottom:1px solid var(--am-line)}
 html[data-brand="am-signature"] main>section:first-of-type h1{font-size:clamp(2.65rem,6.2vw,6.2rem);line-height:1.13;letter-spacing:-.045em;max-width:12ch;background:var(--am-metal);background-clip:text;-webkit-background-clip:text;color:transparent}
-html[dir="rtl][data-brand="am-signature"] main>section:first-of-type h1{letter-spacing:0;line-height:1.45}
+html[dir="rtl"][data-brand="am-signature"] main>section:first-of-type h1{letter-spacing:0;line-height:1.45}
 html[data-brand="am-signature"] main>section:first-of-type p{color:#b2b7bf!important;font-size:clamp(14px,1.3vw,18px);line-height:2}
 html[data-brand="am-signature"] .btn-p,html[data-brand="am-signature"] .btn-h{background:linear-gradient(115deg,#e7e9ec,#aeb4bc 48%,#f5f6f7)!important;color:#101215!important;border:1px solid #d8dce1!important;box-shadow:0 8px 30px rgba(0,0,0,.2)}
 html[data-brand="am-signature"] .btn-o{border-color:var(--am-line)!important;color:#d8dce1}
