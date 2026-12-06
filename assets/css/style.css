@@ -1277,3 +1277,12 @@ body.nocopy main{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 body.nocopy input,body.nocopy textarea,body.nocopy select{-webkit-user-select:text;user-select:text}
 .xc-code{inset-inline-start:auto;left:12px;right:auto}
 :root[lang="fa"] .xc-code{left:auto;right:12px}
+
+
+/* AM SIGNATURE identity for all legacy content pages */
+.am-wordmark{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;text-decoration:none!important;min-width:max-content}
+.am-wordmark-main{font:600 18px/1 Inter,Arial,sans-serif;letter-spacing:.15em;color:var(--ink,#f3f4f5);white-space:nowrap}
+.am-wordmark-main i{font-style:normal;font-weight:300;color:#aeb4bd;letter-spacing:.12em}
+.am-wordmark-sub{font:500 7px/1.5 Inter,Arial,sans-serif;letter-spacing:.22em;color:var(--mut,#9299a3);white-space:nowrap}
+.ft-logo.am-wordmark{min-height:48px}
+@media(max-width:480px){.am-wordmark-main{font-size:15px}.am-wordmark-sub{font-size:6px}}

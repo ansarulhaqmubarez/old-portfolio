@@ -13,7 +13,7 @@
     $$("[data-en-alt]").forEach(function (e) { if (e.dataset.faAlt == null) e.dataset.faAlt = e.getAttribute("alt") || ""; e.setAttribute("alt", l === "en" ? e.dataset.enAlt : e.dataset.faAlt); });
     $$("[data-en-ph]").forEach(function (e) { if (e.dataset.faPh == null) e.dataset.faPh = e.getAttribute("placeholder") || ""; e.setAttribute("placeholder", l === "en" ? e.dataset.enPh : e.dataset.faPh); });
     var b = $("#langBtn"); if (b) { b.textContent = l === "fa" ? "EN" : "فا"; b.setAttribute("aria-label", l === "fa" ? "English" : "فارسی"); }
-    document.title = l === "fa" ? "آکادمی سینه‌کد | انصارالحق مبارز" : "CineCode Academy | Ansarulhaq Mubarez";
+    document.title = l === "fa" ? "AM SIGNATURE — انصارالحق مبارز" : "AM SIGNATURE — Ansarulhaq Mubarez";
     store("am-lang", l); if (l === "en") store("am-ps", "0");
     drawList(); if (typeof drawMq === "function" && $("#mqT")) drawMq();
   }
